@@ -8,7 +8,8 @@ com imagens e rabiscos. Exporta para Word, EPUB, PDF e Fountain e importa projet
 
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos
 projetos, e o que se escreve offline vai para o OneDrive quando a conexão volta (se o mesmo texto
-mudou em outro aparelho, a outra versão fica guardada). Traz um Guia de escrita com a jornada do
+mudou em outro aparelho, a outra versão fica guardada). O botão Salvar (ou Ctrl+S) leva tudo na hora
+para o OneDrive e diz a hora em que salvou, ou o que impediu; o texto tem zoom (− e + no rodapé). Traz um Guia de escrita com a jornada do
 herói desenhada, arquétipos de Vogler, de Mark e Pearson e de Propp, estruturas, os 7 enredos de
 Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O visual pode ser
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
