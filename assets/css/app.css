@@ -988,6 +988,13 @@ button.map-row:hover { background: var(--panel); }
 @font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/courier-prime-latin-700-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/pixelify-sans-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/pixelify-sans-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Share Tech Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/share-tech-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/chakra-petch-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/chakra-petch-latin-400-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/chakra-petch-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: italic; font-weight: 700; font-display: swap; src: url(../fonts/chakra-petch-latin-700-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Monoton'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/monoton-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IM Fell English SC'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/im-fell-english-sc-latin-400-normal.woff2) format('woff2'); }
 
 /* Visuais de cantos retos (os botões que eram redondos voltam a sê-lo em cada visual) */
 :root:is([data-skin='anos90'], [data-skin='dos'], [data-skin='zx'], [data-skin='win311'], [data-skin='qbasic'], [data-skin='mac84'], [data-skin='mac9']) * { border-radius: 0 !important; }
@@ -1870,6 +1877,234 @@ button.map-row:hover { background: var(--panel); }
 :root[data-skin='mac9'] ::-webkit-scrollbar { width: 16px; height: 16px; background: #bbbbbb; }
 :root[data-skin='mac9'] ::-webkit-scrollbar-thumb { background: #ccccff; border: 1px solid #333; box-shadow: inset 1px 1px #fff, inset -1px -1px #9999cc; }
 @supports not selector(::-webkit-scrollbar) { :root[data-skin='mac9'] * { scrollbar-color: #ccccff #bbbbbb; } }
+
+/* ================================================================== */
+/* Blade Runner (noite sem fim, chuva e neon)                          */
+/* ================================================================== */
+:root[data-skin='blade'] {
+  --bg: #070a12; --panel: #0a101b; --surface: #0c1320; --surface-2: #0f1828; --card: #0e1726;
+  --ink: #d5e5f1; --muted: #7f97ac; --line: #1e3246; --line-2: #162536;
+  --accent: #38e6ff; --accent-ink: #03131a; --accent-soft: #0d3542; --sel: #12263a;
+  --ok: #5dffb0; --warn: #ffb347; --danger: #ff5c86; --cork: #070b13;
+  --shadow: 0 0 0 1px rgba(56, 230, 255, .08), 0 8px 24px rgba(0, 0, 0, .55);
+  --shadow-lg: 0 0 0 1px rgba(56, 230, 255, .3), 0 0 36px rgba(56, 230, 255, .12), 0 24px 60px rgba(0, 0, 0, .75);
+  --radius: 3px;
+  --ui: 'Share Tech Mono', ui-monospace, 'Courier New', monospace;
+  --serif: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --ciano: #38e6ff; --magenta: #ff2d95; --ambar: #ffb347;
+  --brilho-c: 0 0 4px rgba(56, 230, 255, .9), 0 0 14px rgba(56, 230, 255, .45);
+  --brilho-m: 0 0 4px rgba(255, 45, 149, .95), 0 0 16px rgba(255, 45, 149, .5);
+  --noite: radial-gradient(70% 45% at 12% 108%, rgba(255, 128, 40, .22), transparent 70%),
+    radial-gradient(60% 40% at 92% 104%, rgba(255, 45, 149, .18), transparent 70%),
+    radial-gradient(90% 50% at 55% -12%, rgba(56, 230, 255, .1), transparent 70%),
+    linear-gradient(#04060b, #0a1120 62%, #120c19);
+  --chuva: url(../texturas/chuva.svg);
+  accent-color: #38e6ff;
+  color-scheme: dark;
+}
+:root[data-skin='blade'] body, :root[data-skin='blade'] .guide { background: var(--noite); background-color: #070a12; }
+:root[data-skin='blade'] :is(.ws-main, .gd-main) { background: var(--chuva), var(--noite); }
+/* chuva caindo (duas camadas, perto e longe) atrás da lista de projetos e da tela de entrada */
+:root[data-skin='blade'] :is(.home, .welcome) { position: relative; isolation: isolate; background: var(--noite); }
+:root[data-skin='blade'] :is(.home, .welcome)::before, :root[data-skin='blade'] :is(.home, .welcome)::after { content: ''; position: fixed; left: 0; right: 0; top: -240px; height: calc(100% + 480px); z-index: -1; pointer-events: none; background: var(--chuva); animation: blade-chuva .75s linear infinite; }
+:root[data-skin='blade'] :is(.home, .welcome)::after { background-size: 100px 150px; opacity: .5; animation: blade-chuva-longe 1.4s linear infinite; }
+@keyframes blade-chuva { to { transform: translateY(240px); } }
+@keyframes blade-chuva-longe { to { transform: translateY(150px); } }
+:root[data-skin='blade'] ::selection { background: rgba(255, 45, 149, .42); color: #fff; }
+:root[data-skin='blade'] :focus-visible { outline: 1px solid var(--ciano); outline-offset: 2px; }
+:root[data-skin='blade'] ::placeholder { color: #50687c; }
+/* barras de cima: vidro escuro com a linha de neon */
+:root[data-skin='blade'] :is(.home-top, .ws-top, .gd-top) { background: rgba(4, 7, 13, .9); color: #cfe7f4; border-bottom: 1px solid rgba(56, 230, 255, .45); box-shadow: 0 0 18px rgba(56, 230, 255, .18); --ink: #cfe7f4; --muted: #86a6bd; }
+:root[data-skin='blade'] :is(.brand, .gd-top h1) { font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: #ffd3e8; text-shadow: var(--brilho-m); }
+:root[data-skin='blade'] .home-top .brand { animation: blade-letreiro 7s infinite; }
+@keyframes blade-letreiro { 0%, 17%, 19.5%, 21%, 61%, 63%, 100% { opacity: 1; } 18%, 20%, 62% { opacity: .35; } }
+:root[data-skin='blade'] .proj-btn { font-family: var(--serif); color: #e6f7ff; }
+:root[data-skin='blade'] :is(.icon-btn, .user-btn, .proj-btn, .copia-btn, .tool):hover { background: rgba(56, 230, 255, .1); color: #effcff; box-shadow: inset 0 0 0 1px rgba(56, 230, 255, .35); }
+:root[data-skin='blade'] .tool.on { background: rgba(56, 230, 255, .16); color: var(--ciano); }
+:root[data-skin='blade'] .seg { background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px #1e3246; border-radius: 3px; }
+:root[data-skin='blade'] .seg-btn { color: #7f97ac; border-radius: 2px; }
+:root[data-skin='blade'] .seg-btn.on { background: rgba(56, 230, 255, .14); color: #effcff; box-shadow: inset 0 -2px 0 var(--ciano); }
+/* botões: contorno de neon; o principal em magenta */
+:root[data-skin='blade'] .btn { background: rgba(8, 14, 24, .75); color: #c4f4ff; border: 1px solid rgba(56, 230, 255, .5); border-radius: 2px; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+:root[data-skin='blade'] .btn:hover { background: rgba(56, 230, 255, .1); border-color: var(--ciano); box-shadow: var(--brilho-c); filter: none; }
+:root[data-skin='blade'] .btn.primary { background: rgba(255, 45, 149, .15); color: #ffe3f0; border-color: var(--magenta); font-weight: 400; box-shadow: 0 0 10px rgba(255, 45, 149, .35); text-shadow: 0 0 6px rgba(255, 45, 149, .8); }
+:root[data-skin='blade'] .btn.primary:hover { background: rgba(255, 45, 149, .25); box-shadow: var(--brilho-m); filter: none; }
+:root[data-skin='blade'] .btn.danger { color: #ff9ab4; border-color: rgba(255, 92, 134, .6); }
+:root[data-skin='blade'] .btn.ghost { background: transparent; border-color: transparent; }
+:root[data-skin='blade'] .btn.ghost:hover { border-color: rgba(56, 230, 255, .45); box-shadow: none; }
+:root[data-skin='blade'] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) { background: rgba(3, 6, 12, .85); color: #dff3ff; border: 1px solid #22394f; border-radius: 2px; caret-color: var(--ciano); }
+:root[data-skin='blade'] :is(input, select, textarea):focus { border-color: var(--ciano); box-shadow: 0 0 0 1px rgba(56, 230, 255, .6), 0 0 14px rgba(56, 230, 255, .25); outline: none; }
+:root[data-skin='blade'] .tool-select { background: rgba(255, 255, 255, .04) !important; }
+/* fichário, painel lateral e índice do guia */
+:root[data-skin='blade'] :is(.ws-binder, .ws-side, .gd-nav) { background: rgba(7, 11, 19, .95); border-color: #18293b; }
+:root[data-skin='blade'] .b-row:hover { background: rgba(56, 230, 255, .06); }
+:root[data-skin='blade'] .b-row.sel { background: linear-gradient(90deg, rgba(56, 230, 255, .2), rgba(56, 230, 255, .03)); box-shadow: inset 2px 0 0 var(--ciano); color: #effcff; }
+:root[data-skin='blade'] .b-row.root { color: var(--ambar); letter-spacing: .14em; }
+:root[data-skin='blade'] .b-row.root .b-ico { color: var(--ambar); }
+:root[data-skin='blade'] .tabs { background: rgba(7, 11, 19, .97); border-bottom-color: #18293b; }
+:root[data-skin='blade'] .tab.on { color: #effcff; border-bottom-color: var(--ciano); text-shadow: 0 0 8px rgba(56, 230, 255, .6); }
+/* página: vidro escuro sobre a cidade molhada */
+:root[data-skin='blade'] :is(.ed-tools, .ed-foot) { background: rgba(5, 9, 16, .92); border-color: #18293b; }
+:root[data-skin='blade'] .ed-page { background: rgba(9, 14, 25, .93); border: 1px solid rgba(56, 230, 255, .16); box-shadow: 0 18px 50px rgba(0, 0, 0, .6); margin-top: 22px; margin-bottom: 22px; }
+:root[data-skin='blade'] .ed-title { color: #eafcff; text-shadow: 0 0 10px rgba(56, 230, 255, .45); }
+:root[data-skin='blade'] .ed-body { color: #d9e7f2; caret-color: var(--magenta); }
+:root[data-skin='blade'] :is(.scenes-head, .scene-table-wrap, .tl-wrap, .beats, .sb, .smap) { background: rgba(7, 11, 19, .93); }
+/* cortiça: grade de monitor */
+:root[data-skin='blade'] .cork { background-color: #060a12; background-image: linear-gradient(rgba(56, 230, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 230, 255, .07) 1px, transparent 1px); background-size: 32px 32px; }
+:root[data-skin='blade'] .card { background: #0d1625; border: 1px solid #213a52; border-radius: 2px; box-shadow: 0 10px 24px rgba(0, 0, 0, .55); }
+:root[data-skin='blade'] .card.sel { box-shadow: 0 0 0 2px var(--ciano), var(--brilho-c); }
+:root[data-skin='blade'] .card-head { border-bottom-color: rgba(255, 45, 149, .55); }
+:root[data-skin='blade'] .card.add { background: rgba(56, 230, 255, .04); color: var(--ciano); border: 1px dashed rgba(56, 230, 255, .5); box-shadow: none; }
+:root[data-skin='blade'] .beat-col { background: rgba(10, 16, 27, .92); border: 1px solid #18293b; }
+/* janelas e menus */
+:root[data-skin='blade'] .modal-back { background: rgba(1, 3, 8, .72); }
+:root[data-skin='blade'] :is(.modal, .menu) { background: #090f1a; border: 1px solid rgba(56, 230, 255, .4); border-radius: 3px; box-shadow: var(--shadow-lg); }
+:root[data-skin='blade'] .modal-head { border-bottom: 1px solid #18293b; padding-bottom: 10px; }
+:root[data-skin='blade'] .modal-head h2 { font-family: var(--ui); font-weight: 400; text-transform: uppercase; letter-spacing: .12em; color: var(--ciano); text-shadow: 0 0 8px rgba(56, 230, 255, .5); }
+:root[data-skin='blade'] .modal-foot { border-top-color: #18293b; }
+:root[data-skin='blade'] :is(.menu-item:hover, .menu-item:focus) { background: rgba(56, 230, 255, .12); color: #effcff; box-shadow: inset 2px 0 0 var(--ciano); }
+:root[data-skin='blade'] .menu-sep { background: #1b2e42; }
+:root[data-skin='blade'] .menu-head { color: var(--ambar); letter-spacing: .12em; }
+:root[data-skin='blade'] .toast { background: #0b0f1a; color: #ffe6f1; border: 1px solid var(--magenta); border-radius: 3px; box-shadow: 0 0 18px rgba(255, 45, 149, .35); }
+:root[data-skin='blade'] .toast .link { color: var(--ciano); }
+:root[data-skin='blade'] .toast.error { background: #2a0a14; }
+/* lista de projetos: o título num letreiro de neon */
+:root[data-skin='blade'] .home-head h1 { font-family: 'Monoton', var(--serif); font-size: 34px; letter-spacing: .04em; color: #ff8ac6; text-shadow: var(--brilho-m); }
+:root[data-skin='blade'] :is(.home-where, .home-main > .muted, .proj-deleted) { color: #8fa9bd; }
+:root[data-skin='blade'] .proj-card { background: rgba(9, 14, 25, .9); border: 1px solid #1e3448; border-radius: 3px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+:root[data-skin='blade'] .proj-card:hover { border-color: var(--ciano); box-shadow: 0 0 0 1px var(--ciano), 0 0 22px rgba(56, 230, 255, .25); }
+:root[data-skin='blade'] .proj-card h2 { font-weight: 700; color: #effcff; }
+:root[data-skin='blade'] .proj-card-top { color: var(--ambar); }
+:root[data-skin='blade'] .home-main .linkish { color: #86a6bd; }
+:root[data-skin='blade'] .home-main .linkish:hover { color: var(--ciano); }
+:root[data-skin='blade'] .welcome-box { background: rgba(9, 14, 25, .92); border: 1px solid rgba(56, 230, 255, .35); box-shadow: var(--shadow-lg); }
+:root[data-skin='blade'] .welcome-brand { color: #ff8ac6; text-shadow: var(--brilho-m); }
+/* guia */
+:root[data-skin='blade'] :is(.gd-card, .gd-stage, .gd-wheel-wrap, .gd-page > .gd-story) { background: rgba(9, 14, 25, .92); border: 1px solid #1e3448; box-shadow: none; }
+:root[data-skin='blade'] :is(.gd-head h2, .gd-card h3, .gd-stage h3) { color: #effcff; }
+:root[data-skin='blade'] .gd-group-t { color: var(--ambar); letter-spacing: .14em; }
+:root[data-skin='blade'] .gd-nav-item.active { background: rgba(56, 230, 255, .12); box-shadow: inset 2px 0 0 var(--ciano); color: #effcff; }
+:root[data-skin='blade'] .gd-in-story { background: rgba(255, 45, 149, .06); border-left-color: var(--magenta); }
+:root[data-skin='blade'] .gd-w-comum { fill: #0c1524; } :root[data-skin='blade'] .gd-w-especial { fill: #1a1030; }
+:root[data-skin='blade'] .gd-count { background: #0f1c2c; color: var(--ciano); }
+:root[data-skin='blade'] :is(.chip, .badge, .gd-chip) { background: rgba(56, 230, 255, .08); color: #bdefff; border: 1px solid rgba(56, 230, 255, .35); }
+:root[data-skin='blade'] ::-webkit-scrollbar { width: 10px; height: 10px; background: #060a12; }
+:root[data-skin='blade'] ::-webkit-scrollbar-thumb { background: #1d3246; border: 2px solid #060a12; }
+:root[data-skin='blade'] ::-webkit-scrollbar-thumb:hover { background: #2c5470; }
+@supports not selector(::-webkit-scrollbar) { :root[data-skin='blade'] * { scrollbar-color: #1d3246 #060a12; } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin='blade'] :is(.home, .welcome)::before, :root[data-skin='blade'] :is(.home, .welcome)::after, :root[data-skin='blade'] .home-top .brand { animation: none; }
+}
+
+/* ================================================================== */
+/* Cabine do capitão (tábuas de mogno, latão, lampião, cartas náuticas) */
+/* ================================================================== */
+:root[data-skin='cabine'] {
+  --bg: #3a1c0e; --panel: #ead7b0; --surface: #f6ead0; --surface-2: #efdfbd; --card: #f8eed7;
+  --ink: #2b1b0f; --muted: #75583a; --line: #c4a274; --line-2: #dcc396;
+  --accent: #1d3b5c; --accent-ink: #f6ead0; --accent-soft: #d5dde4; --sel: #e3cc9d;
+  --ok: #2f6b3a; --warn: #8a5a00; --danger: #9b2318; --cork: #6b3f22;
+  --shadow: 0 2px 4px rgba(25, 10, 0, .25), 0 10px 26px rgba(25, 10, 0, .28);
+  --shadow-lg: 0 18px 50px rgba(10, 4, 0, .6);
+  --serif: 'EB Garamond', Garamond, Georgia, serif;
+  --letreiro: 'IM Fell English SC', 'EB Garamond', Georgia, serif;
+  --latao: linear-gradient(#f6dc8e, #c8963a 48%, #8a5f1c 52%, #d6aa50);
+  --corda: linear-gradient(rgba(255, 255, 255, .32), transparent 45%, rgba(0, 0, 0, .35)), repeating-linear-gradient(-55deg, #d9b97f 0 3px, #9c7840 3px 5px, #ead2a0 5px 6px, #b8925a 6px 8px);
+  --tabuas: radial-gradient(75% 65% at 50% -6%, rgba(255, 190, 100, .42), rgba(255, 170, 80, .12) 45%, transparent 72%),
+    radial-gradient(140% 110% at 50% 40%, transparent 48%, rgba(12, 4, 0, .62)),
+    #3a1c0e url(../texturas/tabuas.jpg) repeat;
+  --carta: linear-gradient(rgba(110, 72, 30, .09) 1px, transparent 1px) 0 0 / 100% 46px,
+    linear-gradient(90deg, rgba(110, 72, 30, .09) 1px, transparent 1px) 0 0 / 46px 100%,
+    #ead7b0 url(../texturas/papel.jpg);
+  --diario: #f6ead0 url(../texturas/papel.jpg);
+  accent-color: #1d3b5c;
+  color-scheme: light;
+}
+:root[data-skin='cabine'] body, :root[data-skin='cabine'] :is(.home, .welcome, .guide, .gd-main, .ws-main) { background: var(--tabuas); }
+:root[data-skin='cabine'] ::selection { background: rgba(29, 59, 92, .22); }
+:root[data-skin='cabine'] :focus-visible { outline: 2px solid #1d3b5c; outline-offset: 2px; }
+/* barras de cima: madeira escura com um friso de latão */
+:root[data-skin='cabine'] :is(.home-top, .ws-top, .gd-top) { background: linear-gradient(rgba(20, 8, 2, .55), rgba(20, 8, 2, .72)), #3a1c0e url(../texturas/tabuas.jpg); color: #f3e2bd; border-bottom: 3px solid #b8862b; border-image: linear-gradient(#f6dc8e, #b8862b 55%, #6e4a12) 1; box-shadow: 0 4px 10px rgba(0, 0, 0, .45); --ink: #f3e2bd; --muted: #d9bf8f; --sel: rgba(242, 212, 136, .14); }
+:root[data-skin='cabine'] :is(.brand, .gd-top h1) { font-family: var(--letreiro); font-weight: 400; font-size: 21px; color: #f2d488; letter-spacing: .03em; text-shadow: 0 1px 0 #000, 0 0 10px rgba(242, 212, 136, .25); }
+:root[data-skin='cabine'] .proj-btn { color: #f3e2bd; font-variant-numeric: lining-nums; }
+:root[data-skin='cabine'] :is(.home-top, .ws-top, .gd-top) :is(.btn.ghost, .icon-btn, .user-btn, .copia-btn, .save-status) { color: #f3e2bd; }
+:root[data-skin='cabine'] :is(.home-top, .ws-top, .gd-top) .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+:root[data-skin='cabine'] :is(.home-top, .ws-top, .gd-top) :is(.icon-btn, .user-btn, .proj-btn, .copia-btn, .btn.ghost):hover { background: rgba(242, 212, 136, .14); }
+:root[data-skin='cabine'] .seg { background: rgba(0, 0, 0, .35); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+:root[data-skin='cabine'] .seg-btn { color: #e6cfa0; }
+:root[data-skin='cabine'] .seg-btn.on { background: var(--latao); color: #2b1b0f; box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+/* botões: pergaminho com borda de latão; o principal em couro azul-marinho */
+:root[data-skin='cabine'] .btn { background: linear-gradient(#fbf3de, #ead6ac); color: #2b1b0f; border: 1px solid #8f6a35; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(40, 18, 4, .35); }
+:root[data-skin='cabine'] .btn:hover { filter: none; background: linear-gradient(#fff8e6, #f0dfb8); border-color: #6e4a12; }
+:root[data-skin='cabine'] .btn.primary { background: linear-gradient(#2a5079, #1a3554 55%, #142a44); color: #f8ecd0; border-color: #c9a24a; box-shadow: inset 0 0 0 1px rgba(242, 212, 136, .25), inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 4px rgba(10, 4, 0, .45); text-shadow: 0 -1px 0 rgba(0, 0, 0, .4); }
+:root[data-skin='cabine'] .btn.primary:hover { background: linear-gradient(#335d8a, #1f3e62 55%, #17304e); border-color: #e0bd62; }
+:root[data-skin='cabine'] .btn.danger { color: #9b2318; }
+:root[data-skin='cabine'] .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+:root[data-skin='cabine'] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) { background: #fbf4e2; border: 1px solid #b08a55; border-radius: 4px; box-shadow: inset 0 1px 2px rgba(60, 30, 5, .18); }
+:root[data-skin='cabine'] :is(input, select, textarea):focus { border-color: #1d3b5c; box-shadow: 0 0 0 2px rgba(29, 59, 92, .25); outline: none; }
+/* fichário e painel lateral: cartas náuticas, com a rosa dos ventos no canto */
+:root[data-skin='cabine'] :is(.ws-binder, .ws-side, .gd-nav) { background: var(--carta); border-color: #2a1408; box-shadow: 0 0 16px rgba(0, 0, 0, .45); position: relative; z-index: 1; }
+:root[data-skin='cabine'] .ws-binder { background: url(../texturas/rosa.svg) no-repeat right 14px bottom 18px / 150px auto, var(--carta); }
+:root[data-skin='cabine'] .b-row:hover { background: rgba(120, 80, 30, .12); }
+:root[data-skin='cabine'] .b-row.sel { background: rgba(29, 59, 92, .14); box-shadow: inset 3px 0 0 #1d3b5c; }
+:root[data-skin='cabine'] .b-row.root { font-family: var(--letreiro); font-weight: 400; font-size: 14px; letter-spacing: .06em; color: #1d3b5c; }
+:root[data-skin='cabine'] .b-row.root .b-words { font-family: var(--ui); font-size: 11px; letter-spacing: 0; }
+:root[data-skin='cabine'] .b-row.root .b-ico { color: #8a5f1c; }
+:root[data-skin='cabine'] .tabs { background: #e4cfa5; border-bottom-color: #b89463; }
+:root[data-skin='cabine'] .tab.on { border-bottom-color: #1d3b5c; }
+/* página: o diário de bordo, sobre as tábuas, à luz do lampião */
+:root[data-skin='cabine'] :is(.ed-tools, .ed-foot) { background: rgba(244, 230, 200, .96); border-color: #b89463; }
+:root[data-skin='cabine'] .ed-page { background: var(--diario); box-shadow: 0 2px 6px rgba(0, 0, 0, .4), 0 22px 50px rgba(10, 4, 0, .5); margin-top: 26px; margin-bottom: 26px; }
+:root[data-skin='cabine'] .ed-title { color: #1d3b5c; font-variant-numeric: lining-nums; }
+:root[data-skin='cabine'] .ed-body { color: #2b1b0f; }
+:root[data-skin='cabine'] :is(.scenes-head, .scene-table-wrap, .tl-wrap, .beats, .sb, .smap) { background: var(--carta); }
+/* cortiça: a mesa de cartas, com os cartões presos por tachas de latão */
+:root[data-skin='cabine'] .cork { background: url(../texturas/rosa.svg) no-repeat right 30px bottom 30px / 260px auto, var(--carta); }
+:root[data-skin='cabine'] .card { background: var(--diario); box-shadow: 0 2px 3px rgba(0, 0, 0, .3), 0 10px 20px rgba(40, 18, 4, .3); }
+:root[data-skin='cabine'] .card::before { content: ''; position: absolute; top: -6px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #fff4c6, #d8a943 42%, #7a5216 78%); box-shadow: 0 2px 2px rgba(0, 0, 0, .45); z-index: 2; pointer-events: none; }
+:root[data-skin='cabine'] .card.add::before { display: none; }
+:root[data-skin='cabine'] .card-head { border-bottom-color: rgba(29, 59, 92, .45); }
+:root[data-skin='cabine'] .card.add { background: rgba(255, 248, 230, .5); color: #1d3b5c; border: 2px dashed rgba(29, 59, 92, .45); box-shadow: none; }
+:root[data-skin='cabine'] .beat-col { background: rgba(234, 215, 176, .92); border: 1px solid #b89463; }
+/* janelas: diário com moldura de madeira e latão; corda como separador */
+:root[data-skin='cabine'] .modal-back { background: rgba(20, 8, 0, .5); }
+:root[data-skin='cabine'] .modal { background: var(--diario); border: 1px solid #8a5f1c; border-radius: 6px; box-shadow: 0 0 0 4px #3a1c0e, 0 0 0 5px #c9a24a, var(--shadow-lg); }
+:root[data-skin='cabine'] .modal-head h2 { font-family: var(--serif); font-weight: 700; font-size: 20px; color: #1d3b5c; font-variant-numeric: lining-nums; }
+:root[data-skin='cabine'] .modal-foot { border-top: 0; background: var(--corda); background-size: calc(100% - 40px) 5px; background-position: top center; background-repeat: no-repeat; padding-top: 16px; }
+:root[data-skin='cabine'] .menu { background: var(--diario); border: 1px solid #8a5f1c; box-shadow: 0 0 0 1px rgba(201, 162, 74, .4), var(--shadow-lg); }
+:root[data-skin='cabine'] :is(.menu-item:hover, .menu-item:focus) { background: #1d3b5c; color: #f6ead0; }
+:root[data-skin='cabine'] .menu-sep { height: 4px; border-radius: 2px; background: var(--corda); margin: 6px 8px; }
+:root[data-skin='cabine'] .menu-head { color: #1d3b5c; }
+:root[data-skin='cabine'] .toast { background: linear-gradient(#22456b, #142a44); color: #f8ecd0; border: 1px solid #c9a24a; }
+:root[data-skin='cabine'] .toast .link { color: #f2d488; }
+/* lista de projetos: a vigia, o título e os diários emoldurados */
+:root[data-skin='cabine'] .home-head::before { content: ''; flex: none; width: 58px; height: 58px; background: url(../texturas/vigia.svg) center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); }
+:root[data-skin='cabine'] .home-head h1 { font-family: var(--letreiro); font-size: 34px; color: #f6e2b0; text-shadow: 0 2px 3px rgba(0, 0, 0, .7); }
+:root[data-skin='cabine'] :is(.home-where, .home-main > .muted, .proj-deleted) { color: #f0dcb4; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+:root[data-skin='cabine'] .home-main .muted:not(.proj-card *) { color: #ecd6aa; }
+:root[data-skin='cabine'] .home-main .linkish { color: #ecd3a2; }
+:root[data-skin='cabine'] .home-main .linkish:hover { color: #fff1cc; }
+:root[data-skin='cabine'] .home-more-sep { color: #d9bf8f; }
+:root[data-skin='cabine'] .proj-card { background: var(--diario); border: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(122, 82, 22, .45), inset 0 0 0 4px #f6ead0, inset 0 0 0 5px rgba(201, 162, 74, .8), 0 3px 6px rgba(0, 0, 0, .4), 0 14px 30px rgba(10, 4, 0, .4); }
+:root[data-skin='cabine'] .proj-card h2 { color: #1d3b5c; font-variant-numeric: lining-nums; }
+:root[data-skin='cabine'] .proj-card-top { color: #8a5f1c; }
+:root[data-skin='cabine'] .welcome-box { background: var(--diario); border: 1px solid #8a5f1c; box-shadow: 0 0 0 4px #3a1c0e, 0 0 0 5px #c9a24a, var(--shadow-lg); }
+:root[data-skin='cabine'] .welcome-brand { font-family: var(--letreiro); color: #1d3b5c; }
+/* guia */
+:root[data-skin='cabine'] .gd-page { background: transparent; }
+:root[data-skin='cabine'] .gd-head { background: var(--diario); padding: 14px 18px 4px; margin-bottom: 14px; box-shadow: var(--shadow); }
+:root[data-skin='cabine'] :is(.gd-card, .gd-stage, .gd-wheel-wrap, .gd-page > .gd-story) { background: var(--diario); border-color: #c4a274; }
+:root[data-skin='cabine'] :is(.gd-head h2, .gd-card h3, .gd-stage h3) { color: #1d3b5c; font-variant-numeric: lining-nums; }
+:root[data-skin='cabine'] :is(.gd-group-t, .gd-tip) { color: #f0dcb4; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+:root[data-skin='cabine'] .gd-tip .link { color: #f2d488; }
+:root[data-skin='cabine'] .gd-nav-item.active { background: rgba(29, 59, 92, .14); box-shadow: inset 3px 0 0 #1d3b5c; }
+:root[data-skin='cabine'] .gd-in-story { background: rgba(255, 250, 235, .6); border-left-color: #1d3b5c; }
+:root[data-skin='cabine'] .gd-w-comum { fill: #f8eed7; } :root[data-skin='cabine'] .gd-w-especial { fill: #e8d2a4; }
+:root[data-skin='cabine'] .gd-count { background: #1d3b5c; color: #f6ead0; }
+:root[data-skin='cabine'] :is(.chip, .badge, .gd-chip) { background: #f3e4c2; border-color: #b08a55; color: #4a3218; }
+:root[data-skin='cabine'] ::-webkit-scrollbar { width: 12px; height: 12px; background: #2a1408; }
+:root[data-skin='cabine'] ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #f2d488, #b8862b 50%, #7a5216); border-radius: 6px; border: 2px solid #2a1408; }
+@supports not selector(::-webkit-scrollbar) { :root[data-skin='cabine'] * { scrollbar-color: #b8862b #2a1408; } }
 
 /* Aparência: escolha do visual */
 .skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
