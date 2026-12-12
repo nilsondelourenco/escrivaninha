@@ -1,6 +1,6 @@
 {
- "name": "Escrivaninha",
- "short_name": "Escrivaninha",
+ "name": "Bonfire",
+ "short_name": "Bonfire",
  "description": "Escrever livros e roteiros, com os textos no seu OneDrive.",
  "lang": "pt-BR",
  "start_url": "./",

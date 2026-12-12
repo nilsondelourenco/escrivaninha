@@ -1,4 +1,4 @@
-# Escrivaninha
+# Bonfire
 
 Programa de escrita com a estrutura do Scrivener (fichário, cortiça, sinopses, notas, versões, metas)
 e do yWriter (ficha da cena, personagens, lugares e objetos por cena, etapas, diário, linha do tempo).
@@ -16,9 +16,20 @@ DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90) e Windows XP. Esses 
 jeito dos sistemas antigos: não usam logotipos nem arquivos deles, e os nomes são marcas dos seus donos.
 
 Abra em https://nilsondelourenco.github.io/escrivaninha/ e entre com uma conta pessoal da Microsoft.
+O programa se chamava Escrivaninha: o endereço e a pasta do OneDrive continuam com esse nome.
 
 **Privacidade:** este repositório guarda só o programa. Os textos de cada pessoa ficam no OneDrive
 dela, na pasta *Aplicativos › Escrivaninha*, e o programa só tem permissão para essa pasta.
 
-Letras dos visuais: VT323, Press Start 2P, Pixelify Sans e Courier Prime (SIL Open Font License) e
-Special Elite (Apache 2.0); as licenças estão em `assets/fonts/`.
+## Créditos
+
+- Criado por Nilson De Lourenço. Programação: Claude, da Anthropic.
+- Guia de escrita: resumos e historinhas originais, com ideias de Aristóteles (*Poética*),
+  Joseph Campbell (*O herói de mil faces*), Christopher Vogler (*A jornada do escritor*),
+  Margaret Mark e Carol S. Pearson (*O herói e o fora da lei*), Vladimir Propp (*Morfologia do
+  conto maravilhoso*), Christopher Booker (*The Seven Basic Plots*) e Blake Snyder (*Save the Cat!*).
+- Inspirações: Scrivener, yWriter e Celtx. Esses nomes e os dos sistemas imitados nos visuais
+  são marcas dos seus donos; o Bonfire não tem ligação com eles.
+
+Letras: Literata, EB Garamond, Courier Prime, VT323, Press Start 2P e Pixelify Sans (SIL Open Font
+License 1.1) e Special Elite (Licença Apache 2.0); as licenças estão em `assets/fonts/`.

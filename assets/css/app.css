@@ -963,6 +963,20 @@ button.map-row:hover { background: var(--panel); }
 .gd-back { padding: 6px 10px; gap: 6px; }
 @media (max-width: 600px) { .gd-back span { display: none; } }
 
+/* Créditos */
+.credits { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+.credits-head { display: flex; align-items: center; gap: 14px; }
+.credits-head img { flex: none; border-radius: 12px; }
+.credits-head > div { display: flex; flex-direction: column; gap: 2px; }
+.credits-name { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+.credits-who { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 4px 0; }
+.credits-who dt { color: var(--muted); }
+.credits-who dd { margin: 0; font-weight: 600; }
+.credits h3 { margin: 8px 0 0; font-size: 15px; }
+.credits p { margin: 0; line-height: 1.5; }
+.credits-list { margin: 0; padding-left: 20px; line-height: 1.55; }
+.home-more-sep { color: var(--muted); }
+
 /* Escrivaninha — visuais à escolha (Aparência). O "Clássico" é o app.css puro.
    Cada visual troca as variáveis de cor e de letra e, quando precisa, o jeito das peças. */
 
@@ -1754,7 +1768,7 @@ button.map-row:hover { background: var(--panel); }
 :root[data-skin='mac84'] .proj-trash:hover { background: #000; color: #fff; }
 /* a lista de projetos numa janela branca sobre a mesa pontilhada */
 :root[data-skin='mac84'] .home-main { background: #fff; border: 1px solid #000; box-shadow: 1px 1px 0 #000; margin-top: 22px; margin-bottom: 30px; padding-top: 0; max-width: 1040px; }
-:root[data-skin='mac84'] .home-main::before { content: 'Escrivaninha'; display: block; height: 22px; line-height: 21px; margin: 0 -20px 16px; text-align: center; font-family: var(--pixel); font-size: 14px; border-bottom: 1px solid #000; background: linear-gradient(#fff, #fff) center / 9.5em 100% no-repeat, var(--listras) 0 4px / 100% 12px no-repeat, #fff; }
+:root[data-skin='mac84'] .home-main::before { content: 'Bonfire'; display: block; height: 22px; line-height: 21px; margin: 0 -20px 16px; text-align: center; font-family: var(--pixel); font-size: 14px; border-bottom: 1px solid #000; background: linear-gradient(#fff, #fff) center / 6.5em 100% no-repeat, var(--listras) 0 4px / 100% 12px no-repeat, #fff; }
 :root[data-skin='mac84'] .toast { background: #fff; color: #000; border: 3px double #000; box-shadow: 1px 1px 0 #000; }
 :root[data-skin='mac84'] .toast .link { color: #000; text-decoration: underline; }
 :root[data-skin='mac84'] .gd-nav { background: #fff; border-right: 1px solid #000; }
