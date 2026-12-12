@@ -12,9 +12,9 @@ mudou em outro aparelho, a outra versão fica guardada). Traz um Guia de escrita
 herói desenhada, arquétipos de Vogler, de Mark e Pearson e de Propp, estruturas, os 7 enredos de
 Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O visual pode ser
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
-DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner e Cabine do capitão.
-Os visuais só imitam o jeito dos sistemas antigos e o clima do filme: não usam logotipos, imagens nem
-arquivos deles, e os nomes são marcas dos seus donos.
+DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner, Cabine do capitão,
+Word e Minimalista. Os visuais só imitam o jeito dos sistemas e programas e o clima do filme: não usam
+logotipos, imagens nem arquivos deles, e os nomes são marcas dos seus donos.
 
 Abra em https://nilsondelourenco.github.io/escrivaninha/ e entre com uma conta pessoal da Microsoft.
 Cada publicação tem um número de versão (o atual aparece nos Créditos e no fim da lista de projetos).
@@ -30,9 +30,9 @@ dela, na pasta *Aplicativos › Escrivaninha*, e o programa só tem permissão p
   Joseph Campbell (*O herói de mil faces*), Christopher Vogler (*A jornada do escritor*),
   Margaret Mark e Carol S. Pearson (*O herói e o fora da lei*), Vladimir Propp (*Morfologia do
   conto maravilhoso*), Christopher Booker (*The Seven Basic Plots*) e Blake Snyder (*Save the Cat!*).
-- Inspirações: Scrivener, yWriter e Celtx; os visuais lembram sistemas antigos e o filme Blade Runner
-  (1982). Esses nomes são marcas dos seus donos; o Bonfire não tem ligação com eles.
+- Inspirações: Scrivener, yWriter e Celtx; os visuais lembram sistemas antigos, o Word e o filme
+  Blade Runner (1982). Esses nomes são marcas dos seus donos; o Bonfire não tem ligação com eles.
 
 Letras: Literata, EB Garamond, Courier Prime, VT323, Press Start 2P, Pixelify Sans, Share Tech Mono,
-Chakra Petch, Monoton e IM Fell English SC (SIL Open Font License 1.1) e Special Elite (Licença
+Chakra Petch, Monoton, IM Fell English SC e Inter (SIL Open Font License 1.1) e Special Elite (Licença
 Apache 2.0); as licenças estão em `assets/fonts/`.
