@@ -1,0 +1,52 @@
+// Escrivaninha: guarda o programa neste aparelho para ele abrir sem internet.
+// Os textos não passam por aqui: ficam no OneDrive e na cópia do aparelho (IndexedDB).
+const VERSAO = '014492fa791b';
+const CACHE = 'escrivaninha-' + VERSAO;
+const ARQUIVOS = ["./","assets/css/app.css?v=51fa1619ce","assets/fonts/courier-prime-latin-400-italic.woff2","assets/fonts/courier-prime-latin-400-normal.woff2","assets/fonts/courier-prime-latin-700-normal.woff2","assets/fonts/eb-garamond-latin-400-italic.woff2","assets/fonts/eb-garamond-latin-400-normal.woff2","assets/fonts/eb-garamond-latin-700-italic.woff2","assets/fonts/eb-garamond-latin-700-normal.woff2","assets/fonts/literata-latin-400-italic.woff2","assets/fonts/literata-latin-400-normal.woff2","assets/fonts/literata-latin-700-italic.woff2","assets/fonts/literata-latin-700-normal.woff2","assets/fonts/press-start-2p-latin-400-normal.woff2","assets/fonts/special-elite-latin-400-normal.woff2","assets/fonts/vt323-latin-400-normal.woff2","assets/icone-192.png","assets/icone-512.png","assets/icone-apple-180.png","assets/icone-mascara-512.png","assets/icone.svg","assets/js/app.js?v=51fa1619ce","assets/texturas/madeira.jpg","assets/texturas/metal.jpg","assets/texturas/papel.jpg","config.js?v=51fa1619ce","index.html","manifest.webmanifest"];
+const PAGINA = new URL('index.html', self.registration.scope).href;
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(ARQUIVOS.map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((ks) => Promise.all(ks.filter((k) => k.startsWith('escrivaninha-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+function comPrazo(req, ms) {
+  return new Promise((ok, falha) => {
+    const t = setTimeout(() => falha(new Error('A rede demorou demais.')), ms);
+    fetch(req).then((r) => { clearTimeout(t); ok(r); }, (e) => { clearTimeout(t); falha(e); });
+  });
+}
+
+self.addEventListener('fetch', (e) => {
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  if (u.origin !== self.location.origin) return; // OneDrive e Microsoft: direto, sem guardar nada
+  if (r.mode === 'navigate') {
+    // A página: da internet quando dá (para pegar a versão nova); senão, a guardada.
+    e.respondWith((async () => {
+      try {
+        const res = await comPrazo(r, 4500);
+        if (res.ok) (await caches.open(CACHE)).put(PAGINA, res.clone());
+        return res;
+      } catch {
+        return (await caches.match(PAGINA)) || (await caches.match(new URL('./', self.registration.scope).href)) || Response.error();
+      }
+    })());
+    return;
+  }
+  e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then((res) => {
+    if (res.ok && u.pathname.includes('/assets/')) {
+      const copia = res.clone();
+      caches.open(CACHE).then((c) => c.put(r, copia));
+    }
+    return res;
+  })));
+});
