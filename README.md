@@ -13,8 +13,11 @@ herói desenhada, arquétipos de Vogler, de Mark e Pearson e de Propp, estrutura
 Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O visual pode ser
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
 DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner, Cabine do capitão,
-Word e Minimalista. Os visuais só imitam o jeito dos sistemas e programas e o clima do filme: não usam
-logotipos, imagens nem arquivos deles, e os nomes são marcas dos seus donos.
+Word e Minimalista. Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
+cores do BASIC); no DOS, a tela azul ou um monitor de fósforo verde, âmbar ou branco; no Windows XP,
+azul, verde-oliva ou prateado; no Windows 3.11, cinco esquemas de cores do Windows 3.1 (Hotdog Stand,
+Bordeaux, Designer, Ocean e Arizona). Os visuais só imitam o jeito dos sistemas e programas e o clima
+do filme: não usam logotipos, imagens nem arquivos deles, e os nomes são marcas dos seus donos.
 
 Abra em https://nilsondelourenco.github.io/escrivaninha/ e entre com uma conta pessoal da Microsoft.
 Cada publicação tem um número de versão (o atual aparece nos Créditos e no fim da lista de projetos).
