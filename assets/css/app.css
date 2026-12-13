@@ -1036,6 +1036,9 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .home-exemplos { margin: 6px 0 22px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
 .home-exemplos-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .home-exemplos-head h2 { font-size: 16px; margin: 0; }
+/* Tela de entrada: a opção do Google, separada da Microsoft. */
+.entrar-outra { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.entrar-outra p { margin: 0 0 12px; }
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .ex-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
 .ex-card h3 { margin: 4px 0 0; font-size: 15.5px; }

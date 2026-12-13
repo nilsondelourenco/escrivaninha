@@ -7,9 +7,9 @@ lugares e objetos no texto, quadro de batidas, storyboard, mapa da história e u
 com imagens e rabiscos. Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
 
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos
-projetos, e o que se escreve offline vai para o OneDrive quando a conexão volta (se o mesmo texto
+projetos, e o que se escreve offline vai para a nuvem (OneDrive ou Google Drive) quando a conexão volta (se o mesmo texto
 mudou em outro aparelho, a outra versão fica guardada). O botão Salvar (ou Ctrl+S) leva tudo na hora
-para o OneDrive e diz a hora em que salvou, ou o que impediu; o texto tem zoom (− e + no rodapé), e as divisas entre o fichário,
+para a nuvem e diz a hora em que salvou, ou o que impediu; o texto tem zoom (− e + no rodapé), e as divisas entre o fichário,
 o texto e o painel lateral podem ser arrastadas. O Salvar como guarda mais uma cópia de todos os
 projetos numa pasta do computador (que pode estar dentro do Google Drive ou do Dropbox) ou num .zip. Traz um Guia de escrita com a jornada do
 herói desenhada, arquétipos de Vogler, de Mark e Pearson e de Propp, estruturas, os 7 enredos de
@@ -27,12 +27,18 @@ Na tela inicial há três projetos de exemplo para explorar, todos de domínio p
 de batidas e o storyboard; o roteiro de *A Cartomante* (Machado de Assis); e a peça *Auto da Barca do
 Inferno* (Gil Vicente). Os textos das cenas são adaptações novas.
 
-Abra em https://nilsondelourenco.github.io/escrivaninha/ e entre com uma conta pessoal da Microsoft.
+Abra em https://nilsondelourenco.github.io/escrivaninha/ e entre com uma conta pessoal da Microsoft
+(os projetos ficam no OneDrive) ou com uma conta Google (ficam no Google Drive). Com a Microsoft, se o
+navegador já estiver conectado à conta, o Bonfire entra sozinho. Com o Google, a autorização vale cerca
+de uma hora e se renova com um clique (um site sem servidor não consegue renová-la sozinho); o que se
+escreve enquanto isso fica guardado no aparelho.
 Cada publicação tem um número de versão (o atual aparece nos Créditos e no fim da lista de projetos).
 O programa se chamava Escrivaninha: o endereço e a pasta do OneDrive continuam com esse nome.
 
-**Privacidade:** este repositório guarda só o programa. Os textos de cada pessoa ficam no OneDrive
-dela, na pasta *Aplicativos › Escrivaninha*, e o programa só tem permissão para essa pasta.
+**Privacidade:** este repositório guarda só o programa. Os textos de cada pessoa ficam na nuvem dela:
+no OneDrive, na pasta *Aplicativos › Escrivaninha*, com permissão só para essa pasta; ou no Google Drive,
+na pasta *Meu Drive › Bonfire*, com a permissão `drive.file`, que só dá acesso aos arquivos que o
+próprio Bonfire criou.
 
 ## Créditos
 
