@@ -1,6 +1,10 @@
 /* Escrivaninha — estilos */
 
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/literata-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Fondamento'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/fondamento-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Fondamento'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/fondamento-latin-400-italic.woff2) format('woff2'); }
+@font-face { font-family: 'IM Fell English'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/im-fell-english-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IM Fell English'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/im-fell-english-latin-400-italic.woff2) format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/literata-latin-400-italic.woff2) format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/literata-latin-700-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: italic; font-weight: 700; font-display: swap; src: url(../fonts/literata-latin-700-italic.woff2) format('woff2'); }
@@ -1019,6 +1023,27 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .ex-autor { margin: 0; }
 .ex-desc { margin: 4px 0 10px; flex: 1; line-height: 1.45; }
 .ex-card .btn { align-self: flex-start; }
+
+/* Salvar como… */
+.salvar-como .sc-opcao { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.salvar-como .sc-opcao p { margin: 2px 0 0; }
+.salvar-como .sc-opcao.off { opacity: .6; }
+.salvar-como .sc-ico .ico { width: 22px; height: 22px; color: var(--accent); }
+.salvar-como .sc-opcao .btn { flex: none; }
+.salvar-como .sc-atual { display: flex; gap: 10px; align-items: center; margin: 8px 0 4px; }
+
+/* Easter egg: Camões (3 cliques no canto superior esquerdo e 3 no direito) */
+.modal.camoes-modal { background: #f3e6c4 url(../texturas/pergaminho.jpg); color: #3a2412; border: 1px solid #c9a970; max-width: 520px; }
+.camoes-modal .modal-head h2:empty { display: none; }
+.camoes-egg { text-align: center; padding: 4px 8px 10px; }
+.ce-titulo { font-family: 'Fondamento', Georgia, serif; font-size: 34px; color: #8b1e1a; margin: 0; }
+.ce-sub { font-family: 'IM Fell English', Georgia, serif; font-style: italic; margin: 2px 0 16px; color: #7a5a36; }
+.ce-versos { display: flex; flex-direction: column; gap: 2px; font-family: 'IM Fell English', Georgia, serif; font-size: 19px; line-height: 1.45; }
+.ce-versos span { opacity: 0; animation: ce-pena .9s ease forwards; animation-delay: calc(var(--i) * .45s + .2s); }
+.ce-versos span:first-child::first-letter { font-family: 'Fondamento', Georgia, serif; color: #8b1e1a; font-size: 1.6em; }
+.ce-assin { font-family: 'Fondamento', Georgia, serif; margin: 18px 0 0; color: #7a5a36; opacity: 0; animation: ce-pena 1s ease forwards; animation-delay: 4.2s; }
+@keyframes ce-pena { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .ce-versos span, .ce-assin { animation: none; opacity: 1; } }
 
 /* Escrivaninha — visuais à escolha (Aparência). O "Clássico" é o app.css puro.
    Cada visual troca as variáveis de cor e de letra e, quando precisa, o jeito das peças. */
@@ -2567,3 +2592,66 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='qbasic'] .gd-count { background: #000; color: #aaaaaa; }
 :root[data-skin='mac9'] .gd-count { background: #eeeeee; color: #000; }
 @media (max-width: 600px) { :root[data-skin='zx'] :is(.ws, .home, .welcome, .guide) { border-width: 8px; } }
+
+/* ================= Camões: pergaminho, tinta sépia, letra de pena e capitulares em vermelho ================= */
+:root[data-skin='camoes'] {
+  --bg: #efe0bd; --panel: #f1e3c0; --surface: #f8eed6; --surface-2: #efdfb7; --card: #faf2dc;
+  --ink: #3a2412; --muted: #7a5a36; --line: #c9a970; --line-2: #e0c994;
+  --accent: #8b1e1a; --accent-ink: #fbf3df; --accent-soft: #efd5c4; --sel: #ead6a6;
+  --ok: #3d6b2f; --warn: #8a5a00; --danger: #8b1e1a; --cork: #6b4a2a;
+  --shadow: 0 1px 3px rgba(60, 30, 5, .22), 0 8px 22px rgba(60, 30, 5, .18);
+  --shadow-lg: 0 18px 50px rgba(40, 20, 5, .4);
+  --serif: 'IM Fell English', 'EB Garamond', Georgia, serif;
+  --pena: 'Fondamento', 'IM Fell English', Georgia, serif;
+  --pergaminho: #f3e6c4 url(../texturas/pergaminho.jpg);
+  --couro: linear-gradient(rgba(255, 220, 160, .06), rgba(0, 0, 0, .18)), #4a2714;
+  --ouro: #e3c271;
+  accent-color: #8b1e1a;
+  color-scheme: light;
+}
+:root[data-skin='camoes'] body, :root[data-skin='camoes'] :is(.home, .welcome, .guide, .gd-main, .ws-main) { background: var(--pergaminho); }
+:root[data-skin='camoes'] ::selection { background: rgba(139, 30, 26, .18); }
+:root[data-skin='camoes'] :focus-visible { outline: 2px solid #8b1e1a; outline-offset: 2px; }
+/* barras de cima: capa de couro, com o nome em letra de pena dourada e uma pena antes dele */
+:root[data-skin='camoes'] :is(.home-top, .ws-top, .gd-top) { background: var(--couro); color: #f1e0b8; border-bottom: 2px solid #b88a3c; box-shadow: 0 2px 8px rgba(40, 18, 4, .35); }
+:root[data-skin='camoes'] :is(.brand, .gd-top h1) { font-family: var(--pena); font-weight: 400; font-size: 22px; color: var(--ouro); letter-spacing: .02em; }
+:root[data-skin='camoes'] .brand::before { content: ''; display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 2.5C13 4 8 9.5 6.2 16.6l-1.7 4.9 1.1.3 1.6-4.4C14 16 19.5 10.5 20.5 2.5z' fill='%23e3c271'/%3E%3Cpath d='M18 5.5C14 8.5 10.5 12.5 8 17.5' stroke='%234a2714' stroke-width='.9' fill='none'/%3E%3C/svg%3E") no-repeat center / contain; }
+:root[data-skin='camoes'] :is(.home-top, .ws-top, .gd-top) :is(.btn.ghost, .icon-btn, .user-btn, .copia-btn, .save-status, .proj-btn) { color: #f1e0b8; }
+:root[data-skin='camoes'] :is(.home-top, .ws-top, .gd-top) .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+:root[data-skin='camoes'] :is(.home-top, .ws-top, .gd-top) :is(.icon-btn, .user-btn, .proj-btn, .copia-btn, .btn.ghost):hover { background: rgba(227, 194, 113, .16); }
+:root[data-skin='camoes'] .ws-top .ws-save { background: transparent; color: #f1e0b8; border-color: rgba(227, 194, 113, .5); box-shadow: none; }
+:root[data-skin='camoes'] .seg { background: rgba(0, 0, 0, .25); }
+:root[data-skin='camoes'] .seg-btn { color: #ead7ad; }
+:root[data-skin='camoes'] .seg-btn.on { background: #f3e6c4; color: #3a2412; }
+/* títulos em letra de pena */
+:root[data-skin='camoes'] :is(h1, h2, h3, .ed-title, .proj-card h2, .ex-card h3, .modal h2, .insp-h) { font-family: var(--pena); font-weight: 400; letter-spacing: .01em; }
+:root[data-skin='camoes'] :is(h1, .ed-title) { color: #8b1e1a; }
+/* botões: pergaminho com borda sépia; o principal, vermelho de lacre com friso dourado */
+:root[data-skin='camoes'] .btn { background: linear-gradient(#fbf3de, #eedcb2); color: #3a2412; border: 1px solid #9c7a45; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 2px rgba(60, 30, 5, .2); }
+:root[data-skin='camoes'] .btn:hover { filter: none; background: linear-gradient(#fff7e4, #f2e2bd); border-color: #7a5a2a; }
+:root[data-skin='camoes'] .btn.primary { background: linear-gradient(#a3302a, #8b1e1a 55%, #721612); color: #fbefd6; border-color: #d2ab5a; box-shadow: inset 0 0 0 1px rgba(227, 194, 113, .3), 0 1px 3px rgba(60, 10, 5, .35); }
+:root[data-skin='camoes'] .btn.primary:hover { background: linear-gradient(#b0382f, #96231e 55%, #7b1914); }
+:root[data-skin='camoes'] .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+:root[data-skin='camoes'] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) { background: #fbf4e0; border: 1px solid #b8955c; border-radius: 4px; }
+:root[data-skin='camoes'] :is(input, select, textarea):focus { border-color: #8b1e1a; box-shadow: 0 0 0 2px rgba(139, 30, 26, .2); outline: none; }
+/* fichário e painel lateral: folhas de pergaminho mais escuras, com os títulos em vermelho */
+:root[data-skin='camoes'] :is(.ws-binder, .ws-side, .gd-nav) { background: linear-gradient(rgba(120, 80, 30, .08), rgba(120, 80, 30, .08)), var(--pergaminho); border-color: #c9a970; }
+:root[data-skin='camoes'] .b-row:hover { background: rgba(139, 30, 26, .07); }
+:root[data-skin='camoes'] .b-row.sel { background: rgba(139, 30, 26, .12); box-shadow: inset 3px 0 0 #8b1e1a; }
+:root[data-skin='camoes'] .b-row.root { font-family: var(--pena); font-weight: 400; font-size: 14.5px; letter-spacing: .02em; color: #8b1e1a; text-transform: none; }
+:root[data-skin='camoes'] .b-row.root .b-words { font-family: var(--ui); font-size: 11px; }
+:root[data-skin='camoes'] .tabs { background: rgba(214, 186, 128, .45); border-bottom-color: #c9a970; }
+:root[data-skin='camoes'] .tab.on { border-bottom-color: #8b1e1a; }
+/* página: pergaminho, texto em tipo antigo e a primeira letra em vermelho, como capitular */
+:root[data-skin='camoes'] :is(.ed-tools, .ed-foot) { background: rgba(243, 230, 196, .96); border-color: #c9a970; }
+:root[data-skin='camoes'] .ed-page { background: var(--pergaminho); box-shadow: 0 1px 3px rgba(60, 30, 5, .25), 0 14px 40px rgba(60, 30, 5, .22); border: 1px solid #d8bf8a; }
+:root[data-skin='camoes'] .ed-body { color: #3a2412; font-family: var(--serif); }
+:root[data-skin='camoes'] .ed-body:not(.script) > p:first-child::first-letter { font-family: var(--pena); color: #8b1e1a; font-size: 2.2em; line-height: 1; }
+:root[data-skin='camoes'] :is(.scenes-head, .scene-table-wrap, .tl-wrap, .beats, .sb, .smap, .cork) { background: var(--pergaminho); }
+:root[data-skin='camoes'] .card { background: #faf2dc; border: 1px solid #d8bf8a; box-shadow: 0 1px 3px rgba(60, 30, 5, .2), 0 8px 18px rgba(60, 30, 5, .14); }
+:root[data-skin='camoes'] .card-head { border-bottom-color: rgba(139, 30, 26, .35); }
+:root[data-skin='camoes'] .beat-col { background: rgba(243, 230, 196, .92); border: 1px solid #c9a970; }
+:root[data-skin='camoes'] :is(.proj-card, .ex-card, .home-exemplos) { background: rgba(250, 242, 220, .85); border-color: #d2b783; }
+:root[data-skin='camoes'] .modal { background: var(--pergaminho); }
+:root[data-skin='camoes'] .ed-body:focus-visible { outline: none; }

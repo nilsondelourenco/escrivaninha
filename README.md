@@ -10,12 +10,13 @@ Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guard
 projetos, e o que se escreve offline vai para o OneDrive quando a conexão volta (se o mesmo texto
 mudou em outro aparelho, a outra versão fica guardada). O botão Salvar (ou Ctrl+S) leva tudo na hora
 para o OneDrive e diz a hora em que salvou, ou o que impediu; o texto tem zoom (− e + no rodapé), e as divisas entre o fichário,
-o texto e o painel lateral podem ser arrastadas. Traz um Guia de escrita com a jornada do
+o texto e o painel lateral podem ser arrastadas. O Salvar como guarda mais uma cópia de todos os
+projetos numa pasta do computador (que pode estar dentro do Google Drive ou do Dropbox) ou num .zip. Traz um Guia de escrita com a jornada do
 herói desenhada, arquétipos de Vogler, de Mark e Pearson e de Propp, estruturas, os 7 enredos de
 Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O visual pode ser
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
 DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner, Cabine do capitão,
-Word e Minimalista. Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
+Camões (pergaminho e letra de pena), Word e Minimalista. Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
 cores do BASIC); no DOS, a tela azul ou um monitor de fósforo verde, âmbar ou branco; no Windows XP,
 azul, verde-oliva ou prateado; no Windows 3.11, cinco esquemas de cores do Windows 3.1 (Hotdog Stand,
 Bordeaux, Designer, Ocean e Arizona). Os visuais só imitam o jeito dos sistemas e programas e o clima
@@ -46,5 +47,5 @@ dela, na pasta *Aplicativos › Escrivaninha*, e o programa só tem permissão p
 Mapa do exemplo: dados de domínio público do Natural Earth (via world-atlas, licença ISC).
 
 Letras: Literata, EB Garamond, Courier Prime, VT323, Press Start 2P, Pixelify Sans, Share Tech Mono,
-Chakra Petch, Monoton, IM Fell English SC e Inter (SIL Open Font License 1.1) e Special Elite (Licença
+Chakra Petch, Monoton, IM Fell English, IM Fell English SC, Fondamento e Inter (SIL Open Font License 1.1) e Special Elite (Licença
 Apache 2.0); as licenças estão em `assets/fonts/`.
