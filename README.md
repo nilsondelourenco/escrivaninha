@@ -21,6 +21,11 @@ azul, verde-oliva ou prateado; no Windows 3.11, cinco esquemas de cores do Windo
 Bordeaux, Designer, Ocean e Arizona). Os visuais só imitam o jeito dos sistemas e programas e o clima
 do filme: não usam logotipos, imagens nem arquivos deles, e os nomes são marcas dos seus donos.
 
+Na tela inicial há três projetos de exemplo para explorar, todos de domínio público: o romance
+*A volta ao mundo em 80 dias* (Júlio Verne), com o mapa-múndi e o trajeto, a linha do tempo, o quadro
+de batidas e o storyboard; o roteiro de *A Cartomante* (Machado de Assis); e a peça *Auto da Barca do
+Inferno* (Gil Vicente). Os textos das cenas são adaptações novas.
+
 Abra em https://nilsondelourenco.github.io/escrivaninha/ e entre com uma conta pessoal da Microsoft.
 Cada publicação tem um número de versão (o atual aparece nos Créditos e no fim da lista de projetos).
 O programa se chamava Escrivaninha: o endereço e a pasta do OneDrive continuam com esse nome.
@@ -37,6 +42,8 @@ dela, na pasta *Aplicativos › Escrivaninha*, e o programa só tem permissão p
   conto maravilhoso*), Christopher Booker (*The Seven Basic Plots*) e Blake Snyder (*Save the Cat!*).
 - Inspirações: Scrivener, yWriter e Celtx; os visuais lembram sistemas antigos, o Word e o filme
   Blade Runner (1982). Esses nomes são marcas dos seus donos; o Bonfire não tem ligação com eles.
+
+Mapa do exemplo: dados de domínio público do Natural Earth (via world-atlas, licença ISC).
 
 Letras: Literata, EB Garamond, Courier Prime, VT323, Press Start 2P, Pixelify Sans, Share Tech Mono,
 Chakra Petch, Monoton, IM Fell English SC e Inter (SIL Open Font License 1.1) e Special Elite (Licença

@@ -1005,6 +1005,20 @@ button.map-row:hover { background: var(--panel); }
 body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !important; user-select: none !important; }
 @media (max-width: 1179px) { .grip-side { display: none !important; } }
 @media (max-width: 860px) { .ws-grip { display: none !important; } }
+.map-tok.salto { transition: none; }
+
+/* Prateleira de exemplos na tela inicial */
+.home-exemplos { margin: 6px 0 22px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.home-exemplos-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.home-exemplos-head h2 { font-size: 16px; margin: 0; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.ex-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper, var(--bg)); }
+.ex-card h3 { margin: 4px 0 0; font-size: 15.5px; }
+.ex-top { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.ex-top .ico { width: 16px; height: 16px; }
+.ex-autor { margin: 0; }
+.ex-desc { margin: 4px 0 10px; flex: 1; line-height: 1.45; }
+.ex-card .btn { align-self: flex-start; }
 
 /* Escrivaninha — visuais à escolha (Aparência). O "Clássico" é o app.css puro.
    Cada visual troca as variáveis de cor e de letra e, quando precisa, o jeito das peças. */
