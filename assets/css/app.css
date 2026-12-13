@@ -239,12 +239,13 @@ label.inline select { width: auto; }
 .ws-scrim { display: none; }
 
 @media (max-width: 1179px) {
-  .ws.show-side .ws-side { position: fixed; top: var(--top-h); right: 0; bottom: 0; z-index: 40; box-shadow: var(--shadow-lg); }
+  :root .ws.show-side .ws-side { position: fixed; top: var(--top-h); right: 0; bottom: 0; z-index: 40; box-shadow: var(--shadow-lg); }
   .ws.overlay .ws-scrim { display: block; position: fixed; inset: var(--top-h) 0 0 0; background: rgba(20, 15, 10, .3); z-index: 30; }
 }
 @media (max-width: 860px) {
-  .ws.show-binder .ws-binder { position: fixed; top: var(--top-h); left: 0; bottom: 0; z-index: 40; width: min(86vw, 330px); box-shadow: var(--shadow-lg); }
-  .ws.show-side .ws-side { width: min(92vw, 380px); }
+  /* O :root a mais vence o position: relative que alguns visuais (Relevo, Madeira, Cabine) põem nos painéis. */
+  :root .ws.show-binder .ws-binder { position: fixed; top: var(--top-h); left: 0; bottom: 0; z-index: 40; width: min(86vw, 330px); box-shadow: var(--shadow-lg); }
+  :root .ws.show-side .ws-side { width: min(92vw, 380px); }
   .seg-btn > span:not(.ico), .save-status > span:not(.ico), .goal-label, .ws-top .hide-narrow { display: none; }
   .proj-name { max-width: 40vw; }
   .presence { display: none; }
@@ -525,7 +526,27 @@ body.focus-mode[data-focus-theme='noite'] .manuscript hr::after { color: #6d655a
 .ws[data-view='board'] .ws-board, .ws[data-view='map'] .ws-map { display: block; }
 .ws:is([data-view='list'], [data-view='timeline'], [data-view='beats'], [data-view='board'], [data-view='map']) :is(.ws-editor, .ws-cork) { display: none; }
 @media (max-width: 1320px) { .ws-top .seg-btn:not(.on) > span:not(.ico) { display: none; } }
-@media (max-width: 600px) { .ws-top .seg-btn:is([data-v='beats'], [data-v='board'], [data-v='map']):not(.on) { display: none; } }
+@media (max-width: 780px) { .ws-top .seg-btn:is([data-v='beats'], [data-v='board'], [data-v='map']):not(.on) { display: none; } }
+/* Celular e telas estreitas: as vistas que saem da barra ficam no menu do projeto, que vira um ⋯ e nunca encolhe. */
+.proj-more { display: none; }
+@media (max-width: 780px) {
+  .ws-top > :not(.grow) { flex-shrink: 0; }
+  .proj-btn { min-width: 36px; justify-content: center; }
+  .proj-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .proj-btn .proj-down { display: none; }
+  .proj-btn .proj-more { display: inline-flex; }
+}
+@media (max-width: 600px) {
+  .ws-top .seg-btn:is([data-v='list'], [data-v='timeline']):not(.on) { display: none; }
+  /* Com outra vista aberta (o mapa, por exemplo), o botão dela toma o lugar da Cortiça. */
+  .ws-top:has(.seg-btn.on:not([data-v='editor'], [data-v='cork'])) .seg-btn[data-v='cork'] { display: none; }
+}
+@media (max-width: 380px) { .ws-top .ws-home { display: none; } }
+@media (max-width: 340px) {
+  .ws-top .seg-btn[data-v='cork']:not(.on) { display: none; }
+  .ws-top { gap: 0; padding: 0 2px; }
+  :root[data-skin] .ws-top .ws-save { padding-left: 4px; padding-right: 4px; }
+}
 
 .scenes, .timeline { padding: 16px 22px 40px; max-width: 1400px; }
 .scenes-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -805,7 +826,7 @@ button.map-row:hover { background: var(--panel); }
 .copia-btn.c-warn { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); background: color-mix(in srgb, var(--danger) 9%, transparent); }
 .copia-btn.c-send .ico { animation: spin 1.4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-@media (max-width: 600px) { .copia-btn span { display: none; } .copia-btn { padding: 0 6px; } }
+@media (max-width: 860px) { .copia-btn span { display: none; } .copia-btn { padding: 0 6px; } }
 .copia-panel { display: flex; flex-direction: column; gap: 12px; }
 .copia-status { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
 .copia-status .ico { width: 22px; height: 22px; margin-top: 1px; }
