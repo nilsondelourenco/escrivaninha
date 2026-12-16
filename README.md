@@ -4,7 +4,10 @@ Programa de escrita com a estrutura do Scrivener (fichário, cortiça, sinopses,
 e do yWriter (ficha da cena, personagens, lugares e objetos por cena, etapas, diário, linha do tempo).
 Também tem roteiro de cinema/TV e peça de teatro com formatação automática, marcação de personagens,
 lugares e objetos no texto, quadro de batidas, storyboard, mapa da história e uma área de Ideias
-com imagens e rabiscos. Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
+com imagens e rabiscos. No texto da cena, Inserir imagem (ou colar e arrastar) coloca JPEG, PNG, GIF,
+WebP, SVG, BMP e fotos HEIC do iPhone no meio do texto; HEIC e BMP viram JPEG ou PNG, o SVG é limpo,
+e a figura fica no mesmo depósito das outras imagens (`arquivos/`), então entra no Word, no EPUB e no PDF.
+Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
 
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos
 projetos, e o que se escreve offline vai para a nuvem (OneDrive ou Google Drive) quando a conexão volta (se o mesmo texto

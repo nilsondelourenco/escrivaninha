@@ -687,6 +687,18 @@ body.focus-mode[data-focus-theme='noite'] .manuscript hr::after { color: #6d655a
 
 /* Marcações de personagens, lugares e objetos no texto */
 .ed-body .tag { border-bottom: 2px solid var(--tagc); background: color-mix(in srgb, var(--tagc) 10%, transparent); border-radius: 2px; cursor: pointer; }
+/* Imagem dentro do texto */
+.editor { position: relative; }
+.tool.img-btn { gap: 4px; padding: 0 8px; font-size: 13px; }
+.tool.img-btn .ico { width: 16px; height: 16px; }
+.ed-body img.esc-img { max-width: 100%; height: auto; cursor: pointer; vertical-align: middle; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
+.ed-body img.esc-img.centro { display: block; margin: .6em auto; }
+.ed-body img.esc-img.direita { display: block; margin: .6em 0 .6em auto; }
+.ed-body img.esc-img.esc-sm { max-width: min(100%, 220px); }
+.ed-body img.esc-img.esc-md { max-width: min(100%, 420px); }
+.ed-body img.esc-img.esc-sel { outline: 2px solid var(--accent); outline-offset: 3px; }
+.esc-imgbar { position: absolute; z-index: 6; display: flex; flex-wrap: wrap; gap: 2px; max-width: calc(100% - 12px); padding: 3px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.esc-imgbar .tool { height: 28px; min-width: 28px; font-size: 12px; }
 .ed-body .tag.t-character { --tagc: #c0392b; }
 .ed-body .tag.t-place { --tagc: #2e8b57; }
 .ed-body .tag.t-object { --tagc: #2f6fb3; }
