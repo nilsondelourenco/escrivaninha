@@ -7,6 +7,8 @@ lugares e objetos no texto, quadro de batidas, storyboard, mapa da história e u
 com imagens e rabiscos. No texto da cena, Inserir imagem (ou colar e arrastar) coloca JPEG, PNG, GIF,
 WebP, SVG, BMP e fotos HEIC do iPhone no meio do texto; HEIC e BMP viram JPEG ou PNG, o SVG é limpo,
 e a figura fica no mesmo depósito das outras imagens (`arquivos/`), então entra no Word, no EPUB e no PDF.
+Nas fichas de personagem, lugar e objeto, clicar na imagem abre uma visualização ampliada com zoom
+(roda do mouse, pinça, + e −; fecha com Esc, clique fora ou ✕), e dá para pôr a imagem colando com Ctrl+V.
 Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
 
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos
