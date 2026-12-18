@@ -2711,3 +2711,20 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='camoes'] :is(.proj-card, .ex-card, .home-exemplos) { background: rgba(250, 242, 220, .85); border-color: #d2b783; }
 :root[data-skin='camoes'] .modal { background: var(--pergaminho); }
 :root[data-skin='camoes'] .ed-body:focus-visible { outline: none; }
+
+/* Substituir em todo o projeto (1.14.0) */
+.subst-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .subst-campos { grid-template-columns: 1fr; } }
+.subst-opcoes { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.subst-barra { align-items: center; flex-wrap: wrap; }
+.subst-resumo { margin: 0; flex: 1; min-width: 12em; }
+.subst-lista { display: flex; flex-direction: column; gap: 10px; }
+.subst-item { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.subst-item-cab { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.subst-item-cab svg { width: 16px; height: 16px; flex: none; }
+.subst-titulo { font-weight: 600; }
+.subst-linha { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; cursor: pointer; }
+.subst-linha input { margin-top: 3px; accent-color: var(--accent); flex: none; }
+.subst-onde { min-width: 0; flex: 1; }
+.subst-trecho { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
+.subst-trecho mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }

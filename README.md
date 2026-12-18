@@ -9,6 +9,9 @@ WebP, SVG, BMP e fotos HEIC do iPhone no meio do texto; HEIC e BMP viram JPEG ou
 e a figura fica no mesmo depósito das outras imagens (`arquivos/`), então entra no Word, no EPUB e no PDF.
 Nas fichas de personagem, lugar e objeto, clicar na imagem abre uma visualização ampliada com zoom
 (roda do mouse, pinça, + e −; fecha com Esc, clique fora ou ✕), e dá para pôr a imagem colando com Ctrl+V.
+No menu do projeto, Substituir em todo o projeto troca um nome ou palavra (ex.: José por Maria) em todos os
+textos, títulos, sinopses, notas, fichas, storyboard e quadro de batidas, com prévia das ocorrências antes
+de trocar e um instantâneo de cada texto mudado. Apagar pede confirmação; apagar um projeto pede duas.
 Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
 
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos
