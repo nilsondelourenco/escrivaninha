@@ -165,6 +165,7 @@
     const api = window.__escInterno?.();
     const tela = window.__escTela;
     if (!api?.b?.project || !tela || !window.EscSubstituir?.util) return;
+    window.EscRevisao?.fechar?.(); // os dois painéis ficam no mesmo lugar
     if (painel && painel.pid === api.b.project.id && painel.el.isConnected) { painel.mostrar(pre); return; }
     painel?.fechar();
     painel = criar(api);
@@ -799,5 +800,5 @@
     abrir();
   });
 
-  window.EscPesquisar = { abrir, fechar: () => painel?.fechar(), _teste: { achar, linear, linearHtml, termosDe, montar, trecho, grupoDe, painel: () => painel } };
+  window.EscPesquisar = { abrir, fechar: () => painel?.fechar(), util: { linear, linearHtml, achar, faixa, SEP }, _teste: { achar, linear, linearHtml, termosDe, montar, trecho, grupoDe, painel: () => painel } };
 })();

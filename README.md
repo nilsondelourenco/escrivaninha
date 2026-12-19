@@ -17,7 +17,12 @@ selecionada ou no projeto inteiro (com ou sem a Lixeira), nos lugares escolhidos
 notas, fichas, comentários, storyboard e batidas), por palavra inteira, com ou sem maiúsculas, ignorando
 acentos, por frase exata, todas as palavras ou qualquer uma, e junto com o filtro de cenas. Mostra os trechos
 agrupados por item, leva ao ponto exato, tem próxima e anterior, destaca as ocorrências na cena aberta e abre
-o Substituir com a mesma busca. Apagar pede confirmação; apagar um projeto pede duas.
+o Substituir com a mesma busca. Para revisar (menu do projeto): Ler em voz alta lê a cena aberta frase por frase,
+com a frase lida destacada, pausar e continuar, com as vozes do aparelho em português, inglês, espanhol, francês,
+italiano, chinês ou japonês; Repetições marca a mesma palavra repetida perto e lista as mais usadas na cena ou no
+capítulo, ignorando palavras curtas, os nomes das fichas e as exceções do projeto, sem mudar o texto; Pendências
+marca um trecho para ver depois (pelo relógio na barra do texto), com um painel de todas as pendências do projeto,
+que ficam na aba Comentários e não saem na exportação do livro. Apagar pede confirmação; apagar um projeto pede duas.
 Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
 
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos

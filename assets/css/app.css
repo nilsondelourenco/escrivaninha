@@ -3150,3 +3150,31 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 @media (prefers-reduced-motion: reduce) {
   :root[data-skin='tempestade'] :is(.home, .welcome)::before { animation: none; }
 }
+
+/* Ferramentas de revisão (1.17.0): ler em voz alta, repetições e pendências */
+.rev-abas { display: flex; gap: 4px; flex-wrap: wrap; }
+.rev-aba { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: 13px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.rev-aba svg { width: 15px; height: 15px; }
+.rev-aba.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.rev-conteudo { display: flex; flex-direction: column; gap: 8px; }
+.rev-conteudo[hidden] { display: none; }
+.rev-linha { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rev-aviso { margin: 0; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--ink); font-size: 13px; }
+.rev-aviso[hidden] { display: none; }
+.rev-lista { display: flex; flex-direction: column; gap: 6px; }
+.rev-palavra { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: inherit; font-size: 14px; text-align: left; background: none; border: 1px solid var(--line-2); border-radius: 6px; padding: 4px 8px; color: var(--ink); cursor: pointer; }
+.rev-palavra.atual { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); }
+.rev-w { font-weight: 600; overflow-wrap: anywhere; }
+.rev-pend-linha { display: flex; align-items: flex-start; gap: 4px; margin-top: 4px; }
+.rev-pend-linha .pesq-trecho { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.rev-pend-linha.resolvida .pesq-trecho { opacity: .6; text-decoration: line-through; }
+.rev-citacao { font-style: italic; color: var(--ink); margin: 0; overflow-wrap: anywhere; }
+.rev-nota { color: var(--ink); }
+.pend-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--accent); margin: 2px 0; }
+.pend-tag svg { width: 13px; height: 13px; }
+::highlight(esc-leitura) { background-color: rgba(70, 150, 255, .35); }
+::highlight(esc-repeticao) { background-color: rgba(255, 150, 0, .2); text-decoration: underline wavy rgba(220, 110, 0, .9); }
+::highlight(esc-repeticao-foco) { background-color: rgba(255, 120, 0, .5); }
+::highlight(esc-pendencia) { background-color: rgba(150, 90, 255, .2); text-decoration: underline dotted rgba(120, 60, 220, .9); }
+::highlight(esc-pendencia-atual) { background-color: rgba(150, 90, 255, .5); }
+@media (max-width: 760px) { :root:has(.pesq-painel) .toasts { bottom: auto; top: calc(var(--top-h, 52px) + 8px); } }
