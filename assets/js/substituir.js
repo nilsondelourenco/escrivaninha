@@ -40,7 +40,11 @@
     }
     return VARIANTES;
   }
-  const semAcento = (s) => String(s).normalize("NFD").replace(/\p{M}+/gu, "");
+  // Só as letras latinas perdem o acento (é → e, ç → c, ñ → n). Em japonês, か e が continuam diferentes.
+  const semAcento = (s) => [...String(s)].map((ch) => { const d = ch.normalize("NFD"); return /^[A-Za-z]\p{M}+$/u.test(d) ? d[0] : ch; }).join("");
+  // Em chinês e japonês não há espaço entre as palavras: "palavra inteira" não olha para esses vizinhos.
+  const CJK = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}";
+  const APOS = "'\u2019\u2018\u02bc"; // apóstrofo reto e curvo (l'homme, l’homme)
   const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   function montarBusca(busca, { maiusculas = false, palavra = true, acentos = false, espacos = false } = {}) {
@@ -54,11 +58,12 @@
           if (maiusculas) cls = [...cls].filter((x) => (ch === lo ? x === x.toLowerCase() : x === x.toUpperCase())).join("");
           return "[" + cls + "]\\p{M}*";
         }
+        if (APOS.includes(ch)) return "[" + APOS + "]";
         return espacos && /\s/.test(ch) ? "\\s+" : escapar(ch);
       }).join("");
     } else src = espacos ? escapar(busca).replace(/\s+/g, "\\s+") : escapar(busca);
     if (espacos) src = src.replace(/(\\s\+)+/g, "\\s+");
-    if (palavra) src = "(?<![\\p{L}\\p{N}_])" + src + "(?![\\p{L}\\p{N}_])";
+    if (palavra) src = "(?<!(?![" + CJK + "])[\\p{L}\\p{N}_])" + src + "(?!(?![" + CJK + "])[\\p{L}\\p{N}_])";
     return new RegExp(src, "gu" + (maiusculas ? "" : "i"));
   }
 

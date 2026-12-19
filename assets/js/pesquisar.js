@@ -136,11 +136,13 @@
 
   const limpo = (s) => s.split(SEP).join(" ").replace(/\s+/g, " ");
   function trecho(texto, oc) {
-    const a = Math.max(0, oc.ini - 45), z = Math.min(texto.length, oc.fim + 45);
+    // o trecho fica dentro do parágrafo da ocorrência
+    const pIni = texto.lastIndexOf(SEP, oc.ini - 1) + 1, pFimX = texto.indexOf(SEP, oc.fim), pFim = pFimX < 0 ? texto.length : pFimX;
+    const a = Math.max(pIni, oc.ini - 45), z = Math.min(pFim, oc.fim + 45);
     return {
-      antes: (a > 0 ? "…" : "") + limpo(texto.slice(a, oc.ini)).trimStart(),
+      antes: (a > pIni ? "…" : "") + limpo(texto.slice(a, oc.ini)).trimStart(),
       achado: limpo(texto.slice(oc.ini, oc.fim)),
-      depois: limpo(texto.slice(oc.fim, z)).trimEnd() + (z < texto.length ? "…" : ""),
+      depois: limpo(texto.slice(oc.fim, z)).trimEnd() + (z < pFim ? "…" : ""),
       ctx: texto.slice(Math.max(0, oc.ini - 24), oc.ini) + "\u0002" + texto.slice(oc.fim, oc.fim + 24),
     };
   }
@@ -249,7 +251,10 @@
       el("fieldset", { class: "pesq-grupo" }, el("legend", null, "Filtro de cenas"),
         el("label", { class: "check pesq-op" }, opFiltro, el("span", null, "Só nas cenas que passam no filtro de cenas")),
         filtroBarra));
-    if (!estreito()) opcoesEl.open = true;
+    let abertas = null;
+    try { abertas = JSON.parse(localStorage.getItem(GUARDA + ":abertas") || "null"); } catch {}
+    opcoesEl.open = typeof abertas === "boolean" ? abertas && !estreito() : !estreito();
+    opcoesEl.addEventListener("toggle", () => { try { localStorage.setItem(GUARDA + ":abertas", JSON.stringify(opcoesEl.open)); } catch {} });
 
     const form = el("form", { class: "pesq-form", role: "search", onsubmit: (e) => { e.preventDefault(); enter(false); } },
       el("div", { class: "pesq-linha" }, campo, btProcurar),
@@ -500,7 +505,7 @@
       const { gr, lg, oc } = res.ocs[n];
       const t = tela();
       if (!t) return;
-      if (estreito() && focar) encolher(true);
+      if (estreito()) encolher(true); // no celular, o painel encolhe para mostrar o texto
       const podeFocar = focar && !toque();
       try {
         if (gr.tipo === "batida") {
@@ -655,7 +660,7 @@
     }
 
     // --- Destaque de todas as ocorrências na cena aberta ---
-    let ultimoCorpo = null, ultimoTam = -1, espera = null;
+    let ultimoCorpo = null, ultimoTam = -1, espera = null, ultimaOnde = "";
     function atualizarRealce() {
       if (!temRealce()) return;
       const ab = corpoAberto();
@@ -681,6 +686,9 @@
     const vigia = setInterval(() => {
       if (!tela() || tela().s.isConnected === false || window.__escInterno?.().b.project?.id !== pid) { fechar(); return; }
       posicionar();
+      if (estreito()) folga();
+      const chave = (cenaAtual()?.id || "") + "|" + (pastaAtual()?.id || "");
+      if (chave !== ultimaOnde) { ultimaOnde = chave; atualizarOnde(); }
       const ab = corpoAberto();
       if ((ab?.corpo || null) !== ultimoCorpo || (ab && ab.corpo.textContent.length !== ultimoTam)) atualizarRealce();
     }, 600);
@@ -722,6 +730,13 @@
     function encolher(sim) {
       raiz.classList.toggle("encolhido", sim);
       btMin.setAttribute("aria-expanded", sim ? "false" : "true");
+      folga();
+    }
+    // No celular, o texto ganha uma folga embaixo do tamanho do painel, para o fim da cena poder subir acima dele.
+    function folga() {
+      const h = estreito() && raiz.isConnected ? Math.round(raiz.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty("--pesq-h", h + "px");
+      document.documentElement.classList.toggle("pesq-aberto", h > 0);
     }
 
     function mostrar(pre) {
@@ -742,6 +757,8 @@
       document.removeEventListener("input", aoDigitar, true);
       if (temRealce()) { CSS.highlights.delete("esc-pesquisa"); CSS.highlights.delete("esc-pesquisa-atual"); }
       raiz.remove();
+      document.documentElement.classList.remove("pesq-aberto");
+      document.documentElement.style.removeProperty("--pesq-h");
       if (painel === api_) painel = null;
     }
 

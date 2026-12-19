@@ -30,11 +30,12 @@ herói desenhada, arquétipos de Vogler, de Mark e Pearson e de Propp, estrutura
 Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O visual pode ser
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
 DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner, Cabine do capitão,
-Camões (pergaminho e letra de pena), Word e Minimalista. Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
+Camões (pergaminho e letra de pena), Word, Minimalista, Commodore Amiga, Sam Coupé, Taberna Medieval,
+Noite de Tempestade e Noite de Terror. Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
 cores do BASIC); no DOS, a tela azul ou um monitor de fósforo verde, âmbar ou branco; no Windows XP,
 azul, verde-oliva ou prateado; no Windows 3.11, cinco esquemas de cores do Windows 3.1 (Hotdog Stand,
 Bordeaux, Designer, Ocean e Arizona). Os visuais só imitam o jeito dos sistemas e programas e o clima
-do filme: não usam logotipos, imagens nem arquivos deles, e os nomes são marcas dos seus donos.
+do filme e das cenas: não usam logotipos, imagens nem arquivos deles, e os nomes são marcas dos seus donos.
 
 Na tela inicial há três projetos de exemplo para explorar, todos de domínio público: o romance
 *A volta ao mundo em 80 dias* (Júlio Verne), com o mapa-múndi e o trajeto, a linha do tempo, o quadro
