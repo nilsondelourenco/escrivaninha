@@ -1,4 +1,4 @@
-// Substituir em todo o projeto (1.14.0): troca uma palavra ou nome em todos os textos do projeto,
+// Substituir em todo o projeto (1.14.0; ignorar acentos e abrir a partir da Pesquisa na 1.15.0): troca uma palavra ou nome em todos os textos do projeto,
 // com prévia das ocorrências antes de trocar. O app chama window.EscSubstituir.abrir(api),
 // e api traz as funções internas do Bonfyre (ver o fim de app.js).
 (function () {
@@ -26,8 +26,38 @@
 
   // ---------- Busca e troca (sem tela) ----------
 
-  function montarBusca(busca, { maiusculas = false, palavra = true } = {}) {
-    let src = busca.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Ignorar acentos (1.15.0): cada letra vira a lista das suas formas com acento ("e" acha é, ê, è…).
+  let VARIANTES = null;
+  function variantes() {
+    if (VARIANTES) return VARIANTES;
+    VARIANTES = new Map();
+    const faixas = [[0xc0, 0x24f], [0x1e00, 0x1eff]];
+    for (const [a, z] of faixas) for (let cp = a; cp <= z; cp++) {
+      const ch = String.fromCodePoint(cp), d = ch.normalize("NFD");
+      if (d.length < 2 || !/^[A-Za-z]$/.test(d[0]) || !/^\p{M}+$/u.test(d.slice(1))) continue;
+      const base = d[0].toLowerCase();
+      VARIANTES.set(base, (VARIANTES.get(base) || base + base.toUpperCase()) + ch);
+    }
+    return VARIANTES;
+  }
+  const semAcento = (s) => String(s).normalize("NFD").replace(/\p{M}+/gu, "");
+  const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  function montarBusca(busca, { maiusculas = false, palavra = true, acentos = false, espacos = false } = {}) {
+    let src;
+    if (acentos) {
+      const V = variantes();
+      src = [...semAcento(busca)].map((ch) => {
+        const lo = ch.toLowerCase();
+        if (V.has(lo)) {
+          let cls = V.get(lo);
+          if (maiusculas) cls = [...cls].filter((x) => (ch === lo ? x === x.toLowerCase() : x === x.toUpperCase())).join("");
+          return "[" + cls + "]\\p{M}*";
+        }
+        return espacos && /\s/.test(ch) ? "\\s+" : escapar(ch);
+      }).join("");
+    } else src = espacos ? escapar(busca).replace(/\s+/g, "\\s+") : escapar(busca);
+    if (espacos) src = src.replace(/(\\s\+)+/g, "\\s+");
     if (palavra) src = "(?<![\\p{L}\\p{N}_])" + src + "(?![\\p{L}\\p{N}_])";
     return new RegExp(src, "gu" + (maiusculas ? "" : "i"));
   }
@@ -177,7 +207,7 @@
     return el("div", { class: "subst-trecho" }, t.antes, el("mark", null, t.achado), t.depois);
   }
 
-  function abrir(api) {
+  function abrir(api, pre) {
     if (!api || !api.b?.project) return;
     const { b, X, Qe, me, He, j, J } = api;
     const pid = b.project.id;
@@ -188,6 +218,14 @@
     const opMaiusc = el("input", { type: "checkbox" });
     const opPalavra = el("input", { type: "checkbox", checked: true });
     const opLixeira = el("input", { type: "checkbox" });
+    const opAcentos = el("input", { type: "checkbox" });
+    pre = pre || {};
+    if (pre.busca) campoBusca.value = String(pre.busca).slice(0, 200);
+    if ("maiusculas" in pre) opMaiusc.checked = !!pre.maiusculas;
+    if ("palavra" in pre) opPalavra.checked = !!pre.palavra;
+    if ("lixeira" in pre) opLixeira.checked = !!pre.lixeira;
+    if ("acentos" in pre) opAcentos.checked = !!pre.acentos;
+    const aceita = typeof pre.aceita === "function" ? pre.aceita : null; // vem da Pesquisa: só os lugares escolhidos lá
     const resumo = el("p", { class: "muted small subst-resumo", "aria-live": "polite" }, "Escreva o que procurar.");
     const lista = el("div", { class: "subst-lista" });
     const todos = el("button", { class: "link", type: "button", hidden: true }, "Desmarcar todos");
@@ -199,7 +237,9 @@
       el("div", { class: "subst-opcoes" },
         el("label", { class: "check" }, opPalavra, el("span", null, "Só a palavra inteira (José não pega Josefa)")),
         el("label", { class: "check" }, opMaiusc, el("span", null, "Diferenciar maiúsculas e minúsculas")),
+        el("label", { class: "check" }, opAcentos, el("span", null, "Ignorar acentos (voce acha você)")),
         el("label", { class: "check" }, opLixeira, el("span", null, "Procurar também na Lixeira"))),
+      pre.nota ? el("p", { class: "help subst-nota" }, pre.nota) : null,
       el("p", { class: "help" }, "Procura nos textos das cenas e capítulos, nos títulos, sinopses e notas, nas fichas de personagens, lugares e objetos, na ficha da cena, no storyboard e no quadro de batidas. Sem diferenciar maiúsculas, JOSÉ vira MARIA e José vira Maria."),
       el("div", { class: "row gap subst-barra" }, el("button", { class: "btn", type: "submit" }, "Procurar"), resumo, todos),
       lista);
@@ -234,13 +274,13 @@
       todos.textContent = sel.length === achados.length ? "Desmarcar todos" : "Marcar todos";
     }
     function opcoes() {
-      return { busca: campoBusca.value, troca: campoTroca.value, maiusculas: opMaiusc.checked, palavra: opPalavra.checked, lixeira: opLixeira.checked };
+      return { busca: campoBusca.value, troca: campoTroca.value, maiusculas: opMaiusc.checked, palavra: opPalavra.checked, lixeira: opLixeira.checked, acentos: opAcentos.checked };
     }
     function mesmaBusca() {
       const o = opcoes();
-      return buscaFeita && o.busca === buscaFeita.busca && o.maiusculas === buscaFeita.maiusculas && o.palavra === buscaFeita.palavra && o.lixeira === buscaFeita.lixeira;
+      return buscaFeita && o.busca === buscaFeita.busca && o.maiusculas === buscaFeita.maiusculas && o.palavra === buscaFeita.palavra && o.lixeira === buscaFeita.lixeira && o.acentos === buscaFeita.acentos;
     }
-    for (const c of [campoBusca, opMaiusc, opPalavra, opLixeira]) c.addEventListener(c.type === "checkbox" ? "change" : "input", () => {
+    for (const c of [campoBusca, opMaiusc, opPalavra, opLixeira, opAcentos]) c.addEventListener(c.type === "checkbox" ? "change" : "input", () => {
       if (buscaFeita && !mesmaBusca()) resumo.textContent = "Mudou a busca: toque em Procurar de novo.";
       atualizarBotao();
     });
@@ -284,9 +324,11 @@
       const pesoRaiz = ["manuscript", "characters", "places", "objects", "ideas", "research", "trash"];
       ordem.sort((a, z) => pesoRaiz.indexOf(raiz(a)) - pesoRaiz.indexOf(raiz(z)) || caminho(api, a).localeCompare(caminho(api, z), "pt-BR") || (a.pos || 0) - (z.pos || 0));
       for (const meta of ordem) {
+        if (aceita && !aceita("item", meta.id, null)) continue;
         const it = itens.get(meta.id);
         const linhas = [];
         for (const lg of lugaresDoItem(it, api.R_)) {
+          if (aceita && !aceita("item", meta.id, lg.chave)) continue;
           const r = lg.html ? analisarHtml(lg.valor, re) : { n: contar(lg.valor, re), trechos: trechosDe(lg.valor.replace(/\s+/g, " "), re, []) };
           if (!r.n) continue;
           const caixa = el("input", { type: "checkbox", checked: true, onchange: atualizarBotao, disabled: !podeEditar });
@@ -298,6 +340,7 @@
       const linhasB = [];
       for (const bt of batidas?.batidas || []) {
         for (const [k, nome] of [["titulo", "Título"], ["texto", "Texto"]]) {
+          if (aceita && !aceita("batidas", bt.id, k)) continue;
           const v = typeof bt[k] === "string" ? bt[k] : "";
           const n = contar(v, re);
           if (!n) continue;
@@ -393,7 +436,8 @@
     }
 
     setTimeout(() => campoBusca.focus(), 40);
+    if (campoBusca.value.trim()) setTimeout(() => procurar(), 60);
   }
 
-  window.EscSubstituir = { abrir, _teste: { montarBusca, ajustarCaixa, trocarTexto, trocarHtml, analisarHtml, lugaresDoItem, planejarItem, trocarBatidas } };
+  window.EscSubstituir = { abrir, util: { montarBusca, semAcento, lugaresDoItem, RAIZ, caminho }, _teste: { montarBusca, ajustarCaixa, trocarTexto, trocarHtml, analisarHtml, lugaresDoItem, planejarItem, trocarBatidas } };
 })();

@@ -2728,3 +2728,48 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .subst-onde { min-width: 0; flex: 1; }
 .subst-trecho { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
 .subst-trecho mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* Pesquisar no projeto (1.15.0) */
+.pesq-painel { position: fixed; top: calc(var(--top-h, 52px) + 8px); right: 10px; bottom: 10px; width: min(400px, calc(100vw - 20px)); z-index: 60; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.pesq-painel[hidden] { display: none; }
+.pesq-cab { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.pesq-cab > .ico svg { width: 18px; height: 18px; }
+.pesq-cab .icon-btn { width: 30px; height: 30px; }
+.pesq-painel.encolhido .pesq-min { transform: rotate(180deg); }
+.pesq-corpo { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px; overscroll-behavior: contain; }
+.pesq-form { display: flex; flex-direction: column; gap: 6px; }
+.pesq-linha { display: flex; align-items: center; gap: 6px; }
+.pesq-campo { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pesq-nav .btn { min-width: 36px; }
+.pesq-contador { white-space: nowrap; }
+.pesq-opcoes { border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+.pesq-opcoes > summary { cursor: pointer; font-weight: 600; font-size: 13px; padding: 4px 0; }
+.pesq-grupo { border: 0; margin: 4px 0 6px; padding: 0; min-width: 0; }
+.pesq-grupo > legend { font-size: 12px; font-weight: 600; color: var(--muted); padding: 0; margin-bottom: 2px; }
+.pesq-op { font-size: 13.5px; padding: 2px 0; }
+.pesq-op select { font: inherit; }
+.pesq-filtro .filter-bar { flex-wrap: wrap; margin-top: 4px; }
+.pesq-filtro[hidden] { display: none; }
+.pesq-resumo { margin: 0; }
+.pesq-lista { display: flex; flex-direction: column; gap: 8px; }
+.pesq-item { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.pesq-item-cab { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pesq-item-cab svg { width: 16px; height: 16px; flex: none; }
+.pesq-titulo { font-weight: 600; }
+.pesq-n { margin-left: auto; }
+.pesq-lugar { margin-top: 4px; display: flex; flex-direction: column; align-items: stretch; }
+.pesq-lugar > .link { align-self: flex-start; margin: 2px 0 0 6px; }
+.pesq-trecho { display: block; width: 100%; text-align: left; font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; border-radius: 6px; padding: 4px 6px; cursor: pointer; overflow-wrap: anywhere; }
+.pesq-trecho:hover, .pesq-trecho:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.pesq-trecho.atual { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--ink); outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.pesq-trecho mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+.pesq-piscar { animation: pesq-piscar 1.5s ease-out; }
+@keyframes pesq-piscar { 0%, 30% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+::highlight(esc-pesquisa) { background-color: rgba(255, 205, 0, .42); color: inherit; }
+::highlight(esc-pesquisa-atual) { background-color: rgba(255, 128, 0, .78); color: #000; }
+@media (max-width: 760px) {
+  .pesq-painel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62vh; border-radius: 12px 12px 0 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (min-width: 761px) { .pesq-painel.encolhido { bottom: auto; } }
+.pesq-painel.encolhido .pesq-corpo > :not(.pesq-form) { display: none; }
+.subst-nota { margin: 0; }

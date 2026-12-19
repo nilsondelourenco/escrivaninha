@@ -11,7 +11,13 @@ Nas fichas de personagem, lugar e objeto, clicar na imagem abre uma visualizaç�
 (roda do mouse, pinça, + e −; fecha com Esc, clique fora ou ✕), e dá para pôr a imagem colando com Ctrl+V.
 No menu do projeto, Substituir em todo o projeto troca um nome ou palavra (ex.: José por Maria) em todos os
 textos, títulos, sinopses, notas, fichas, storyboard e quadro de batidas, com prévia das ocorrências antes
-de trocar e um instantâneo de cada texto mudado. Apagar pede confirmação; apagar um projeto pede duas.
+de trocar e um instantâneo de cada texto mudado (com a opção de ignorar acentos). Pesquisar no projeto
+(menu do projeto, lupa no alto ou Ctrl+Shift+F; ⌘⇧F no Mac) só procura, sem trocar: na cena aberta, na pasta
+selecionada ou no projeto inteiro (com ou sem a Lixeira), nos lugares escolhidos (textos, títulos, sinopses,
+notas, fichas, comentários, storyboard e batidas), por palavra inteira, com ou sem maiúsculas, ignorando
+acentos, por frase exata, todas as palavras ou qualquer uma, e junto com o filtro de cenas. Mostra os trechos
+agrupados por item, leva ao ponto exato, tem próxima e anterior, destaca as ocorrências na cena aberta e abre
+o Substituir com a mesma busca. Apagar pede confirmação; apagar um projeto pede duas.
 Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
 
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos
