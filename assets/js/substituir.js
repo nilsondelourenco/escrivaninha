@@ -1,6 +1,6 @@
 // Substituir em todo o projeto (1.14.0): troca uma palavra ou nome em todos os textos do projeto,
 // com prévia das ocorrências antes de trocar. O app chama window.EscSubstituir.abrir(api),
-// e api traz as funções internas do Bonfire (ver o fim de app.js).
+// e api traz as funções internas do Bonfyre (ver o fim de app.js).
 (function () {
   "use strict";
 

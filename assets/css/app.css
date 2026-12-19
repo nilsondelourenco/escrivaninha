@@ -1,4 +1,4 @@
-/* Escrivaninha — estilos */
+/* Bonfyre — estilos */
 
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/literata-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Fondamento'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/fondamento-latin-400-normal.woff2) format('woff2'); }
@@ -1101,7 +1101,7 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 @keyframes ce-pena { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .ce-versos span, .ce-assin { animation: none; opacity: 1; } }
 
-/* Escrivaninha — visuais à escolha (Aparência). O "Clássico" é o app.css puro.
+/* Bonfyre — visuais à escolha (Aparência). O "Clássico" é o app.css puro.
    Cada visual troca as variáveis de cor e de letra e, quando precisa, o jeito das peças. */
 
 @font-face { font-family: 'VT323'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/vt323-latin-400-normal.woff2) format('woff2'); }
@@ -1588,7 +1588,7 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 /* Windows 3.11 (janelas brancas, título azul-marinho no meio; ou um dos esquemas de cores do Windows 3.1) */
 /* ================================================================== */
 /* As cores vêm dos 21 elementos do Painel de Controle (área de trabalho, janela, título, botões…).
-   As de baixo são as do Bonfire; os esquemas trocam as variáveis com data-cor. */
+   As de baixo são as do Bonfyre; os esquemas trocam as variáveis com data-cor. */
 :root[data-skin='win311'] {
   --w-desk: #c0c0c0; --w-desktext: #000000; --w-deskmuted: #404040; --w-work: #808080; --w-worktext: #000000; --w-workmuted: #404040;
   --w-win: #ffffff; --w-wintext: #000000; --w-winmuted: #404040; --w-menu: #ffffff; --w-menutext: #000000;
@@ -2062,7 +2062,7 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='mac84'] .proj-trash:hover { background: #000; color: #fff; }
 /* a lista de projetos numa janela branca sobre a mesa pontilhada */
 :root[data-skin='mac84'] .home-main { background: #fff; border: 1px solid #000; box-shadow: 1px 1px 0 #000; margin-top: 22px; margin-bottom: 30px; padding-top: 0; max-width: 1040px; }
-:root[data-skin='mac84'] .home-main::before { content: 'Bonfire'; display: block; height: 22px; line-height: 21px; margin: 0 -20px 16px; text-align: center; font-family: var(--pixel); font-size: 14px; border-bottom: 1px solid #000; background: linear-gradient(#fff, #fff) center / 6.5em 100% no-repeat, var(--listras) 0 4px / 100% 12px no-repeat, #fff; }
+:root[data-skin='mac84'] .home-main::before { content: 'Bonfyre'; display: block; height: 22px; line-height: 21px; margin: 0 -20px 16px; text-align: center; font-family: var(--pixel); font-size: 14px; border-bottom: 1px solid #000; background: linear-gradient(#fff, #fff) center / 6.5em 100% no-repeat, var(--listras) 0 4px / 100% 12px no-repeat, #fff; }
 :root[data-skin='mac84'] .toast { background: #fff; color: #000; border: 3px double #000; box-shadow: 1px 1px 0 #000; }
 :root[data-skin='mac84'] .toast .link { color: #000; text-decoration: underline; }
 :root[data-skin='mac84'] .gd-nav { background: #fff; border-right: 1px solid #000; }

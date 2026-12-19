@@ -1,4 +1,4 @@
-# Bonfire
+# Bonfyre
 
 Programa de escrita com a estrutura do Scrivener (fichário, cortiça, sinopses, notas, versões, metas)
 e do yWriter (ficha da cena, personagens, lugares e objetos por cena, etapas, diário, linha do tempo).
@@ -37,26 +37,26 @@ Inferno* (Gil Vicente). Os textos das cenas são adaptações novas.
 
 Abra em https://nilsondelourenco.github.io/escrivaninha/ e entre com uma conta pessoal da Microsoft
 (os projetos ficam no OneDrive) ou com uma conta Google (ficam no Google Drive). Com a Microsoft, se o
-navegador já estiver conectado à conta, o Bonfire entra sozinho. Com o Google, a autorização vale cerca
+navegador já estiver conectado à conta, o Bonfyre entra sozinho. Com o Google, a autorização vale cerca
 de uma hora e se renova com um clique (um site sem servidor não consegue renová-la sozinho); o que se
 escreve enquanto isso fica guardado no aparelho.
 Cada publicação tem um número de versão (o atual aparece nos Créditos e no fim da lista de projetos).
-O programa se chamava Escrivaninha: o endereço e a pasta do OneDrive continuam com esse nome.
+O programa teve outro nome no começo: o endereço do GitHub e a pasta do OneDrive continuam com o nome antigo.
 
 **Privacidade:** este repositório guarda só o programa. Os textos de cada pessoa ficam na nuvem dela:
 no OneDrive, na pasta *Aplicativos › Escrivaninha*, com permissão só para essa pasta; ou no Google Drive,
 na pasta *Meu Drive › Bonfire*, com a permissão `drive.file`, que só dá acesso aos arquivos que o
-próprio Bonfire criou.
+próprio Bonfyre criou.
 
 ## Créditos
 
-- Criado por Nilson De Lourenço. Programação: Claude, da Anthropic.
+- Nilson De Lourenço's Bonfyre. Criado por Nilson De Lourenço. Programação: Claude, da Anthropic.
 - Guia de escrita: resumos e historinhas originais, com ideias de Aristóteles (*Poética*),
   Joseph Campbell (*O herói de mil faces*), Christopher Vogler (*A jornada do escritor*),
   Margaret Mark e Carol S. Pearson (*O herói e o fora da lei*), Vladimir Propp (*Morfologia do
   conto maravilhoso*), Christopher Booker (*The Seven Basic Plots*) e Blake Snyder (*Save the Cat!*).
 - Inspirações: Scrivener, yWriter e Celtx; os visuais lembram sistemas antigos, o Word e o filme
-  Blade Runner (1982). Esses nomes são marcas dos seus donos; o Bonfire não tem ligação com eles.
+  Blade Runner (1982). Esses nomes são marcas dos seus donos; o Bonfyre não tem ligação com eles.
 
 Mapa do exemplo: dados de domínio público do Natural Earth (via world-atlas, licença ISC).
 
