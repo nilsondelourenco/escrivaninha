@@ -3178,3 +3178,150 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 ::highlight(esc-pendencia) { background-color: rgba(150, 90, 255, .2); text-decoration: underline dotted rgba(120, 60, 220, .9); }
 ::highlight(esc-pendencia-atual) { background-color: rgba(150, 90, 255, .5); }
 @media (max-width: 760px) { :root:has(.pesq-painel) .toasts { bottom: auto; top: calc(var(--top-h, 52px) + 8px); } }
+
+/* ================================================================== */
+/* Commodore 64 e MSX (1.17.1). Só imitam as cores e as letras das telas; nenhum logotipo nem arquivo deles. */
+/* ================================================================== */
+:root:is([data-skin='c64'], [data-skin='msx']) * { border-radius: 0 !important; }
+
+/* ---------- Commodore 64 (tela azul, borda azul-clara, vídeo inverso) ---------- */
+:root[data-skin='c64'] {
+  --borda: #7b71d6;
+  --bg: #40318d; --panel: #352879; --surface: #40318d; --surface-2: #4a3a9e; --card: #4a3a9e;
+  --ink: #cfc9ff; --muted: #b9b2ff; --line: #8a80e0; --line-2: #5a4bb0;
+  --accent: #c4bdff; --accent-ink: #1a1240; --accent-soft: #5a4bb0; --sel: #5a4bb0;
+  --ok: #9ff0a0; --warn: #ffd34d; --danger: #ffa0a0; --cork: #352879;
+  --shadow: none; --shadow-lg: 0 0 0 2px #7b71d6;
+  --ui: 'VT323', 'Courier New', monospace;
+  --serif: 'VT323', 'Courier New', monospace;
+  --pixel: 'Press Start 2P', 'VT323', monospace;
+  accent-color: #a59bff;
+  color-scheme: dark;
+}
+:root[data-skin='c64'] body { font-size-adjust: 0.58; line-height: 1.25; background: var(--borda); }
+:root[data-skin='c64'] :is(.ws, .home, .welcome, .guide) { border: 14px solid var(--borda); }
+:root[data-skin='c64'] .ws { height: 100dvh; }
+:root[data-skin='c64'] :is(.home, .welcome, .guide, .gd-main, .ws-main) { background: #40318d; }
+:root[data-skin='c64'] ::selection { background: #cfc9ff; color: #40318d; }
+:root[data-skin='c64'] :focus-visible { outline: 2px solid #cfc9ff; outline-offset: 1px; }
+:root[data-skin='c64'] ::placeholder { color: #8f86e6; }
+:root[data-skin='c64'] :is(h1, h2, .brand, .proj-card h2, .home-head h1, .gd-head h2, .modal-head h2, .gd-top h1, .ed-title, .gd-card h3) { font-family: var(--pixel); font-size-adjust: none; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: uppercase; }
+:root[data-skin='c64'] :is(.home-head h1, .gd-head h2) { font-size: 18px; }
+:root[data-skin='c64'] :is(.brand, .gd-top h1, .modal-head h2) { font-size: 12px; }
+:root[data-skin='c64'] :is(.proj-card h2, .gd-card h3) { font-size: 12px; }
+:root[data-skin='c64'] .ed-title { font-size: 20px; color: #cfc9ff; }
+:root[data-skin='c64'] :is(.home-top, .ws-top, .gd-top) { background: #7b71d6; color: #000; border-bottom: 0; --ink: #000; --muted: #10082e; }
+:root[data-skin='c64'] :is(.brand, .gd-top h1) { color: #000; }
+:root[data-skin='c64'] .proj-btn { font-family: var(--pixel); font-size-adjust: none; font-size: 11px; color: #000; text-transform: uppercase; }
+:root[data-skin='c64'] :is(.home-top, .ws-top, .gd-top) :is(.icon-btn, .user-btn, .proj-btn, .btn.ghost, .copia-btn):hover { background: #40318d; color: #cfc9ff; }
+:root[data-skin='c64'] .seg { background: #40318d; padding: 0; }
+:root[data-skin='c64'] .seg-btn { color: #b9b2ff; }
+:root[data-skin='c64'] .seg-btn.on { background: #cfc9ff; color: #40318d; }
+:root[data-skin='c64'] .tool.on, :root[data-skin='c64'] .tool:hover { background: #cfc9ff; color: #40318d; }
+:root[data-skin='c64'] .btn { background: #a59bff; color: #1a1240; border: 0; box-shadow: none; font-family: var(--ui); font-size: 17px; text-transform: uppercase; }
+:root[data-skin='c64'] .btn:hover { filter: none; background: #cfc9ff; }
+:root[data-skin='c64'] .btn.primary { background: #cfc9ff; color: #1a1240; }
+:root[data-skin='c64'] .btn.primary:hover { background: #fff; }
+:root[data-skin='c64'] .btn.danger { background: #ffa0a0; color: #2a0a10; }
+:root[data-skin='c64'] .btn.ghost { background: transparent; color: var(--ink); }
+:root[data-skin='c64'] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) { background: #352879; color: #d8d3ff; border: 2px solid #7b71d6; caret-color: #cfc9ff; }
+:root[data-skin='c64'] :is(input, select, textarea):focus { border-color: #cfc9ff; box-shadow: none; outline: none; }
+:root[data-skin='c64'] .link { color: #c4bdff; text-decoration: underline; }
+:root[data-skin='c64'] :is(.ws-binder, .ws-side, .gd-nav) { background: #352879; border-color: #7b71d6; --ink: #d8d3ff; --muted: #b3abff; }
+:root[data-skin='c64'] .b-row:hover { background: #4a3a9e; }
+:root[data-skin='c64'] .b-row.sel { background: #cfc9ff; color: #40318d; }
+:root[data-skin='c64'] .b-row.sel * { color: #40318d; }
+:root[data-skin='c64'] .b-row.root { font-family: var(--pixel); font-size-adjust: none; font-size: 10px; color: #cfc9ff; }
+:root[data-skin='c64'] .tabs { background: #352879; border-bottom-color: #7b71d6; }
+:root[data-skin='c64'] .tab.on { background: #cfc9ff; color: #40318d; border-bottom-color: #cfc9ff; }
+:root[data-skin='c64'] :is(.ed-tools, .ed-foot) { background: #352879; border-color: #7b71d6; }
+:root[data-skin='c64'] .ed-page { background: #40318d; border: 0; box-shadow: none; }
+:root[data-skin='c64'] .ed-body { color: #cfc9ff; caret-color: #cfc9ff; }
+:root[data-skin='c64'] :is(.scenes-head, .scene-table-wrap, .tl-wrap, .beats, .sb, .smap, .cork) { background: #40318d; }
+:root[data-skin='c64'] .card { background: #4a3a9e; border: 2px solid #7b71d6; box-shadow: none; }
+:root[data-skin='c64'] .card.sel { border-color: #cfc9ff; }
+:root[data-skin='c64'] .card-head { border-bottom-color: #7b71d6; }
+:root[data-skin='c64'] .beat-col { background: #352879; border: 2px solid #7b71d6; }
+:root[data-skin='c64'] .modal-back { background: rgba(20, 12, 60, .6); }
+:root[data-skin='c64'] :is(.modal, .menu) { background: #40318d; border: 2px solid #7b71d6; box-shadow: none; }
+:root[data-skin='c64'] .modal-head h2 { color: #cfc9ff; }
+:root[data-skin='c64'] :is(.menu-item:hover, .menu-item:focus) { background: #cfc9ff; color: #40318d; }
+:root[data-skin='c64'] .menu-sep { background: #7b71d6; }
+:root[data-skin='c64'] .toast { background: #cfc9ff; color: #1a1240; }
+:root[data-skin='c64'] .toast .link { color: #40318d; }
+:root[data-skin='c64'] :is(.proj-card, .ex-card, .home-exemplos, .welcome-box, .gd-card, .gd-stage, .gd-wheel-wrap, .gd-page > .gd-story) { background: #4a3a9e; border: 2px solid #7b71d6; box-shadow: none; }
+:root[data-skin='c64'] .proj-card:hover { border-color: #cfc9ff; }
+:root[data-skin='c64'] :is(.chip, .badge, .gd-chip) { background: #352879; color: #d8d3ff; border: 1px solid #7b71d6; }
+:root[data-skin='c64'] .pesq-cab { background: #7b71d6; color: #000; }
+:root[data-skin='c64'] .pesq-cab .icon-btn { color: #000; }
+
+/* ---------- MSX (branco sobre azul, faixa das teclas de função em vídeo inverso, ciano) ---------- */
+:root[data-skin='msx'] {
+  --borda: #5455ed;
+  --bg: #5455ed; --panel: #2e2ea8; --surface: #3c3cc8; --surface-2: #4646d4; --card: #4646d4;
+  --ink: #ffffff; --muted: #c9cbff; --line: #8c8cf7; --line-2: #5455ed;
+  --accent: #42ebf5; --accent-ink: #000000; --accent-soft: #2e2ea8; --sel: #2e2ea8;
+  --ok: #7fff9a; --warn: #ffff99; --danger: #ff9a9a; --cork: #2e2ea8;
+  --shadow: none; --shadow-lg: 0 0 0 2px #ffffff;
+  --ui: 'Share Tech Mono', ui-monospace, monospace;
+  --serif: 'Share Tech Mono', ui-monospace, monospace;
+  --tela: 'VT323', 'Share Tech Mono', monospace;
+  accent-color: #42ebf5;
+  color-scheme: dark;
+}
+:root[data-skin='msx'] body { background: var(--borda); }
+:root[data-skin='msx'] :is(.ws, .home, .welcome, .guide) { border: 12px solid var(--borda); }
+:root[data-skin='msx'] .ws { height: 100dvh; }
+:root[data-skin='msx'] :is(.home, .welcome, .guide, .gd-main, .ws-main) { background: #5455ed; }
+:root[data-skin='msx'] ::selection { background: #ffffff; color: #3c3cc8; }
+:root[data-skin='msx'] :focus-visible { outline: 2px solid #42ebf5; outline-offset: 1px; }
+:root[data-skin='msx'] ::placeholder { color: #a9abff; }
+:root[data-skin='msx'] :is(h1, h2, .brand, .proj-card h2, .home-head h1, .gd-head h2, .modal-head h2, .gd-top h1, .ed-title, .gd-card h3) { font-family: var(--tela); font-weight: 400; letter-spacing: .02em; }
+:root[data-skin='msx'] :is(.home-head h1, .gd-head h2) { font-size: 38px; }
+:root[data-skin='msx'] :is(.brand, .gd-top h1, .modal-head h2) { font-size: 24px; }
+:root[data-skin='msx'] .ed-title { font-size: 2.2em; }
+/* barra de cima: a faixa das teclas de função, em vídeo inverso */
+:root[data-skin='msx'] :is(.home-top, .ws-top, .gd-top) { background: #ffffff; color: #2b2b8a; border-bottom: 0; --ink: #2b2b8a; --muted: #3c3cc8; }
+:root[data-skin='msx'] :is(.brand, .gd-top h1) { color: #2b2b8a; }
+:root[data-skin='msx'] :is(.home-top, .ws-top, .gd-top) :is(.icon-btn, .user-btn, .proj-btn, .btn.ghost, .copia-btn):hover { background: #2b2b8a; color: #fff; }
+:root[data-skin='msx'] .seg { background: #e6e6ff; padding: 0; }
+:root[data-skin='msx'] .seg-btn { color: #2b2b8a; }
+:root[data-skin='msx'] .seg-btn.on { background: #2b2b8a; color: #fff; }
+:root[data-skin='msx'] .tool.on, :root[data-skin='msx'] .tool:hover { background: #ffffff; color: #2b2b8a; }
+:root[data-skin='msx'] .btn { background: #ffffff; color: #2b2b8a; border: 0; box-shadow: none; }
+:root[data-skin='msx'] .btn:hover { filter: none; background: #e6e6ff; }
+:root[data-skin='msx'] .btn.primary { background: #42ebf5; color: #000; }
+:root[data-skin='msx'] .btn.primary:hover { background: #7df3f9; }
+:root[data-skin='msx'] .btn.danger { background: #ff9a9a; color: #2a0a10; }
+:root[data-skin='msx'] .btn.ghost { background: transparent; color: var(--ink); }
+:root[data-skin='msx'] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) { background: #2e2ea8; color: #ffffff; border: 2px solid #8c8cf7; caret-color: #42ebf5; }
+:root[data-skin='msx'] :is(input, select, textarea):focus { border-color: #42ebf5; box-shadow: none; outline: none; }
+:root[data-skin='msx'] .link { color: #42ebf5; text-decoration: underline; }
+:root[data-skin='msx'] :is(.ws-binder, .ws-side, .gd-nav) { background: #2e2ea8; border-color: #5455ed; }
+:root[data-skin='msx'] .b-row:hover { background: #3c3cc8; }
+:root[data-skin='msx'] .b-row.sel { background: #ffffff; color: #2b2b8a; }
+:root[data-skin='msx'] .b-row.sel * { color: #2b2b8a; }
+:root[data-skin='msx'] .b-row.root { color: #42ebf5; letter-spacing: .08em; }
+:root[data-skin='msx'] .tabs { background: #2e2ea8; border-bottom-color: #5455ed; }
+:root[data-skin='msx'] .tab.on { color: #fff; border-bottom-color: #42ebf5; }
+:root[data-skin='msx'] .ed-tools { background: #2e2ea8; border-color: #5455ed; }
+:root[data-skin='msx'] .ed-foot { background: #ffffff; color: #2b2b8a; border-color: #ffffff; --ink: #2b2b8a; --muted: #3c3cc8; }
+:root[data-skin='msx'] .ed-page { background: #3c3cc8; border: 0; box-shadow: none; }
+:root[data-skin='msx'] .ed-body { color: #ffffff; caret-color: #42ebf5; }
+:root[data-skin='msx'] :is(.scenes-head, .scene-table-wrap, .tl-wrap, .beats, .sb, .smap, .cork) { background: #3c3cc8; }
+:root[data-skin='msx'] .card { background: #4646d4; border: 2px solid #8c8cf7; box-shadow: none; }
+:root[data-skin='msx'] .card.sel { border-color: #42ebf5; }
+:root[data-skin='msx'] .card-head { border-bottom-color: #8c8cf7; }
+:root[data-skin='msx'] .beat-col { background: #2e2ea8; border: 2px solid #5455ed; }
+:root[data-skin='msx'] .modal-back { background: rgba(10, 10, 60, .55); }
+:root[data-skin='msx'] :is(.modal, .menu) { background: #3c3cc8; border: 2px solid #ffffff; box-shadow: none; }
+:root[data-skin='msx'] .modal-head h2 { color: #ffffff; }
+:root[data-skin='msx'] :is(.menu-item:hover, .menu-item:focus) { background: #ffffff; color: #2b2b8a; }
+:root[data-skin='msx'] .menu-sep { background: #8c8cf7; }
+:root[data-skin='msx'] .toast { background: #ffffff; color: #2b2b8a; }
+:root[data-skin='msx'] .toast .link { color: #2b2b8a; }
+:root[data-skin='msx'] :is(.proj-card, .ex-card, .home-exemplos, .welcome-box, .gd-card, .gd-stage, .gd-wheel-wrap, .gd-page > .gd-story) { background: #3c3cc8; border: 2px solid #8c8cf7; box-shadow: none; }
+:root[data-skin='msx'] .proj-card:hover { border-color: #42ebf5; }
+:root[data-skin='msx'] :is(.chip, .badge, .gd-chip) { background: #2e2ea8; color: #fff; border: 1px solid #8c8cf7; }
+:root[data-skin='msx'] .pesq-cab { background: #ffffff; color: #2b2b8a; }
+:root[data-skin='msx'] .pesq-cab .icon-btn { color: #2b2b8a; }
