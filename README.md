@@ -32,6 +32,17 @@ A interface pode ficar em português (o padrão), inglês, espanhol, francês, i
 no menu da conta (Língua · Language) ou no link da tela de entrada. Só os textos do programa mudam; o que se
 escreve, os nomes das pastas guardados no projeto e o Guia de escrita ficam como estão. A escolha fica no aparelho.
 
+No texto de livro, a barra tem os recursos de parágrafo do Word (assets/js/formatacao.js): alinhar à esquerda,
+centralizar, alinhar à direita e justificar (Ctrl+L, Ctrl+E, Ctrl+R e Ctrl+J); recuo do parágrafo inteiro
+(Ctrl+M aumenta, Ctrl+Shift+M diminui); espaço entre linhas simples, 1,15, 1,5 ou duplo (Ctrl+1, Ctrl+5 e Ctrl+2)
+e espaço antes ou depois do parágrafo de 6, 12 ou 24 pt (Ctrl+0 põe ou tira 12 pt antes). O Tab funciona como
+no Word: no começo do parágrafo, põe o recuo da primeira linha e, se ele já existe, recua o parágrafo; no meio
+da linha, insere uma tabulação; numa lista, muda o nível. Shift+Tab, e Backspace no começo do parágrafo, desfazem
+o recuo. Ctrl+Z desfaz a última formatação, se nada foi digitado depois. Tudo isso sai no Word, no EPUB e no PDF;
+o texto colado do Word mantém o justificado e o recuo, e a importação do Scrivener traz o justificado.
+Com a máquina de escrever ligada (ou no Modo foco), clicar numa palavra não mexe na página: a linha só vai para
+o meio quando se digita ou se usa as setas.
+
 Todo botão, ícone e controle mostra uma dica ao passar o mouse, dizendo o que faz, na língua escolhida
 (assets/js/dicas.js). A área onde se escreve fica sem dica, para não aparecer um balão por cima do texto.
 

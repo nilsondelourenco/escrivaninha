@@ -78,9 +78,12 @@
       // cada parte variável for número ou também tiver tradução. Assim um título
       // escrito pela pessoa nunca é "traduzido" por engano.
       var estrito = !temNum && letras < 5;
-      modelos.push({ re: new RegExp(re, 'u'), tipos: tipos, tr: tr, maior: maior, peso: letras, estrito: estrito });
+      modelos.push({ re: new RegExp(re, 'u'), tipos: tipos, tr: tr, maior: maior, peso: letras, fixo: literal.length, estrito: estrito });
     });
-    modelos.sort(function (a, b) { return b.peso - a.peso; });
+    // Mais letras fixas primeiro; no empate, a frase com mais partes fixas (a mais
+    // específica) vem antes. Assim "{1} palavras" não engole "{1} {2} · {3} palavras"
+    // (ex.: "7 cartões · 228 palavras" ficava "7 cartões · 228 words").
+    modelos.sort(function (a, b) { return b.peso - a.peso || b.fixo - a.fixo; });
   }
 
   function traduzirChave(k, fundo) {
