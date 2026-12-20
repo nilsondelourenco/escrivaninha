@@ -263,8 +263,12 @@
     try { localStorage.setItem(CHAVE, id); } catch (e) { /* sem espaço */ }
     if (id === atual) { return Promise.resolve(); }
     if (document.body) { desfazer(document.body); }
+    // até o dicionário novo chegar, nada é traduzido (senão volta a língua antiga)
+    exatos = null; modelos = []; cache = new Map();
     atual = id;
-    return carregar(id).then(aplicar);
+    return carregar(id).then(aplicar).then(function () {
+      try { document.dispatchEvent(new CustomEvent('esc-lingua', { detail: atual })); } catch (e) { /* nada */ }
+    });
   }
 
   // Palavras da própria escolha de língua, já na língua escolhida.
@@ -277,6 +281,17 @@
     it: 'Cambia solo i testi del programma. Quello che scrivi non viene tradotto. La scelta resta su questo dispositivo.',
     zh: '只更改程序本身的文字。你写的内容不会被翻译。此选择保存在本设备上。',
     ja: '変わるのはプログラムの表示だけです。あなたが書いた文章は翻訳されません。選択はこの端末に保存されます。'
+  };
+
+  var DICA = {
+    pt: 'Escolhe a língua da interface', en: 'Choose the interface language', es: 'Elige el idioma de la interfaz',
+    fr: 'Choisit la langue de l’interface', it: 'Sceglie la lingua dell’interfaccia', zh: '选择界面语言', ja: '画面の言語を選びます'
+  };
+
+  // Dica de cada língua, escrita na própria língua.
+  var TROCA = {
+    pt: 'Usar o Bonfyre em português', en: 'Use Bonfyre in English', es: 'Usar Bonfyre en español',
+    fr: 'Utiliser Bonfyre en français', it: 'Usare Bonfyre in italiano', zh: '用中文使用 Bonfyre', ja: 'Bonfyre を日本語で使う'
   };
 
   function rotuloMenu() { return ROTULO[atual] + ': ' + info(atual).nome + '…'; }
@@ -293,9 +308,9 @@
     var aviso = el('p', { class: 'muted small' }, [AVISO[atual]]);
     var lista = el('div', { class: 'lingua-lista', role: 'radiogroup' });
     LINGUAS.forEach(function (l) {
-      var inp = el('input', { type: 'radio', name: 'esc-lingua', value: l.id });
+      var inp = el('input', { type: 'radio', name: 'esc-lingua', value: l.id, title: TROCA[l.id] });
       inp.checked = l.id === atual;
-      var lab = el('label', { class: 'radio-card lingua-op', lang: l.html }, [inp, el('span', null, [el('strong', null, [l.nome]), l.id === 'pt' ? null : el('small', { class: 'muted' }, [l.pt])])]);
+      var lab = el('label', { class: 'radio-card lingua-op', lang: l.html, title: TROCA[l.id] }, [inp, el('span', null, [el('strong', null, [l.nome]), l.id === 'pt' ? null : el('small', { class: 'muted' }, [l.pt])])]);
       inp.addEventListener('change', function () {
         definir(l.id).then(function () { aviso.textContent = AVISO[atual]; titulo(); });
       });
@@ -335,6 +350,7 @@
       var btn = p.querySelector('button');
       var txt = '🌐 ' + rotuloMenu().replace(/…$/, '');
       if (btn && btn.textContent !== txt) { btn.textContent = txt; }
+      if (btn && btn.title !== DICA[atual]) { btn.title = DICA[atual]; }
     }
   }
 
@@ -363,6 +379,21 @@
     definir: definir,
     escolher: escolher,
     t: function (s) { var r = traduzir(s); return r === null ? s : r; },
+    // O texto em português de um atributo ou de um elemento já traduzido.
+    fora: foraDaTraducao,
+    original: function (el, a) {
+      var v = el.getAttribute(a);
+      var mapa = attrOrig.get(el);
+      return mapa && mapa[a] && mapa[a].tr === v ? mapa[a].pt : v;
+    },
+    textoOriginal: function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), s = '';
+      for (var n = w.nextNode(); n; n = w.nextNode()) {
+        var r = originais.get(n);
+        s += r && n.data === r.tr ? r.pt : n.data;
+      }
+      return s;
+    },
     registrar: function (id, dic) {
       dicionarios[id] = dic;
       if (id === atual) {

@@ -28,6 +28,9 @@ A interface pode ficar em português (o padrão), inglês, espanhol, francês, i
 no menu da conta (Língua · Language) ou no link da tela de entrada. Só os textos do programa mudam; o que se
 escreve, os nomes das pastas guardados no projeto e o Guia de escrita ficam como estão. A escolha fica no aparelho.
 
+Todo botão, ícone e controle mostra uma dica ao passar o mouse, dizendo o que faz, na língua escolhida
+(assets/js/dicas.js). A área onde se escreve fica sem dica, para não aparecer um balão por cima do texto.
+
 Funciona sem internet: o programa fica guardado no aparelho, cada aparelho guarda uma cópia dos
 projetos, e o que se escreve offline vai para a nuvem (OneDrive ou Google Drive) quando a conexão volta (se o mesmo texto
 mudou em outro aparelho, a outra versão fica guardada). O botão Salvar (ou Ctrl+S) leva tudo na hora
