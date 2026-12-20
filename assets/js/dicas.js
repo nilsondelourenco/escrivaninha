@@ -291,6 +291,7 @@
     [/^Cena aberta: (.+)$/, 'Procura só na cena aberta'],
     [/^Legenda do quadro (\d+)$/, 'O que acontece neste quadro'],
     [/^Aparência: .+…$/, 'Escolhe o visual do Bonfyre e o modo claro ou escuro'],
+    [/^Sons das teclas: .+…$/, 'Liga ou desliga os sons ao escrever e escolhe o estilo'],
     [/· (Language|Língua): .+…$/, 'Escolhe a língua da interface'],
     [/^Mover para “(.+)”$/, 'Passa esta batida para a coluna {1}'],
     [/^Mapa-múndi: .+$/, 'Liga ou desliga o rastro que atravessa a borda do mapa-múndi']

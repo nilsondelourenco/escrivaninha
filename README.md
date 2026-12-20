@@ -43,6 +43,13 @@ o texto colado do Word mantém o justificado e o recuo, e a importação do Scri
 Com a máquina de escrever ligada (ou no Modo foco), clicar numa palavra não mexe na página: a linha só vai para
 o meio quando se digita ou se usa as setas.
 
+Sons das teclas (assets/js/sons.js): no menu da conta, "Sons das teclas…" liga ou desliga um som curto a cada
+tecla nos campos de escrita e escolhe o estilo: máquina de escrever (com campainha no Enter), teclado mecânico,
+clique do ZX Spectrum, beeps de 8 bits, caixinha de música ou gotas. Dá para ajustar o volume e ligar ou desligar
+os sons de aviso (sucesso e erro). Os sons são sintetizados na hora pelo navegador (Web Audio): não há arquivos
+de som, nada para baixar, e funciona sem internet. A escolha fica no aparelho (localStorage "esc:sons"); os
+sons não tocam em campos de senha nem em textos só para leitura.
+
 Todo botão, ícone e controle mostra uma dica ao passar o mouse, dizendo o que faz, na língua escolhida
 (assets/js/dicas.js). A área onde se escreve fica sem dica, para não aparecer um balão por cima do texto.
 

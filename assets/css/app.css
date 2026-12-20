@@ -3352,3 +3352,12 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .exp-ficha { padding: 2px 8px; font-family: var(--mono, monospace); font-size: 12px; }
 .exp-exemplo { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
 @media (max-width: 600px) { .exp-grade { grid-template-columns: 1fr; } .exp-grade > span:empty { display: none; } }
+
+/* Sons das teclas (janela do menu da conta) */
+.sons-escolha { display: flex; flex-direction: column; gap: 12px; }
+.sons-escolha p { margin: 0; }
+.sons-escolha .sons-lista { display: grid; gap: 8px; }
+.sons-escolha .sons-lista.off { opacity: .55; }
+.sons-escolha .sons-vol { display: flex; align-items: center; gap: 12px; }
+.sons-escolha .sons-vol input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.sons-escolha input[type=checkbox] { accent-color: var(--accent); }
