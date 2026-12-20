@@ -3077,6 +3077,96 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='tempestade'] ::-webkit-scrollbar { width: 10px; height: 10px; background: #0f151d; }
 :root[data-skin='tempestade'] ::-webkit-scrollbar-thumb { background: #33445a; border: 2px solid #0f151d; }
 
+/* ---------- Forest (escuro, onírico: floresta de noite, luar, pinheiros na névoa e vaga-lumes) ---------- */
+:root[data-skin='floresta'] {
+  --bg: #0a1714; --panel: #0f211c; --surface: #132a24; --surface-2: #18332c; --card: #163029;
+  --ink: #e4efe7; --muted: #9fbfb0; --line: #2f5148; --line-2: #213d35;
+  --accent: #e9d98c; --accent-ink: #10190f; --accent-soft: #33361f; --sel: #1f4237;
+  --ok: #8fe0b0; --warn: #f0c46a; --danger: #ff9a8a; --cork: #0b1a16;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 22px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 0 0 1px #2f5148, 0 24px 60px rgba(0, 0, 0, .7);
+  --vagalume: #f3e9a4;
+  --fonte-sonho: 'Fondamento', 'EB Garamond', Georgia, serif;
+  /* o céu: luar pálido no alto à direita, um véu violeta à esquerda e verde fundo embaixo */
+  --ceu: radial-gradient(circle 20px at 86% 86px, rgba(246, 252, 240, .9), rgba(236, 248, 236, .55) 60%, transparent 100%), radial-gradient(circle 190px at 86% 86px, rgba(214, 244, 228, .22), transparent 100%), radial-gradient(55% 42% at 84% -6%, rgba(214, 244, 228, .14), transparent 68%), radial-gradient(60% 38% at 10% 6%, rgba(128, 96, 200, .15), transparent 72%), radial-gradient(95% 50% at 50% 104%, rgba(44, 130, 106, .24), transparent 72%), linear-gradient(#071311, #0e231e 52%, #153229);
+  --pinheiros: url(../texturas/floresta-pinheiros.svg);
+  --vagalumes: url(../texturas/floresta-vagalumes.svg);
+  --vagalumes-suaves: url(../texturas/floresta-vagalumes-suaves.svg);
+  accent-color: #e9d98c;
+  color-scheme: dark;
+}
+:root[data-skin='floresta'] body, :root[data-skin='floresta'] .guide { background: var(--ceu); background-color: #0a1714; }
+/* a área de escrever: céu, pinheiros na base e vaga-lumes parados (nada se mexe enquanto se escreve) */
+:root[data-skin='floresta'] :is(.ws-main, .gd-main) { background: var(--vagalumes-suaves) 0 0 / 520px 400px repeat, var(--pinheiros) 0 100% / 1200px 340px repeat-x, var(--ceu); }
+:root[data-skin='floresta'] :is(.home, .welcome) { position: relative; isolation: isolate; background: var(--pinheiros) 0 100% / 1200px 340px repeat-x, var(--ceu); }
+/* na tela inicial, duas camadas de vaga-lumes à deriva, bem devagar e em sentidos diferentes */
+:root[data-skin='floresta'] :is(.home, .welcome)::before, :root[data-skin='floresta'] :is(.home, .welcome)::after { content: ''; position: fixed; z-index: -1; pointer-events: none; will-change: transform; }
+:root[data-skin='floresta'] :is(.home, .welcome)::before { left: -520px; top: -400px; right: 0; bottom: 0; background: var(--vagalumes) 0 0 / 520px 400px repeat; opacity: .85; animation: floresta-deriva 90s linear infinite; }
+:root[data-skin='floresta'] :is(.home, .welcome)::after { left: 0; top: 0; right: -780px; bottom: -600px; background: var(--vagalumes) 0 0 / 780px 600px repeat; opacity: .5; animation: floresta-deriva-2 140s linear infinite; }
+@keyframes floresta-deriva { to { transform: translate3d(520px, 400px, 0); } }
+@keyframes floresta-deriva-2 { to { transform: translate3d(-780px, -600px, 0); } }
+@media (prefers-reduced-motion: reduce) { :root[data-skin='floresta'] :is(.home, .welcome)::before, :root[data-skin='floresta'] :is(.home, .welcome)::after { animation: none; } }
+
+:root[data-skin='floresta'] ::selection { background: rgba(239, 228, 158, .3); color: #ffffff; }
+:root[data-skin='floresta'] :focus-visible { outline: 2px solid var(--vagalume); outline-offset: 2px; }
+:root[data-skin='floresta'] ::placeholder { color: #6a9b8e; }
+:root[data-skin='floresta'] :is(.home-top, .ws-top, .gd-top) { background: #0d1c18; color: #def1ec; border-bottom: 1px solid #254c42; --ink: #def1ec; --muted: #9bc7bb; }
+:root[data-skin='floresta'] :is(.brand, .gd-top h1) { color: #edf8f5; letter-spacing: .06em; }
+:root[data-skin='floresta'] :is(.icon-btn, .user-btn, .proj-btn, .copia-btn, .tool):hover { background: rgba(155, 199, 187, .12); }
+:root[data-skin='floresta'] .seg { background: #142b25; box-shadow: inset 0 0 0 1px #254c42; }
+:root[data-skin='floresta'] .seg-btn { color: #9bc7bb; }
+:root[data-skin='floresta'] .seg-btn.on { background: #20483e; color: #ffffff; box-shadow: inset 0 -2px 0 var(--vagalume); }
+:root[data-skin='floresta'] .tool.on { background: #20483e; color: var(--vagalume); }
+:root[data-skin='floresta'] .btn { background: #1c3a32; color: #e1f2ee; border: 1px solid #366b5d; }
+:root[data-skin='floresta'] .btn:hover { filter: none; background: #22473d; border-color: #4f9683; }
+:root[data-skin='floresta'] .btn.primary { background: #254a40; color: #f4edba; border-color: #d7cb7c; }
+:root[data-skin='floresta'] .btn.primary:hover { background: #2b5a4d; }
+:root[data-skin='floresta'] .btn.danger { color: #ffb0b0; border-color: rgba(255, 138, 138, .55); }
+:root[data-skin='floresta'] .btn.ghost { background: transparent; border-color: transparent; }
+:root[data-skin='floresta'] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) { background: #0f231e; color: #e8f5f2; border: 1px solid #2b584c; caret-color: var(--vagalume); }
+:root[data-skin='floresta'] :is(input, select, textarea):focus { border-color: #84c5b4; box-shadow: 0 0 0 2px rgba(239, 228, 158, .22); outline: none; }
+:root[data-skin='floresta'] :is(.ws-binder, .ws-side, .gd-nav) { background: #10241f; border-color: #20433a; }
+:root[data-skin='floresta'] .b-row:hover { background: rgba(155, 199, 187, .08); }
+:root[data-skin='floresta'] .b-row.sel { background: #1e463c; box-shadow: inset 2px 0 0 var(--vagalume); color: #ffffff; }
+:root[data-skin='floresta'] .b-row.root { color: #b4ded3; letter-spacing: .12em; }
+:root[data-skin='floresta'] .tabs { background: #10241f; border-bottom-color: #20433a; }
+:root[data-skin='floresta'] .tab.on { color: #ffffff; border-bottom-color: var(--vagalume); }
+:root[data-skin='floresta'] :is(.ed-tools, .ed-foot) { background: rgba(13, 28, 24, .95); border-color: #20433a; }
+:root[data-skin='floresta'] .ed-page { background: #173029; border: 1px solid #254c42; box-shadow: 0 18px 50px rgba(0, 0, 0, .55); margin-top: 22px; margin-bottom: 22px; }
+:root[data-skin='floresta'] .ed-title { color: #f2f9f7; }
+:root[data-skin='floresta'] .ed-body { color: #e1f2ee; caret-color: var(--vagalume); }
+:root[data-skin='floresta'] :is(.scenes-head, .scene-table-wrap, .tl-wrap, .beats, .sb, .smap) { background: rgba(16, 36, 31, .95); }
+:root[data-skin='floresta'] .cork { background: #0e201b; }
+:root[data-skin='floresta'] .card { background: #19352d; border: 1px solid #2b584c; box-shadow: 0 10px 22px rgba(0, 0, 0, .5); }
+:root[data-skin='floresta'] .card.sel { box-shadow: 0 0 0 2px var(--vagalume); }
+:root[data-skin='floresta'] .card-head { border-bottom-color: #366b5d; }
+:root[data-skin='floresta'] .beat-col { background: #142b25; border: 1px solid #20433a; }
+:root[data-skin='floresta'] .modal-back { background: rgba(4, 10, 9, .7); }
+:root[data-skin='floresta'] :is(.modal, .menu) { background: #142b25; border: 1px solid #2b584c; box-shadow: var(--shadow-lg); }
+:root[data-skin='floresta'] .modal-head h2 { color: #f2f9f7; }
+:root[data-skin='floresta'] :is(.menu-item:hover, .menu-item:focus) { background: #20483e; color: #ffffff; }
+:root[data-skin='floresta'] .menu-sep { background: #254c42; }
+:root[data-skin='floresta'] .toast { background: #0d1c18; color: #e8f5f2; border: 1px solid #4f9683; }
+:root[data-skin='floresta'] .toast .link { color: var(--vagalume); }
+:root[data-skin='floresta'] .home-head h1 { color: #edf8f5; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+:root[data-skin='floresta'] :is(.home-where, .home-main > .muted, .proj-deleted, .home-main .linkish, .home-more-sep) { color: #afd7cc; text-shadow: 0 1px 3px #000000; }
+:root[data-skin='floresta'] :is(.proj-card, .ex-card, .home-exemplos, .welcome-box, .gd-card, .gd-stage, .gd-wheel-wrap, .gd-page > .gd-story) { background: rgba(23, 48, 41, .95); border: 1px solid #2b584c; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+:root[data-skin='floresta'] .proj-card:hover { border-color: #d7cb7c; }
+:root[data-skin='floresta'] :is(.chip, .badge, .gd-chip) { background: #1c3a32; color: #daefe9; border: 1px solid #366b5d; }
+:root[data-skin='floresta'] ::highlight(esc-pesquisa) { background-color: rgba(239, 228, 158, .3); }
+@supports not selector(::-webkit-scrollbar) { :root[data-skin='floresta'] * { scrollbar-color: #2b584c #0d1c18; } }
+:root[data-skin='floresta'] ::-webkit-scrollbar { width: 10px; height: 10px; background: #0d1c18; }
+:root[data-skin='floresta'] ::-webkit-scrollbar-thumb { background: #2b584c; border: 2px solid #0d1c18; }
+
+/* ---------- Forest: os toques de sonho ---------- */
+:root[data-skin='floresta'] .brand::before { content: ''; display: inline-block; width: 14px; height: 18px; margin-right: 7px; vertical-align: -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M7 0 1.2 6h2.6L.8 10.6h3.4L1 15h4.8v3h2.4v-3H13l-3.2-4.4h3.4L10.2 6h2.6z' fill='%23f3e9a4'/%3E%3C/svg%3E") no-repeat center / contain; filter: drop-shadow(0 0 4px rgba(243, 233, 164, .55)); }
+:root[data-skin='floresta'] :is(.brand, .gd-top h1) { font-family: var(--fonte-sonho); font-weight: 400; font-size: 19px; letter-spacing: .03em; text-shadow: 0 0 12px rgba(243, 233, 164, .3); }
+:root[data-skin='floresta'] :is(h1, h2, h3, .ed-title, .proj-card h2, .ex-card h3, .modal h2, .insp-h) { font-family: var(--fonte-sonho); font-weight: 400; letter-spacing: .015em; }
+:root[data-skin='floresta'] .ed-page { background: linear-gradient(180deg, rgba(214, 244, 228, .05), transparent 150px), #12261f; box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 70px rgba(120, 220, 180, .07); }
+:root[data-skin='floresta'] .home-head h1 { text-shadow: 0 0 22px rgba(243, 233, 164, .25), 0 2px 12px rgba(0, 0, 0, .8); }
+:root[data-skin='floresta'] :is(.proj-card, .ex-card, .home-exemplos, .welcome-box) { backdrop-filter: blur(3px); }
+:root[data-skin='floresta'] .btn.primary { box-shadow: 0 0 14px rgba(243, 233, 164, .14); }
+
 /* ---------- Scary Nights (escuro: preto, cinza, vermelho-sangue, títulos góticos) ---------- */
 :root[data-skin='terror'] {
   --bg: #0b090b; --panel: #121013; --surface: #171418; --surface-2: #1e1a20; --card: #1a171c;

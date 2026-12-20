@@ -2039,5 +2039,6 @@ EscLingua.registrar("en", {
 "Máquina de escrever 2": "Typewriter 2",
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Short falling tones, like the old ICQ alert.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Just the click, tiny and almost inaudible, as on the original.",
-"Batidas graves e abafadas na madeira, bem discretas.": "Low, muffled knocks on wood, very discreet."
+"Batidas graves e abafadas na madeira, bem discretas.": "Low, muffled knocks on wood, very discreet.",
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "A dreamy forest at night: deep greens, moonlight, pines in the mist and fireflies drifting very slowly, with nothing flashing."
 });

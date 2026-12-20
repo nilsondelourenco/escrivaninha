@@ -2039,5 +2039,6 @@ EscLingua.registrar("zh", {
 "Máquina de escrever 2": "打字机 2",
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "简短下行的音调，就像当年 ICQ 的提示音。",
 "Só o clique, curtinho e quase inaudível, como no original.": "只有按键的咔嗒声，很短、几乎听不见，和原机一样。",
-"Batidas graves e abafadas na madeira, bem discretas.": "木头上低沉、闷闷的敲击声，非常含蓄。"
+"Batidas graves e abafadas na madeira, bem discretas.": "木头上低沉、闷闷的敲击声，非常含蓄。",
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "梦幻般的夜晚森林：深绿色、月光、雾中的松树，还有缓缓飘动的萤火虫，没有任何闪烁。"
 });

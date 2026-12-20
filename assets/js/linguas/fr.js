@@ -2039,5 +2039,6 @@ EscLingua.registrar("fr", {
 "Máquina de escrever 2": "Machine à écrire 2",
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Tons courts qui descendent, comme l’alerte de l’ICQ d’autrefois.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Seulement le clic, minuscule et presque inaudible, comme sur l’original.",
-"Batidas graves e abafadas na madeira, bem discretas.": "Coups graves et étouffés sur du bois, très discrets."
+"Batidas graves e abafadas na madeira, bem discretas.": "Coups graves et étouffés sur du bois, très discrets.",
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Une forêt de rêve la nuit : verts profonds, clair de lune, pins dans la brume et lucioles qui flottent très lentement, sans rien qui clignote."
 });

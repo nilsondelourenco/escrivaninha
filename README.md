@@ -73,7 +73,7 @@ Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O v
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
 DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner, Cabine do capitão,
 Camões (pergaminho e letra de pena), Word, Minimalista, Commodore Amiga, Sam Coupé, Taberna Medieval,
-Noite de Tempestade, Scary Nights e Commodore 64 / MSX (um visual só, com os dois nas cores à escolha). Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
+Noite de Tempestade, Forest (floresta onírica, com pinheiros na névoa e vaga-lumes), Scary Nights e Commodore 64 / MSX (um visual só, com os dois nas cores à escolha). Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
 cores do BASIC); no DOS, o PC XT com monitor CGA (preto e verde, o padrão), a tela azul ou um monitor de fósforo âmbar ou branco; no Commodore 64 / MSX, um ou outro; no Windows XP,
 azul, verde-oliva ou prateado; no Windows 3.11, cinco esquemas de cores do Windows 3.1 (Hotdog Stand,
 Bordeaux, Designer, Ocean e Arizona). Os visuais só imitam o jeito dos sistemas e programas e o clima

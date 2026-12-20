@@ -2039,5 +2039,6 @@ EscLingua.registrar("ru", {
 "Máquina de escrever 2": "Печатная машинка 2",
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Короткие нисходящие тоны, как сигнал старого ICQ.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Только щелчок — крошечный, почти неслышный, как в оригинале.",
-"Batidas graves e abafadas na madeira, bem discretas.": "Низкие приглушённые удары по дереву, очень скромные."
+"Batidas graves e abafadas na madeira, bem discretas.": "Низкие приглушённые удары по дереву, очень скромные.",
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Сказочный лес ночью: глубокие зелёные тона, лунный свет, сосны в тумане и светлячки, которые очень медленно парят. Ничего не мигает."
 });

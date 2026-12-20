@@ -2,5 +2,5 @@
 deployment:
   tasks:
     - export SITE=/home1/nilso204/nilsondelourenco.com
-    - /bin/cp -a $SITE/bonfire $SITE/bonfire_backup_20261220_v1220
+    - /bin/cp -a $SITE/bonfire $SITE/bonfire_backup_20261220_v1221
     - /bin/cp -a assets config.js index.html manifest.webmanifest sw.js exemplos $SITE/bonfire/

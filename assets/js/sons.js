@@ -114,6 +114,59 @@
     osc.start(t); osc.stop(t + o.d + 0.01);
   }
 
+  // O clique do ZX Spectrum, desenhado UMA vez em amostras fixas (1.23.0).
+  // Antes ele era um oscilador com a envoltória marcada na hora de tocar. Só que o
+  // clique dura menos de 2 milésimos de segundo, e se o relógio do áudio já tinha
+  // andado um pouquinho (3 ms bastam) o começo caía no passado: o clique saía mais
+  // fraco, cortado, ou nem saía. Agora o clique é uma sequência de números sempre
+  // igual, tocada inteira a partir do começo, na grade exata das amostras: toda
+  // tecla soa idêntica, em qualquer momento, em qualquer velocidade de digitação.
+  var bufsZx = new WeakMap();
+  // Mede-se o clique antigo e este lado a lado: com 0,846 a energia fica igual, então o
+  // volume que a pessoa já conhecia não muda.
+  var AJUSTE_ZX = 0.846;
+  // [início em segundos, frequência, duração, volume] de cada pulso do clique
+  var CLIQUES_ZX = {
+    tecla: [[0, 1400, 0.0018, 0.22]],
+    espaco: [[0, 900, 0.0025, 0.24]],
+    enter: [[0, 1400, 0.0018, 0.22], [0.035, 1100, 0.0022, 0.22]],
+    apagar: [[0, 1800, 0.0015, 0.2]],
+    tab: [[0, 1000, 0.0022, 0.22]]
+  };
+  function cliquesZx(c) {
+    var jogo = bufsZx.get(c);
+    if (jogo) { return jogo; }
+    var sr = c.sampleRate, nomes = Object.keys(CLIQUES_ZX);
+    jogo = {};
+    nomes.forEach(function (nome) {
+      var pulsos = CLIQUES_ZX[nome], fim = 0;
+      pulsos.forEach(function (q) { fim = Math.max(fim, q[0] + q[2] + 0.0006); });
+      var b = c.createBuffer(1, Math.ceil(sr * (fim + 0.003)), sr), d = b.getChannelData(0);
+      pulsos.forEach(function (q) {
+        var i0 = Math.round(q[0] * sr), f = q[1], nd = Math.max(1, Math.round(q[2] * sr)), v = q[3];
+        var subida = Math.max(1, Math.round(0.0004 * sr)), descida = Math.max(1, Math.round(0.0006 * sr));
+        for (var k = 0; k < nd + descida; k++) {
+          var env = k < subida ? k / subida : (k < nd ? 1 : 1 - (k - nd) / descida);
+          // onda quadrada sem serrilhado: soma só dos harmônicos ímpares abaixo da metade da taxa
+          var x = 0;
+          for (var h = 1; h * f < sr / 2; h += 2) { x += Math.sin(2 * Math.PI * h * f * k / sr) / h; }
+          d[i0 + k] += v * env * x * 4 / Math.PI * AJUSTE_ZX;
+        }
+      });
+      jogo[nome] = b;
+    });
+    bufsZx.set(c, jogo);
+    return jogo;
+  }
+  // Toca o clique pronto. O começo vai para a próxima amostra inteira, para não haver
+  // meia-amostra de diferença de uma tecla para outra.
+  function cliqueZx(c, saida, t, nome) {
+    var s = c.createBufferSource();
+    s.buffer = cliquesZx(c)[nome];
+    s.connect(saida);
+    s.start(Math.ceil(t * c.sampleRate) / c.sampleRate);
+  }
+
   // Campainha da máquina de escrever: um tom com parciais que não são múltiplos exatos.
   function sino(c, saida, t, v) {
     [[1, 1.0, 1.2], [2.76, 0.45, 0.7], [5.4, 0.2, 0.35], [8.9, 0.08, 0.18]].forEach(function (p) {
@@ -247,15 +300,12 @@
     zx: {
       // O clique do teclado original: curtíssimo, fraco e sempre igual (no
       // Spectrum, o "comprimento do clique" é uma variável do sistema, a PIP, e
-      // o normal é quase não se ouvir).
-      tecla: function (c, s, t) { pulso(c, s, t, { f: 1400, d: 0.0018, v: 0.22 }); },
-      espaco: function (c, s, t) { pulso(c, s, t, { f: 900, d: 0.0025, v: 0.24 }); },
-      enter: function (c, s, t) {
-        pulso(c, s, t, { f: 1400, d: 0.0018, v: 0.22 });
-        pulso(c, s, t + 0.035, { f: 1100, d: 0.0022, v: 0.22 });
-      },
-      apagar: function (c, s, t) { pulso(c, s, t, { f: 1800, d: 0.0015, v: 0.2 }); },
-      tab: function (c, s, t) { pulso(c, s, t, { f: 1000, d: 0.0022, v: 0.22 }); }
+      // o normal é quase não se ouvir). Vem pronto de cliquesZx(), amostra por amostra.
+      tecla: function (c, s, t) { cliqueZx(c, s, t, 'tecla'); },
+      espaco: function (c, s, t) { cliqueZx(c, s, t, 'espaco'); },
+      enter: function (c, s, t) { cliqueZx(c, s, t, 'enter'); },
+      apagar: function (c, s, t) { cliqueZx(c, s, t, 'apagar'); },
+      tab: function (c, s, t) { cliqueZx(c, s, t, 'tab'); }
     },
     gotas: {
       tecla: function (c, s, t, r) {
@@ -360,7 +410,7 @@
   function tocar(tipo, tecla, forcar) {
     if (!forcar && !(AVISOS[tipo] ? estado.avisos : estado.on)) { return; }
     var agora = performance.now();
-    if (!forcar && agora - ultimo < 14) { return; }
+    if (!forcar && estado.pacote !== 'zx' && agora - ultimo < 14) { return; }
     ultimo = agora;
     var c = audio();
     if (!c) { return; }

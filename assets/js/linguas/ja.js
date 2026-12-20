@@ -2039,5 +2039,6 @@ EscLingua.registrar("ja", {
 "Máquina de escrever 2": "タイプライター 2",
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "短く下がる音。昔の ICQ の通知音のように。",
 "Só o clique, curtinho e quase inaudível, como no original.": "クリック音だけ。とても短く、ほとんど聞こえません。実機と同じです。",
-"Batidas graves e abafadas na madeira, bem discretas.": "木をたたくような低くこもった音。とても控えめです。"
+"Batidas graves e abafadas na madeira, bem discretas.": "木をたたくような低くこもった音。とても控えめです。",
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "夢のような夜の森。深い緑、月明かり、霧の中の松、ゆっくり漂うホタル。点滅するものはありません。"
 });
