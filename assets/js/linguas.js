@@ -9,12 +9,14 @@
 
   var LINGUAS = [
     { id: 'pt', nome: 'Português', pt: 'português', html: 'pt-BR' },
+    { id: 'pt-pt', nome: 'Português (Portugal)', pt: 'português europeu', html: 'pt-PT' },
     { id: 'en', nome: 'English', pt: 'inglês', html: 'en' },
     { id: 'es', nome: 'Español', pt: 'espanhol', html: 'es' },
     { id: 'fr', nome: 'Français', pt: 'francês', html: 'fr' },
     { id: 'it', nome: 'Italiano', pt: 'italiano', html: 'it' },
     { id: 'zh', nome: '中文', pt: 'chinês', html: 'zh-CN' },
-    { id: 'ja', nome: '日本語', pt: 'japonês', html: 'ja' }
+    { id: 'ja', nome: '日本語', pt: 'japonês', html: 'ja' },
+    { id: 'ru', nome: 'Русский', pt: 'russo', html: 'ru' }
   ];
   var CHAVE = 'esc:lingua';
   var ATTRS = ['title', 'aria-label', 'placeholder'];
@@ -86,6 +88,30 @@
     modelos.sort(function (a, b) { return b.peso - a.peso || b.fixo - a.fixo; });
   }
 
+  // Línguas com três formas de plural (russo): o dicionário escreve "{1|forma1|forma2|forma5}"
+  // dentro das frases (a forma vem do número da variável 1) e, nos substantivos soltos
+  // que vêm depois de um número, "forma1|forma2|forma5" (com uma quarta forma, opcional,
+  // para quando o substantivo aparece sem número). As outras línguas não usam o "|".
+  function numeroDe(v) {
+    var s = String(v).replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
+    var n = parseFloat(s);
+    return isNaN(n) ? null : Math.abs(n);
+  }
+  function indiceForma(n) {
+    if (n % 1 !== 0) { return 1; }
+    var d = n % 10, c = n % 100;
+    if (d === 1 && c !== 11) { return 0; }
+    if (d >= 2 && d <= 4 && (c < 12 || c > 14)) { return 1; }
+    return 2;
+  }
+  function escolherForma(t, n) {
+    if (typeof t !== 'string' || t.indexOf('|') < 0) { return t; }
+    var p = t.split('|');
+    if (p.length < 3) { return t; }
+    if (n === null || n === undefined) { return p.length > 3 ? p[3] : p[2]; }
+    return p[indiceForma(n)];
+  }
+
   function traduzirChave(k, fundo) {
     if (!exatos || !k) { return null; }
     var t = exatos.get(k);
@@ -104,11 +130,25 @@
           if (tp.num) { vals[tp.n] = v; return; }
           var tv = traduzirChave(v, fundo + 1);
           if (tv === null && md.estrito && !/^[\d.,:/\s%≈−+-]+$/.test(v)) { falhou = true; }
+          if (tv && tv.indexOf('|') >= 0) {
+            // substantivo com formas de plural: vale o número da variável de antes
+            var antes = j > 0 ? mm[j] : null;
+            tv = escolherForma(tv, antes !== null && /^\d[\d.,\s]*$/.test(antes) ? numeroDe(antes) : null);
+          }
           vals[tp.n] = tv || v;
         });
         if (falhou) { continue; }
-        res = md.tr.replace(/\{#?(\d)\}/g, function (_, n) { return vals[n] !== undefined ? vals[n] : ''; });
+        res = md.tr.replace(/\{#?(\d)\|([^|{}]*)\|([^|{}]*)\|([^|{}]*)\}/g, function (_, n, a, b, c) {
+          var q = vals[n] !== undefined ? numeroDe(vals[n]) : null;
+          return [a, b, c][q === null ? 2 : indiceForma(q)];
+        }).replace(/\{#?(\d)\}/g, function (_, n) { return vals[n] !== undefined ? vals[n] : ''; });
         break;
+      }
+      // "3 textos", "12 fichas": número e depois um substantivo que tem tradução própria
+      if (res === null) {
+        var mc = /^(\d[\d.,]*) (\p{L}.*)$/u.exec(k);
+        var rr = mc ? exatos.get(mc[2]) : undefined;
+        if (rr !== undefined) { res = mc[1] + ' ' + escolherForma(rr, numeroDe(mc[1])); }
       }
     }
     if (cache.size > 5000) { cache.clear(); }
@@ -121,6 +161,7 @@
     var k = norm(s);
     if (!k) { return null; }
     var t = traduzirChave(k, 0);
+    if (t !== null) { t = escolherForma(t, null); }
     if (t === null || t === k) { return null; }
     var ini = s.match(/^\s*/)[0], fim = s.match(/\s*$/)[0];
     return ini + t + fim;
@@ -275,7 +316,7 @@
   }
 
   // Palavras da própria escolha de língua, já na língua escolhida.
-  var ROTULO = { pt: 'Língua · Language', en: 'Language · Língua', es: 'Idioma · Language', fr: 'Langue · Language', it: 'Lingua · Language', zh: '语言 · Language', ja: '言語 · Language' };
+  var ROTULO = { pt: 'Língua · Language', 'pt-pt': 'Língua · Language', en: 'Language · Língua', es: 'Idioma · Language', fr: 'Langue · Language', it: 'Lingua · Language', zh: '语言 · Language', ja: '言語 · Language', ru: 'Язык · Language' };
   var AVISO = {
     pt: 'Muda só os textos do programa. O que você escreve não é traduzido. A escolha fica neste aparelho.',
     en: 'Changes only the program’s own texts. What you write is not translated. The choice is kept on this device.',
@@ -283,18 +324,22 @@
     fr: 'Change seulement les textes du programme. Ce que vous écrivez n’est pas traduit. Le choix reste sur cet appareil.',
     it: 'Cambia solo i testi del programma. Quello che scrivi non viene tradotto. La scelta resta su questo dispositivo.',
     zh: '只更改程序本身的文字。你写的内容不会被翻译。此选择保存在本设备上。',
-    ja: '変わるのはプログラムの表示だけです。あなたが書いた文章は翻訳されません。選択はこの端末に保存されます。'
+    ja: '変わるのはプログラムの表示だけです。あなたが書いた文章は翻訳されません。選択はこの端末に保存されます。',
+    'pt-pt': 'Muda só os textos do programa. O que escreve não é traduzido. A escolha fica neste aparelho.',
+    ru: 'Меняет только тексты самой программы. Написанное вами не переводится. Выбор сохраняется на этом устройстве.'
   };
 
   var DICA = {
     pt: 'Escolhe a língua da interface', en: 'Choose the interface language', es: 'Elige el idioma de la interfaz',
-    fr: 'Choisit la langue de l’interface', it: 'Sceglie la lingua dell’interfaccia', zh: '选择界面语言', ja: '画面の言語を選びます'
+    fr: 'Choisit la langue de l’interface', it: 'Sceglie la lingua dell’interfaccia', zh: '选择界面语言', ja: '画面の言語を選びます',
+    'pt-pt': 'Escolhe a língua da interface', ru: 'Выбор языка интерфейса'
   };
 
   // Dica de cada língua, escrita na própria língua.
   var TROCA = {
     pt: 'Usar o Bonfyre em português', en: 'Use Bonfyre in English', es: 'Usar Bonfyre en español',
-    fr: 'Utiliser Bonfyre en français', it: 'Usare Bonfyre in italiano', zh: '用中文使用 Bonfyre', ja: 'Bonfyre を日本語で使う'
+    fr: 'Utiliser Bonfyre en français', it: 'Usare Bonfyre in italiano', zh: '用中文使用 Bonfyre', ja: 'Bonfyre を日本語で使う',
+    'pt-pt': 'Usar o Bonfyre em português europeu', ru: 'Использовать Bonfyre на русском'
   };
 
   function rotuloMenu() { return ROTULO[atual] + ': ' + info(atual).nome + '…'; }
@@ -330,7 +375,7 @@
       api.me({ title: ROTULO[atual], body: corpo, actions: [{ label: 'Pronto', primary: true }] });
       titulo();
     } else {
-      var id = window.prompt(ROTULO[atual] + ' (pt, en, es, fr, it, zh, ja)', atual);
+      var id = window.prompt(ROTULO[atual] + ' (pt, pt-pt, en, es, fr, it, zh, ja, ru)', atual);
       if (id) { definir(id.trim().toLowerCase()); }
     }
   }

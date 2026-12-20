@@ -6,10 +6,10 @@
   "use strict";
 
   const LINGUAS = [
-    ["pt", "Português"], ["en", "English (inglês)"], ["es", "Español (espanhol)"], ["fr", "Français (francês)"],
-    ["it", "Italiano"], ["zh", "中文 (chinês)"], ["ja", "日本語 (japonês)"],
+    ["pt", "Português"], ["pt-pt", "Português europeu"], ["en", "English (inglês)"], ["es", "Español (espanhol)"], ["fr", "Français (francês)"],
+    ["it", "Italiano"], ["zh", "中文 (chinês)"], ["ja", "日本語 (japonês)"], ["ru", "Русский (russo)"],
   ];
-  const NOME_LINGUA = { pt: "português", en: "inglês", es: "espanhol", fr: "francês", it: "italiano", zh: "chinês", ja: "japonês" };
+  const NOME_LINGUA = { pt: "português", "pt-pt": "português europeu", ru: "russo", en: "inglês", es: "espanhol", fr: "francês", it: "italiano", zh: "chinês", ja: "japonês" };
   const DISTANCIAS = [5, 10, 15, 20, 30, 50];
   const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
   const num = (n) => Number(n || 0).toLocaleString("pt-BR");
