@@ -3325,3 +3325,9 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='msx'] :is(.chip, .badge, .gd-chip) { background: #2e2ea8; color: #fff; border: 1px solid #8c8cf7; }
 :root[data-skin='msx'] .pesq-cab { background: #ffffff; color: #2b2b8a; }
 :root[data-skin='msx'] .pesq-cab .icon-btn { color: #2b2b8a; }
+
+/* Língua da interface (1.18.0) */
+.lingua-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+.lingua-op strong { font-weight: 600; }
+.lingua-welcome { margin: 18px 0 0; text-align: center; }
+.lingua-welcome .linkish { font-size: inherit; }
