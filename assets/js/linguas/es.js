@@ -2040,5 +2040,13 @@ EscLingua.registrar("es", {
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Tonos cortos que bajan, como el aviso del antiguo ICQ.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Solo el clic, cortito y casi inaudible, como en el original.",
 "Batidas graves e abafadas na madeira, bem discretas.": "Golpes graves y apagados sobre madera, muy discretos.",
-"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Un bosque de ensueño de noche: verdes profundos, luz de luna, pinos entre la niebla y luciérnagas que flotan muy despacio, sin nada que parpadee."
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Un bosque de ensueño de noche: verdes profundos, luz de luna, pinos entre la niebla y luciérnagas que flotan muy despacio, sin nada que parpadee.",
+"Ler a cena em voz alta (abre o painel de leitura)": "Leer la escena en voz alta (abre el panel de lectura)",
+"Ler a cena em voz alta": "Leer la escena en voz alta",
+"Colaboração": "Colaboración",
+"Duet e Grokbot": "Duet y Grokbot",
+"Português do Brasil": "Português do Brasil (portugués de Brasil)",
+"Deutsch (alemão)": "Deutsch (alemán)",
+"Mar": "Mar",
+"Uma manhã no mar: céu claro e sol baixo, nuvens macias, ondas em camadas com espuma e o brilho do sol na água. Só na tela inicial as ondas se mexem, bem devagar.": "Una mañana en el mar: cielo claro y sol bajo, nubes suaves, olas en capas con espuma y el brillo del sol sobre el agua. Solo en la pantalla de inicio las olas se mueven, muy despacio."
 });

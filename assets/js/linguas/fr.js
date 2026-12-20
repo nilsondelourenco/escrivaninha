@@ -2040,5 +2040,13 @@ EscLingua.registrar("fr", {
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Tons courts qui descendent, comme l’alerte de l’ICQ d’autrefois.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Seulement le clic, minuscule et presque inaudible, comme sur l’original.",
 "Batidas graves e abafadas na madeira, bem discretas.": "Coups graves et étouffés sur du bois, très discrets.",
-"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Une forêt de rêve la nuit : verts profonds, clair de lune, pins dans la brume et lucioles qui flottent très lentement, sans rien qui clignote."
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Une forêt de rêve la nuit : verts profonds, clair de lune, pins dans la brume et lucioles qui flottent très lentement, sans rien qui clignote.",
+"Ler a cena em voz alta (abre o painel de leitura)": "Lire la scène à voix haute (ouvre le panneau de lecture)",
+"Ler a cena em voz alta": "Lire la scène à voix haute",
+"Colaboração": "Collaboration",
+"Duet e Grokbot": "Duet et Grokbot",
+"Português do Brasil": "Português do Brasil (portugais du Brésil)",
+"Deutsch (alemão)": "Deutsch (allemand)",
+"Mar": "Mer",
+"Uma manhã no mar: céu claro e sol baixo, nuvens macias, ondas em camadas com espuma e o brilho do sol na água. Só na tela inicial as ondas se mexem, bem devagar.": "Un matin en mer : ciel clair et soleil bas, nuages doux, vagues en couches avec leur écume et l’éclat du soleil sur l’eau. Seules les vagues de l’écran d’accueil bougent, très lentement."
 });

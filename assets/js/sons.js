@@ -4,8 +4,9 @@
    aviso quando algo dá certo ou dá errado. Seis estilos: duas máquinas de
    escrever (a segunda com um "uh-oh" de mensageiro antigo no Enter), teclado
    mecânico, o clique do ZX Spectrum, gotas e batidas na madeira.
-   Nada vem de arquivo de som: tudo é sintetizado na hora pelo navegador
-   (Web Audio). Então não há nada para baixar, funciona sem internet e não pesa.
+   Nada vem de arquivo de som: tudo é sintetizado pelo navegador (Web Audio), uma
+   vez só, e cada som fica guardado pronto na memória, então toda tecla soa sempre
+   igual. Não há nada para baixar, funciona sem internet e não pesa.
    Não toca nos campos de senha nem nos textos que a pessoa só pode ler, e não
    mexe no que está escrito. A escolha fica neste aparelho (localStorage
    "esc:sons"). Os textos da janela são em português: quem os traduz é o
@@ -81,7 +82,9 @@
     g.gain.linearRampToValueAtTime(o.v, t + a);
     g.gain.exponentialRampToValueAtTime(0.0001, t + a + o.d);
     s.connect(f); f.connect(g); g.connect(saida);
-    s.start(t, o.desloc === undefined ? (t * 7.31) % 0.6 : o.desloc);
+    // O trecho do ruído que se usa é sempre o mesmo para o mesmo som. (Antes dependia da
+    // hora em que a tecla era apertada, e cada batida saía um pouco diferente.)
+    s.start(t, o.desloc === undefined ? (o.f * 0.00731 + o.d * 5.3 + (o.v || 0) * 1.7) % 0.6 : o.desloc);
     s.stop(t + a + o.d + 0.02);
   }
 
@@ -165,6 +168,85 @@
     s.buffer = cliquesZx(c)[nome];
     s.connect(saida);
     s.start(Math.ceil(t * c.sampleRate) / c.sampleRate);
+  }
+
+  /* ---------- sons prontos (1.24.0) ----------
+     Os outros estilos também eram montados na hora de cada tecla, com um sorteio de
+     ±7% na altura, um trecho de ruído que dependia da hora e começos colados no
+     relógio do áudio. Resultado: nenhuma batida soava igual à outra. Agora cada som é
+     desenhado uma vez (com o gerador de sempre, sem sorteio) numa gravação curta feita
+     pelo próprio navegador, guardada na memória, e toca-se a gravação. Toda tecla soa
+     exatamente igual. O timbre continua o mesmo, só que fixo. */
+  var prontos = new WeakMap();    // contexto de áudio -> { estilo: { tipo: AudioBuffer } }
+  var pendentes = new WeakMap();  // contexto de áudio -> { estilo: Promise }
+  var TIPOS = ['tecla', 'espaco', 'enter', 'apagar', 'tab'];
+  // Medido contra o som antigo (média de 24 toques, com o sorteio e o ruído de antes): estes
+  // fatores deixam cada som com a mesma energia de antes, então o volume que a pessoa já
+  // conhecia não muda.
+  var AJUSTE = {
+    maquina: { tecla: 0.929, espaco: 0.942, enter: 0.991, apagar: 0.942, tab: 0.974 },
+    maquina2: { tecla: 0.951, espaco: 0.959, enter: 0.994, apagar: 1.005, tab: 0.969 },
+    mecanico: { tecla: 0.935, espaco: 0.958, enter: 0.958, apagar: 0.943, tab: 0.93 },
+    gotas: { tecla: 0.999, espaco: 0.998, enter: 1.0, apagar: 1.0, tab: 1.001 },
+    madeira: { tecla: 0.97, espaco: 0.984, enter: 0.963, apagar: 0.962, tab: 1.002 }
+  };
+
+  function duracaoDe(estilo, tipo) { return estilo === 'maquina' && tipo === 'enter' ? 1.4 : 0.6; }
+
+  function renderizar(oc) {
+    return new Promise(function (ok, falha) {
+      var p = oc.startRendering();
+      if (p && p.then) { p.then(ok, falha); } else { oc.oncomplete = function (e) { ok(e.renderedBuffer); }; }
+    });
+  }
+
+  // Desenha todos os sons de um estilo (ou dos avisos) na taxa de amostragem dada.
+  function assar(sr, estilo) {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) { return Promise.reject(new Error('sem OfflineAudioContext')); }
+    var tipos = estilo === 'avisos' ? ['ok', 'erro'] : TIPOS;
+    return Promise.all(tipos.map(function (tipo) {
+      var oc = new OAC(1, Math.ceil(sr * duracaoDe(estilo, tipo)), sr);
+      desenhar(oc, oc.destination, 0, estilo === 'avisos' ? 'maquina' : estilo, tipo, 'a', 1);
+      return renderizar(oc).then(function (b) { return [tipo, b]; });
+    })).then(function (pares) {
+      var m = {};
+      pares.forEach(function (q) {
+        var k = (AJUSTE[estilo] || {})[q[0]];
+        if (k) { var d = q[1].getChannelData(0); for (var i = 0; i < d.length; i++) { d[i] *= k; } }
+        m[q[0]] = q[1];
+      });
+      return m;
+    });
+  }
+
+  function preparar(c, estilo) {
+    if (estilo === 'zx') { cliquesZx(c); return Promise.resolve(); }
+    var feitos = prontos.get(c);
+    if (!feitos) { feitos = {}; prontos.set(c, feitos); }
+    if (feitos[estilo]) { return Promise.resolve(); }
+    var pend = pendentes.get(c);
+    if (!pend) { pend = {}; pendentes.set(c, pend); }
+    if (!pend[estilo]) {
+      pend[estilo] = assar(c.sampleRate, estilo).then(function (m) { feitos[estilo] = m; }, function () { pend[estilo] = null; });
+    }
+    return pend[estilo];
+  }
+
+  // Toca uma gravação pronta. O começo vai para a próxima amostra inteira.
+  function tocarBuf(c, saida, t, b) {
+    var f = c.createBufferSource();
+    f.buffer = b;
+    f.connect(saida);
+    f.start(Math.ceil(t * c.sampleRate) / c.sampleRate);
+  }
+
+  // Toca o som pronto, se já estiver pronto. Devolve false se ainda não estiver.
+  function tocarPronto(c, saida, t, estilo, tipo) {
+    var jogo = prontos.get(c), m = jogo && jogo[AVISOS[tipo] ? 'avisos' : estilo], b = m && m[tipo];
+    if (!b) { return false; }
+    tocarBuf(c, saida, t, b);
+    return true;
   }
 
   // Campainha da máquina de escrever: um tom com parciais que não são múltiplos exatos.
@@ -309,7 +391,7 @@
     },
     gotas: {
       tecla: function (c, s, t, r) {
-        var f = 520 * r * (1 + (Math.floor(t * 1000) % 5) * 0.07);
+        var f = 593 * r; // antes: 520 a 666 Hz conforme o milésimo de segundo; agora a média, sempre igual
         tom(c, s, t, { a: 0.003, f: f, f1: f * 1.6, d: 0.07, v: 0.34 });
       },
       espaco: function (c, s, t, r) {
@@ -401,6 +483,8 @@
       comp.attack.value = 0.002; comp.release.value = 0.08;
       mestre = ctx.createGain();
       mestre.connect(comp); comp.connect(ctx.destination);
+      preparar(ctx, estado.pacote);
+      preparar(ctx, 'avisos');
     }
     if (ctx.state === 'suspended' && ctx.resume) { ctx.resume().catch(function () {}); }
     mestre.gain.value = volume();
@@ -415,14 +499,25 @@
     var c = audio();
     if (!c) { return; }
     try {
-      desenhar(c, mestre, c.currentTime + 0.002, estado.pacote, tipo, tecla, 1 + (Math.random() - 0.5) * 0.14);
+      var t = c.currentTime + 0.002;
+      var chave = AVISOS[tipo] ? 'avisos' : estado.pacote;
+      if (chave === 'zx' || !tocarPronto(c, mestre, t, estado.pacote, tipo)) {
+        if (chave !== 'zx') { preparar(c, chave); }
+        desenhar(c, mestre, t, estado.pacote, tipo, tecla, 1);
+      }
     } catch (x) { /* um som que falha não pode atrapalhar a escrita */ }
   }
 
   // Uma frase digitada, para ouvir o estilo: "olá bom" ... apaga ... "m" Enter.
+  var numAmostra = 0;
   function amostra() {
     timers.forEach(clearTimeout);
     timers = [];
+    var meu = ++numAmostra, c = audio();
+    var pronto = c ? Promise.all([preparar(c, estado.pacote), preparar(c, 'avisos')]) : Promise.resolve();
+    pronto.then(function () { if (meu === numAmostra) { tocarAmostra(); } });
+  }
+  function tocarAmostra() {
     var seq = [
       [0, 'tecla', 'o'], [105, 'tecla', 'l'], [210, 'tecla', 'á'], [330, 'espaco'],
       [480, 'tecla', 'b'], [585, 'tecla', 'o'], [700, 'tecla', 'm'], [840, 'apagar'],
@@ -601,6 +696,9 @@
     estado: function () { return { on: estado.on, pacote: estado.pacote, vol: estado.vol, avisos: estado.avisos }; },
     estilos: PACOTES.map(function (p) { return p.id; }),
     // para testes: desenha um som numa saída qualquer (por exemplo, um OfflineAudioContext)
-    _desenhar: desenhar
+    _desenhar: desenhar,
+    // para testes: gravações prontas e tocar uma gravação
+    _assar: assar,
+    _tocarBuf: tocarBuf
   };
 })();

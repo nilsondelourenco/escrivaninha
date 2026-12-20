@@ -2040,5 +2040,13 @@ EscLingua.registrar("ja", {
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "短く下がる音。昔の ICQ の通知音のように。",
 "Só o clique, curtinho e quase inaudível, como no original.": "クリック音だけ。とても短く、ほとんど聞こえません。実機と同じです。",
 "Batidas graves e abafadas na madeira, bem discretas.": "木をたたくような低くこもった音。とても控えめです。",
-"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "夢のような夜の森。深い緑、月明かり、霧の中の松、ゆっくり漂うホタル。点滅するものはありません。"
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "夢のような夜の森。深い緑、月明かり、霧の中の松、ゆっくり漂うホタル。点滅するものはありません。",
+"Ler a cena em voz alta (abre o painel de leitura)": "場面を声に出して読む（読み上げパネルを開きます）",
+"Ler a cena em voz alta": "場面を声に出して読む",
+"Colaboração": "協力",
+"Duet e Grokbot": "Duet と Grokbot",
+"Português do Brasil": "Português do Brasil（ブラジルのポルトガル語）",
+"Deutsch (alemão)": "Deutsch（ドイツ語）",
+"Mar": "海",
+"Uma manhã no mar: céu claro e sol baixo, nuvens macias, ondas em camadas com espuma e o brilho do sol na água. Só na tela inicial as ondas se mexem, bem devagar.": "海の朝：澄んだ空と低い太陽、やわらかな雲、泡立つ幾重もの波、水面にきらめく陽の光。波が動くのはホーム画面だけで、とてもゆっくりです。"
 });

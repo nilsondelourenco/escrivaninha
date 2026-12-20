@@ -3167,6 +3167,93 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='floresta'] :is(.proj-card, .ex-card, .home-exemplos, .welcome-box) { backdrop-filter: blur(3px); }
 :root[data-skin='floresta'] .btn.primary { box-shadow: 0 0 14px rgba(243, 233, 164, .14); }
 
+/* ---------- Mar (claro, onírico: uma manhã no mar, com sol baixo, nuvens macias, ondas em camadas e brilho na água) ---------- */
+:root[data-skin='mar'] {
+  --bg: #e6f3f6; --panel: #f1f9fb; --surface: #ffffff; --surface-2: #e2f1f4; --card: #ffffff;
+  --ink: #12323f; --muted: #587d8b; --line: #b9d9e0; --line-2: #d2e7ec;
+  --accent: #0a7a95; --accent-ink: #ffffff; --accent-soft: #d2edf2; --sel: #cbe9ef;
+  --ok: #1d8c62; --warn: #b4720d; --danger: #c24a33; --cork: #d9ecf0;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 6px 18px rgba(18, 90, 112, .14);
+  --shadow-lg: 0 0 0 1px #b9d9e0, 0 24px 60px rgba(14, 70, 92, .28);
+  --coral: #ee8f78;
+  --fonte-sonho: 'Fondamento', 'EB Garamond', Georgia, serif;
+  /* o céu: sol baixo e pálido no alto à direita, um rubor rosado à esquerda, azul que clareia até o horizonte */
+  --ceu: radial-gradient(circle 24px at 86% 84px, rgba(255, 251, 232, .98), rgba(255, 238, 196, .7) 62%, transparent 100%), radial-gradient(circle 230px at 86% 84px, rgba(255, 236, 190, .5), transparent 100%), radial-gradient(70% 40% at 14% 0%, rgba(255, 214, 206, .38), transparent 70%), linear-gradient(#a6d9ea 0, #c6e6ef 38%, #e6f3ef 100%);
+  --mar-base: linear-gradient(#b4e0e6, #5eb3c4) 0 100% / 100% 215px no-repeat;
+  --ondas: url(../texturas/mar-ondas.svg);
+  --brilho: url(../texturas/mar-brilho.svg);
+  --nuvens: url(../texturas/mar-nuvens.svg);
+  accent-color: #0a7a95;
+  color-scheme: light;
+}
+:root[data-skin='mar'] body, :root[data-skin='mar'] .guide { background: var(--ceu); background-color: #c6e6ef; }
+/* a área de escrever: céu, nuvens e o mar na base, tudo parado (nada se mexe enquanto se escreve) */
+:root[data-skin='mar'] :is(.ws-main, .gd-main) { background: var(--brilho) 0 100% / 1200px 300px repeat-x, var(--ondas) 0 100% / 1200px 300px repeat-x, var(--mar-base), var(--nuvens) 0 0 / 1200px 260px repeat-x, var(--ceu); }
+:root[data-skin='mar'] :is(.home, .welcome) { position: relative; isolation: isolate; background: var(--brilho) 0 100% / 1200px 300px repeat-x fixed, var(--ondas) 0 100% / 1200px 300px repeat-x fixed, var(--mar-base) fixed, var(--nuvens) 0 0 / 1200px 260px repeat-x fixed, var(--ceu) fixed; }
+/* na tela inicial, uma segunda fileira de ondas e as nuvens deslizam bem devagar (o ladrilho tem 1200 px: o laço fecha sem emenda) */
+:root[data-skin='mar'] :is(.home, .welcome)::before, :root[data-skin='mar'] :is(.home, .welcome)::after { content: ''; position: fixed; z-index: -1; pointer-events: none; will-change: transform; left: -1200px; right: 0; }
+:root[data-skin='mar'] :is(.home, .welcome)::before { bottom: 0; height: 300px; background: var(--ondas) 0 100% / 1200px 300px repeat-x; opacity: .5; animation: mar-ondas-vai 120s linear infinite; }
+:root[data-skin='mar'] :is(.home, .welcome)::after { top: 0; height: 260px; background: var(--nuvens) 0 0 / 1200px 260px repeat-x; opacity: .8; animation: mar-nuvens-vao 260s linear infinite; }
+@keyframes mar-ondas-vai { from { transform: scaleX(-1) translate3d(0, 0, 0); } to { transform: scaleX(-1) translate3d(-1200px, 0, 0); } }
+@keyframes mar-nuvens-vao { to { transform: translate3d(1200px, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { :root[data-skin='mar'] :is(.home, .welcome)::before, :root[data-skin='mar'] :is(.home, .welcome)::after { animation: none; } }
+
+:root[data-skin='mar'] ::selection { background: rgba(10, 122, 149, .22); color: #08303f; }
+:root[data-skin='mar'] :focus-visible { outline: 2px solid #0a7a95; outline-offset: 2px; }
+:root[data-skin='mar'] ::placeholder { color: #7ea3b0; }
+:root[data-skin='mar'] :is(.home-top, .ws-top, .gd-top) { background: rgba(244, 251, 252, .9); backdrop-filter: blur(8px); color: #12323f; border-bottom: 1px solid #b9d9e0; --ink: #12323f; --muted: #587d8b; }
+:root[data-skin='mar'] :is(.brand, .gd-top h1) { color: #0a5d75; }
+:root[data-skin='mar'] :is(.icon-btn, .user-btn, .proj-btn, .copia-btn, .tool):hover { background: rgba(10, 122, 149, .1); }
+:root[data-skin='mar'] .seg { background: #e2f1f4; box-shadow: inset 0 0 0 1px #b9d9e0; }
+:root[data-skin='mar'] .seg-btn { color: #4d7685; }
+:root[data-skin='mar'] .seg-btn.on { background: #ffffff; color: #0a6a84; box-shadow: inset 0 -2px 0 var(--coral), 0 1px 3px rgba(14, 70, 92, .15); }
+:root[data-skin='mar'] .tool.on { background: #cbe9ef; color: #07566d; }
+:root[data-skin='mar'] .btn { background: #ffffff; color: #0e4a5e; border: 1px solid #a9d1da; }
+:root[data-skin='mar'] .btn:hover { filter: none; background: #eef8fa; border-color: #5eb3c4; }
+:root[data-skin='mar'] .btn.primary { background: #0a7a95; color: #ffffff; border-color: #086680; box-shadow: 0 2px 10px rgba(10, 122, 149, .28); }
+:root[data-skin='mar'] .btn.primary:hover { background: #0c89a7; }
+:root[data-skin='mar'] .btn.danger { color: #b23a26; border-color: rgba(194, 74, 51, .5); }
+:root[data-skin='mar'] .btn.ghost { background: transparent; border-color: transparent; }
+:root[data-skin='mar'] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) { background: #ffffff; color: #12323f; border: 1px solid #b9d9e0; caret-color: #0a7a95; }
+:root[data-skin='mar'] :is(input, select, textarea):focus { border-color: #0a7a95; box-shadow: 0 0 0 3px rgba(10, 122, 149, .18); outline: none; }
+:root[data-skin='mar'] :is(.ws-binder, .ws-side, .gd-nav) { background: rgba(241, 249, 251, .93); border-color: #b9d9e0; backdrop-filter: blur(4px); }
+:root[data-skin='mar'] .b-row:hover { background: rgba(10, 122, 149, .07); }
+:root[data-skin='mar'] .b-row.sel { background: #cbe9ef; box-shadow: inset 2px 0 0 var(--coral); color: #08303f; }
+:root[data-skin='mar'] .b-row.root { color: #3d6e7e; letter-spacing: .12em; }
+:root[data-skin='mar'] .tabs { background: rgba(241, 249, 251, .93); border-bottom-color: #b9d9e0; }
+:root[data-skin='mar'] .tab.on { color: #08303f; border-bottom-color: var(--coral); }
+:root[data-skin='mar'] :is(.ed-tools, .ed-foot) { background: rgba(247, 252, 253, .94); border-color: #cfe6ea; }
+:root[data-skin='mar'] .ed-page { background: linear-gradient(180deg, rgba(255, 255, 255, .75), transparent 130px), #fffdf7; border: 1px solid #cfe6ea; box-shadow: 0 18px 46px rgba(14, 70, 92, .2), 0 0 60px rgba(255, 236, 190, .35); margin-top: 22px; margin-bottom: 22px; }
+:root[data-skin='mar'] .ed-title { color: #0e3a4b; }
+:root[data-skin='mar'] .ed-body { color: #1a3039; caret-color: #0a7a95; }
+:root[data-skin='mar'] :is(.scenes-head, .scene-table-wrap, .tl-wrap, .beats, .sb, .smap) { background: rgba(255, 255, 255, .92); }
+:root[data-skin='mar'] .cork { background: #d9ecf0; }
+:root[data-skin='mar'] .card { background: #ffffff; border: 1px solid #cfe6ea; box-shadow: 0 8px 20px rgba(14, 70, 92, .14); }
+:root[data-skin='mar'] .card.sel { box-shadow: 0 0 0 2px #0a7a95; }
+:root[data-skin='mar'] .card-head { border-bottom-color: #d2e7ec; }
+:root[data-skin='mar'] .beat-col { background: #eaf5f8; border: 1px solid #cfe6ea; }
+:root[data-skin='mar'] .modal-back { background: rgba(10, 45, 60, .45); }
+:root[data-skin='mar'] :is(.modal, .menu) { background: #ffffff; border: 1px solid #b9d9e0; box-shadow: var(--shadow-lg); }
+:root[data-skin='mar'] .modal-head h2 { color: #0e3a4b; }
+:root[data-skin='mar'] :is(.menu-item:hover, .menu-item:focus) { background: #e0f2f6; color: #08303f; }
+:root[data-skin='mar'] .menu-sep { background: #d2e7ec; }
+:root[data-skin='mar'] .toast { background: #0f3d4d; color: #eaf8fb; border: 1px solid #2b8aa3; }
+:root[data-skin='mar'] .toast .link { color: #ffd9a8; }
+:root[data-skin='mar'] .home-head h1 { color: #0e3a4b; text-shadow: 0 1px 14px rgba(255, 255, 255, .85); }
+:root[data-skin='mar'] :is(.home-where, .home-main > .muted, .proj-deleted, .home-main .linkish, .home-more-sep) { color: #2d5868; text-shadow: 0 1px 8px rgba(255, 255, 255, .8); }
+:root[data-skin='mar'] :is(.proj-card, .ex-card, .home-exemplos, .welcome-box, .gd-card, .gd-stage, .gd-wheel-wrap, .gd-page > .gd-story) { background: rgba(255, 255, 255, .9); border: 1px solid #cfe6ea; box-shadow: 0 10px 26px rgba(14, 70, 92, .16); backdrop-filter: blur(3px); }
+:root[data-skin='mar'] .proj-card:hover { border-color: #0a7a95; }
+:root[data-skin='mar'] :is(.chip, .badge, .gd-chip) { background: #e0f2f6; color: #0e4a5e; border: 1px solid #b9d9e0; }
+:root[data-skin='mar'] ::highlight(esc-pesquisa) { background-color: rgba(255, 205, 100, .55); }
+@supports not selector(::-webkit-scrollbar) { :root[data-skin='mar'] * { scrollbar-color: #a9d1da #eef8fa; } }
+:root[data-skin='mar'] ::-webkit-scrollbar { width: 10px; height: 10px; background: #eef8fa; }
+:root[data-skin='mar'] ::-webkit-scrollbar-thumb { background: #a9d1da; border: 2px solid #eef8fa; }
+
+/* ---------- Mar: os toques de sonho ---------- */
+:root[data-skin='mar'] .brand::before { content: ''; display: inline-block; width: 18px; height: 18px; margin-right: 7px; vertical-align: -3px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1.5v9.5h6z' fill='%230a7a95'/%3E%3Cpath d='M8 3.8v7.2H3z' fill='%237cc7d6'/%3E%3Cpath d='M1.5 12.2h15l-2.6 3.4H4.1z' fill='%230a7a95'/%3E%3Cpath d='M1 17.2q2-1.3 4 0t4 0 4 0 4 0' fill='none' stroke='%23ee8f78' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root[data-skin='mar'] :is(.brand, .gd-top h1) { font-family: var(--fonte-sonho); font-weight: 400; font-size: 19px; letter-spacing: .03em; }
+:root[data-skin='mar'] :is(h1, h2, h3, .ed-title, .proj-card h2, .ex-card h3, .modal h2, .insp-h) { font-family: var(--fonte-sonho); font-weight: 400; letter-spacing: .015em; }
+
 /* ---------- Scary Nights (escuro: preto, cinza, vermelho-sangue, títulos góticos) ---------- */
 :root[data-skin='terror'] {
   --bg: #0b090b; --panel: #121013; --surface: #171418; --surface-2: #1e1a20; --card: #1a171c;
@@ -3509,3 +3596,9 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
   :root .ws-top .ws-save { padding-left: 0; padding-right: 0; width: 36px; justify-content: center; }
   .ws-top { gap: 3px; }
 }
+
+/* 1.24.0 — o botão "Ler" (ler em voz alta) na barra do editor: antes só existia dentro do menu do projeto. */
+.ed-tools .tool.ler-btn { gap: 6px; padding: 0 12px 0 9px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .01em; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.ed-tools .tool.ler-btn:hover { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); filter: brightness(1.06); }
+.ed-tools .tool.ler-btn .ico { width: 17px; height: 17px; }
+@media (max-width: 760px) { .ed-tools .tool.ler-btn { padding: 0 9px; } .ed-tools .tool.ler-btn span { display: none; } }

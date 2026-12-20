@@ -2040,5 +2040,13 @@ EscLingua.registrar("zh", {
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "简短下行的音调，就像当年 ICQ 的提示音。",
 "Só o clique, curtinho e quase inaudível, como no original.": "只有按键的咔嗒声，很短、几乎听不见，和原机一样。",
 "Batidas graves e abafadas na madeira, bem discretas.": "木头上低沉、闷闷的敲击声，非常含蓄。",
-"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "梦幻般的夜晚森林：深绿色、月光、雾中的松树，还有缓缓飘动的萤火虫，没有任何闪烁。"
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "梦幻般的夜晚森林：深绿色、月光、雾中的松树，还有缓缓飘动的萤火虫，没有任何闪烁。",
+"Ler a cena em voz alta (abre o painel de leitura)": "朗读当前场景（打开朗读面板）",
+"Ler a cena em voz alta": "朗读当前场景",
+"Colaboração": "协作",
+"Duet e Grokbot": "Duet 和 Grokbot",
+"Português do Brasil": "Português do Brasil（巴西葡萄牙语）",
+"Deutsch (alemão)": "Deutsch（德语）",
+"Mar": "大海",
+"Uma manhã no mar: céu claro e sol baixo, nuvens macias, ondas em camadas com espuma e o brilho do sol na água. Só na tela inicial as ondas se mexem, bem devagar.": "海上的早晨：晴朗的天空和低垂的太阳，柔软的云朵，层层叠叠、带着浪花的波浪，还有阳光在水面上的闪烁。只有在主屏幕上，海浪才会缓缓流动。"
 });

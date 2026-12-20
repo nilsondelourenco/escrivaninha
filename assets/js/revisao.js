@@ -6,10 +6,10 @@
   "use strict";
 
   const LINGUAS = [
-    ["pt", "Português"], ["pt-pt", "Português europeu"], ["en", "English (inglês)"], ["es", "Español (espanhol)"], ["fr", "Français (francês)"],
-    ["it", "Italiano"], ["zh", "中文 (chinês)"], ["ja", "日本語 (japonês)"], ["ru", "Русский (russo)"],
+    ["pt", "Português do Brasil"], ["pt-pt", "Português europeu"], ["en", "English (inglês)"], ["es", "Español (espanhol)"], ["fr", "Français (francês)"],
+    ["it", "Italiano"], ["de", "Deutsch (alemão)"], ["zh", "中文 (chinês)"], ["ja", "日本語 (japonês)"], ["ru", "Русский (russo)"],
   ];
-  const NOME_LINGUA = { pt: "português", "pt-pt": "português europeu", ru: "russo", en: "inglês", es: "espanhol", fr: "francês", it: "italiano", zh: "chinês", ja: "japonês" };
+  const NOME_LINGUA = { pt: "português", "pt-pt": "português europeu", ru: "russo", en: "inglês", es: "espanhol", fr: "francês", it: "italiano", de: "alemão", zh: "chinês", ja: "japonês" };
   const DISTANCIAS = [5, 10, 15, 20, 30, 50];
   const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
   const num = (n) => Number(n || 0).toLocaleString("pt-BR");
@@ -309,7 +309,9 @@
     const guardarLeitura = () => { ol = { lingua: selLingua.value, voz: selVoz.value, velocidade: +velocidade.value }; gravar("esc:leitura:" + meuPid, ol); };
     function vozes() {
       const todas = sint?.getVoices?.() || [];
-      return todas.filter((v) => (v.lang || "").toLowerCase().replace("_", "-").startsWith(selLingua.value));
+      const quer = selLingua.value;
+      // "Português do Brasil" só mostra voz do Brasil; o português de Portugal tem a sua própria escolha.
+      return todas.filter((v) => { const l = (v.lang || "").toLowerCase().replace("_", "-"); return quer === "pt" ? (l === "pt" || l.startsWith("pt-br")) : l.startsWith(quer); });
     }
     function encherVozes() {
       const vs = vozes();

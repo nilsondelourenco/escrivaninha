@@ -17,9 +17,9 @@ selecionada ou no projeto inteiro (com ou sem a Lixeira), nos lugares escolhidos
 notas, fichas, comentários, storyboard e batidas), por palavra inteira, com ou sem maiúsculas, ignorando
 acentos, por frase exata, todas as palavras ou qualquer uma, e junto com o filtro de cenas. Mostra os trechos
 agrupados por item, leva ao ponto exato, tem próxima e anterior, destaca as ocorrências na cena aberta e abre
-o Substituir com a mesma busca. Para revisar (menu do projeto): Ler em voz alta lê a cena aberta frase por frase,
-com a frase lida destacada, pausar e continuar, com as vozes do aparelho em português, inglês, espanhol, francês,
-italiano, chinês, japonês ou russo, e em português europeu; Repetições marca a mesma palavra repetida perto e lista as mais usadas na cena ou no
+o Substituir com a mesma busca. Para revisar (menu do projeto): Ler em voz alta (também pelo botão Ler, na barra do texto) lê a cena aberta frase por frase,
+com a frase lida destacada, pausar e continuar, com as vozes do aparelho em português do Brasil, inglês, espanhol, francês,
+italiano, alemão, chinês, japonês ou russo, e em português europeu; Repetições marca a mesma palavra repetida perto e lista as mais usadas na cena ou no
 capítulo, ignorando palavras curtas, os nomes das fichas e as exceções do projeto, sem mudar o texto; Pendências
 marca um trecho para ver depois (pelo relógio na barra do texto), com um painel de todas as pendências do projeto,
 que ficam na aba Comentários e não saem na exportação do livro. Apagar pede confirmação; apagar um projeto pede duas.
@@ -28,7 +28,7 @@ Na janela Opções de exportação (assets/js/exportar.js) há três modelos: ma
 espaço duplo, Times ou Courier 12, folha de rosto com contato e contagem de palavras, cabeçalho Sobrenome / TÍTULO /
 página), livro impresso (cabeçalhos correntes, capítulo sempre em página ímpar também no PDF, versalete e capitular)
 e e-book. O cabeçalho e o rodapé podem ser escolhidos à mão, com campos como {título}, {capítulo} e {página}.
-A interface pode ficar em português do Brasil (o padrão), português de Portugal, inglês, espanhol, francês, italiano, chinês, japonês ou russo:
+A interface pode ficar em português do Brasil (o padrão), português de Portugal, inglês, espanhol, francês, italiano, alemão, chinês, japonês ou russo:
 no menu da conta (Língua · Language) ou no link da tela de entrada. Só os textos do programa mudam; o que se
 escreve, os nomes das pastas guardados no projeto e o Guia de escrita ficam como estão. A escolha fica no aparelho.
 
@@ -57,7 +57,7 @@ tecla nos campos de escrita e escolhe o estilo: máquina de escrever (com campai
 clique, baixinho), gotas ou madeira (batidas graves e abafadas). Dá para ajustar o volume e ligar ou desligar
 os sons de aviso (sucesso e erro). Os sons são sintetizados na hora pelo navegador (Web Audio): não há arquivos
 de som, nada para baixar, e funciona sem internet. A escolha fica no aparelho (localStorage "esc:sons"); os
-sons não tocam em campos de senha nem em textos só para leitura.
+sons não tocam em campos de senha nem em textos só para leitura. Cada som é desenhado uma vez e tocado sempre igual, sem microvariações de uma tecla para outra.
 
 Todo botão, ícone e controle mostra uma dica ao passar o mouse, dizendo o que faz, na língua escolhida
 (assets/js/dicas.js). A área onde se escreve fica sem dica, para não aparecer um balão por cima do texto.
@@ -73,7 +73,7 @@ Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O v
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
 DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner, Cabine do capitão,
 Camões (pergaminho e letra de pena), Word, Minimalista, Commodore Amiga, Sam Coupé, Taberna Medieval,
-Noite de Tempestade, Forest (floresta onírica, com pinheiros na névoa e vaga-lumes), Scary Nights e Commodore 64 / MSX (um visual só, com os dois nas cores à escolha). Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
+Noite de Tempestade, Forest (floresta onírica, com pinheiros na névoa e vaga-lumes), Mar (uma manhã no mar, com ondas em camadas, espuma e o brilho do sol na água; só na tela inicial as ondas se mexem, bem devagar), Scary Nights e Commodore 64 / MSX (um visual só, com os dois nas cores à escolha). Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
 cores do BASIC); no DOS, o PC XT com monitor CGA (preto e verde, o padrão), a tela azul ou um monitor de fósforo âmbar ou branco; no Commodore 64 / MSX, um ou outro; no Windows XP,
 azul, verde-oliva ou prateado; no Windows 3.11, cinco esquemas de cores do Windows 3.1 (Hotdog Stand,
 Bordeaux, Designer, Ocean e Arizona). Os visuais só imitam o jeito dos sistemas e programas e o clima
@@ -99,7 +99,7 @@ próprio Bonfyre criou.
 
 ## Créditos
 
-- Nilson De Lourenço's Bonfyre. Criado por Nilson De Lourenço. Programação: Claude, da Anthropic.
+- Nilson De Lourenço's Bonfyre. Criado por Nilson De Lourenço. Programação: Claude, da Anthropic. Colaboração: Duet e Grokbot.
 - Guia de escrita: resumos e historinhas originais, com ideias de Aristóteles (*Poética*),
   Joseph Campbell (*O herói de mil faces*), Christopher Vogler (*A jornada do escritor*),
   Margaret Mark e Carol S. Pearson (*O herói e o fora da lei*), Vladimir Propp (*Morfologia do

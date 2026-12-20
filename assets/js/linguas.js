@@ -8,12 +8,13 @@
   'use strict';
 
   var LINGUAS = [
-    { id: 'pt', nome: 'Português', pt: 'português', html: 'pt-BR' },
+    { id: 'pt', nome: 'Português do Brasil', pt: 'português do Brasil', html: 'pt-BR' },
     { id: 'pt-pt', nome: 'Português (Portugal)', pt: 'português europeu', html: 'pt-PT' },
     { id: 'en', nome: 'English', pt: 'inglês', html: 'en' },
     { id: 'es', nome: 'Español', pt: 'espanhol', html: 'es' },
     { id: 'fr', nome: 'Français', pt: 'francês', html: 'fr' },
     { id: 'it', nome: 'Italiano', pt: 'italiano', html: 'it' },
+    { id: 'de', nome: 'Deutsch', pt: 'alemão', html: 'de' },
     { id: 'zh', nome: '中文', pt: 'chinês', html: 'zh-CN' },
     { id: 'ja', nome: '日本語', pt: 'japonês', html: 'ja' },
     { id: 'ru', nome: 'Русский', pt: 'russo', html: 'ru' }
@@ -316,7 +317,7 @@
   }
 
   // Palavras da própria escolha de língua, já na língua escolhida.
-  var ROTULO = { pt: 'Língua · Language', 'pt-pt': 'Língua · Language', en: 'Language · Língua', es: 'Idioma · Language', fr: 'Langue · Language', it: 'Lingua · Language', zh: '语言 · Language', ja: '言語 · Language', ru: 'Язык · Language' };
+  var ROTULO = { pt: 'Língua · Language', 'pt-pt': 'Língua · Language', en: 'Language · Língua', es: 'Idioma · Language', fr: 'Langue · Language', it: 'Lingua · Language', de: 'Sprache · Language', zh: '语言 · Language', ja: '言語 · Language', ru: 'Язык · Language' };
   var AVISO = {
     pt: 'Muda só os textos do programa. O que você escreve não é traduzido. A escolha fica neste aparelho.',
     en: 'Changes only the program’s own texts. What you write is not translated. The choice is kept on this device.',
@@ -326,20 +327,21 @@
     zh: '只更改程序本身的文字。你写的内容不会被翻译。此选择保存在本设备上。',
     ja: '変わるのはプログラムの表示だけです。あなたが書いた文章は翻訳されません。選択はこの端末に保存されます。',
     'pt-pt': 'Muda só os textos do programa. O que escreve não é traduzido. A escolha fica neste aparelho.',
+    de: 'Ändert nur die Texte des Programms. Was du schreibst, wird nicht übersetzt. Die Auswahl wird auf diesem Gerät gespeichert.',
     ru: 'Меняет только тексты самой программы. Написанное вами не переводится. Выбор сохраняется на этом устройстве.'
   };
 
   var DICA = {
     pt: 'Escolhe a língua da interface', en: 'Choose the interface language', es: 'Elige el idioma de la interfaz',
     fr: 'Choisit la langue de l’interface', it: 'Sceglie la lingua dell’interfaccia', zh: '选择界面语言', ja: '画面の言語を選びます',
-    'pt-pt': 'Escolhe a língua da interface', ru: 'Выбор языка интерфейса'
+    'pt-pt': 'Escolhe a língua da interface', ru: 'Выбор языка интерфейса', de: 'Wählt die Sprache der Oberfläche'
   };
 
   // Dica de cada língua, escrita na própria língua.
   var TROCA = {
     pt: 'Usar o Bonfyre em português', en: 'Use Bonfyre in English', es: 'Usar Bonfyre en español',
     fr: 'Utiliser Bonfyre en français', it: 'Usare Bonfyre in italiano', zh: '用中文使用 Bonfyre', ja: 'Bonfyre を日本語で使う',
-    'pt-pt': 'Usar o Bonfyre em português europeu', ru: 'Использовать Bonfyre на русском'
+    'pt-pt': 'Usar o Bonfyre em português europeu', ru: 'Использовать Bonfyre на русском', de: 'Bonfyre auf Deutsch verwenden'
   };
 
   function rotuloMenu() { return ROTULO[atual] + ': ' + info(atual).nome + '…'; }
@@ -375,7 +377,7 @@
       api.me({ title: ROTULO[atual], body: corpo, actions: [{ label: 'Pronto', primary: true }] });
       titulo();
     } else {
-      var id = window.prompt(ROTULO[atual] + ' (pt, pt-pt, en, es, fr, it, zh, ja, ru)', atual);
+      var id = window.prompt(ROTULO[atual] + ' (pt, pt-pt, en, es, fr, it, de, zh, ja, ru)', atual);
       if (id) { definir(id.trim().toLowerCase()); }
     }
   }

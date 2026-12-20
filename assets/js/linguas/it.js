@@ -2040,5 +2040,13 @@ EscLingua.registrar("it", {
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Toni brevi che scendono, come l’avviso dell’ICQ di una volta.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Solo il clic, brevissimo e quasi inudibile, come nell’originale.",
 "Batidas graves e abafadas na madeira, bem discretas.": "Colpi gravi e attutiti sul legno, molto discreti.",
-"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Una foresta da sogno di notte: verdi profondi, chiaro di luna, pini nella nebbia e lucciole che fluttuano lentissime, senza nulla che lampeggi."
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Una foresta da sogno di notte: verdi profondi, chiaro di luna, pini nella nebbia e lucciole che fluttuano lentissime, senza nulla che lampeggi.",
+"Ler a cena em voz alta (abre o painel de leitura)": "Leggi la scena ad alta voce (apre il pannello di lettura)",
+"Ler a cena em voz alta": "Leggi la scena ad alta voce",
+"Colaboração": "Collaborazione",
+"Duet e Grokbot": "Duet e Grokbot",
+"Português do Brasil": "Português do Brasil (portoghese del Brasile)",
+"Deutsch (alemão)": "Deutsch (tedesco)",
+"Mar": "Mare",
+"Uma manhã no mar: céu claro e sol baixo, nuvens macias, ondas em camadas com espuma e o brilho do sol na água. Só na tela inicial as ondas se mexem, bem devagar.": "Una mattina in mare: cielo chiaro e sole basso, nuvole morbide, onde a strati con la schiuma e il luccichio del sole sull’acqua. Solo nella schermata iniziale le onde si muovono, molto lentamente."
 });

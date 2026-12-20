@@ -2040,5 +2040,13 @@ EscLingua.registrar("en", {
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Short falling tones, like the old ICQ alert.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Just the click, tiny and almost inaudible, as on the original.",
 "Batidas graves e abafadas na madeira, bem discretas.": "Low, muffled knocks on wood, very discreet.",
-"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "A dreamy forest at night: deep greens, moonlight, pines in the mist and fireflies drifting very slowly, with nothing flashing."
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "A dreamy forest at night: deep greens, moonlight, pines in the mist and fireflies drifting very slowly, with nothing flashing.",
+"Ler a cena em voz alta (abre o painel de leitura)": "Read the scene aloud (opens the reading panel)",
+"Ler a cena em voz alta": "Read the scene aloud",
+"Colaboração": "Collaboration",
+"Duet e Grokbot": "Duet and Grokbot",
+"Português do Brasil": "Português do Brasil (Brazilian Portuguese)",
+"Deutsch (alemão)": "Deutsch (German)",
+"Mar": "Sea",
+"Uma manhã no mar: céu claro e sol baixo, nuvens macias, ondas em camadas com espuma e o brilho do sol na água. Só na tela inicial as ondas se mexem, bem devagar.": "A morning at sea: clear sky and a low sun, soft clouds, layered waves with foam, and sunlight glittering on the water. Only on the home screen do the waves move, very slowly."
 });

@@ -2040,5 +2040,13 @@ EscLingua.registrar("ru", {
 "Tons curtos que descem, como o aviso do ICQ de antigamente.": "Короткие нисходящие тоны, как сигнал старого ICQ.",
 "Só o clique, curtinho e quase inaudível, como no original.": "Только щелчок — крошечный, почти неслышный, как в оригинале.",
 "Batidas graves e abafadas na madeira, bem discretas.": "Низкие приглушённые удары по дереву, очень скромные.",
-"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Сказочный лес ночью: глубокие зелёные тона, лунный свет, сосны в тумане и светлячки, которые очень медленно парят. Ничего не мигает."
+"Uma floresta de sonho à noite: verdes fundos, luar, pinheiros na névoa e vaga-lumes que flutuam bem devagar, sem nada piscando.": "Сказочный лес ночью: глубокие зелёные тона, лунный свет, сосны в тумане и светлячки, которые очень медленно парят. Ничего не мигает.",
+"Ler a cena em voz alta (abre o painel de leitura)": "Прочитать сцену вслух (откроется панель чтения)",
+"Ler a cena em voz alta": "Прочитать сцену вслух",
+"Colaboração": "Сотрудничество",
+"Duet e Grokbot": "Duet и Grokbot",
+"Português do Brasil": "Português do Brasil (бразильский португальский)",
+"Deutsch (alemão)": "Deutsch (немецкий)",
+"Mar": "Море",
+"Uma manhã no mar: céu claro e sol baixo, nuvens macias, ondas em camadas com espuma e o brilho do sol na água. Só na tela inicial as ondas se mexem, bem devagar.": "Утро на море: ясное небо и низкое солнце, мягкие облака, волны слоями с пеной и блеск солнца на воде. Волны движутся только на главном экране, очень медленно."
 });
