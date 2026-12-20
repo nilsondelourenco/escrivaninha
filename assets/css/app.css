@@ -3412,3 +3412,10 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 /* margem vermelha do caderno e do bloco, na folha, à esquerda do texto */
 :root[data-skin='maquina'][data-cor='pautado'] .editor:not(.compact) .ed-page:not(:has(.ed-body.script)) { background: linear-gradient(90deg, transparent 22px, rgba(205, 70, 70, .7) 22px 23.5px, transparent 23.5px), var(--g-grao), #fdfdfb; }
 :root[data-skin='maquina'][data-cor='bloco'] .editor:not(.compact) .ed-page:not(:has(.ed-body.script)) { background: linear-gradient(90deg, transparent 22px, rgba(205, 70, 70, .75) 22px 23px, transparent 23px 26px, rgba(205, 70, 70, .75) 26px 27px, transparent 27px), var(--g-grao), #f8ea8e; }
+
+/* 1.22.1: com pouco espaço o botão de salvar fica só com o disquete, para a barra de cima não estourar e empurrar o fichário. */
+@media (max-width: 1180px) {
+  .ws-top .ws-save .save-lbl { display: none; }
+  :root .ws-top .ws-save { padding-left: 0; padding-right: 0; width: 36px; justify-content: center; }
+  .ws-top { gap: 3px; }
+}
