@@ -24,6 +24,10 @@ capítulo, ignorando palavras curtas, os nomes das fichas e as exceções do pro
 marca um trecho para ver depois (pelo relógio na barra do texto), com um painel de todas as pendências do projeto,
 que ficam na aba Comentários e não saem na exportação do livro. Apagar pede confirmação; apagar um projeto pede duas.
 Exporta para Word, EPUB, PDF e Fountain e importa projetos do Scrivener 3.
+Na janela Opções de exportação (assets/js/exportar.js) há três modelos: manuscrito padrão (para editoras e concursos:
+espaço duplo, Times ou Courier 12, folha de rosto com contato e contagem de palavras, cabeçalho Sobrenome / TÍTULO /
+página), livro impresso (cabeçalhos correntes, capítulo sempre em página ímpar também no PDF, versalete e capitular)
+e e-book. O cabeçalho e o rodapé podem ser escolhidos à mão, com campos como {título}, {capítulo} e {página}.
 A interface pode ficar em português (o padrão), inglês, espanhol, francês, italiano, chinês ou japonês:
 no menu da conta (Língua · Language) ou no link da tela de entrada. Só os textos do programa mudam; o que se
 escreve, os nomes das pastas guardados no projeto e o Guia de escrita ficam como estão. A escolha fica no aparelho.

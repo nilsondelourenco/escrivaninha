@@ -703,7 +703,6 @@ body.focus-mode[data-focus-theme='noite'] .manuscript hr::after { color: #6d655a
 .ed-body .tag { border-bottom: 2px solid var(--tagc); background: color-mix(in srgb, var(--tagc) 10%, transparent); border-radius: 2px; cursor: pointer; }
 /* Imagem dentro do texto */
 .editor { position: relative; }
-.tool.img-btn { gap: 4px; padding: 0 8px; font-size: 13px; }
 .tool.img-btn .ico { width: 16px; height: 16px; }
 .ed-body img.esc-img { max-width: 100%; height: auto; cursor: pointer; vertical-align: middle; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
 .ed-body img.esc-img.centro { display: block; margin: .6em auto; }
@@ -3331,3 +3330,25 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .lingua-op strong { font-weight: 600; }
 .lingua-welcome { margin: 18px 0 0; text-align: center; }
 .lingua-welcome .linkish { font-size: inherit; }
+
+/* Opções de exportação (1.19.0) */
+.exp-opcoes [hidden] { display: none !important; }
+.exp-opcoes .exp-passo, .exp-opcoes .exp-fmt { display: flex; flex-direction: column; gap: 6px; }
+.exp-opcoes .exp-seg { align-self: flex-start; margin: 0; }
+.exp-opcoes .exp-seg .seg-btn { padding: 6px 14px; }
+.exp-opcoes[data-modelo="manuscrito"] .nao-ms,
+.exp-opcoes:not([data-modelo="manuscrito"]) .so-ms,
+.exp-opcoes:not([data-modelo="livro"]) .so-livro,
+.exp-opcoes:not([data-modelo="ebook"]) .so-ebook,
+.exp-opcoes[data-modelo="ebook"] .nao-ebook,
+.exp-opcoes[data-modelo="manuscrito"] .so-livro-ebook,
+.exp-opcoes:not([data-formato="pdf"]) .so-pdf,
+.exp-opcoes:not([data-formato="docx"]) .so-docx { display: none !important; }
+.exp-opcoes .grid2 > .so-pdf, .exp-opcoes .grid2 > .so-docx { display: flex; flex-direction: column; }
+.exp-campos { display: flex; flex-direction: column; gap: 8px; }
+.exp-grade { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 6px 8px; align-items: center; }
+.exp-grade input { min-width: 0; }
+.exp-fichas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.exp-ficha { padding: 2px 8px; font-family: var(--mono, monospace); font-size: 12px; }
+.exp-exemplo { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+@media (max-width: 600px) { .exp-grade { grid-template-columns: 1fr; } .exp-grade > span:empty { display: none; } }
