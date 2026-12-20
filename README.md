@@ -43,9 +43,18 @@ o texto colado do Word mantém o justificado e o recuo, e a importação do Scri
 Com a máquina de escrever ligada (ou no Modo foco), clicar numa palavra não mexe na página: a linha só vai para
 o meio quando se digita ou se usa as setas.
 
+Tamanho da letra em números (assets/js/tamanho.js): no menu "Aa" há uma linha com um campo em pontos (de 8 a 48 pt, como no
+Word) e os botões − e +; o tamanho continua guardado em pixels no mesmo lugar de antes (1 pt = 4/3 px). Os botões de
+parágrafo da barra (alinhamento, justificar, recuos e espaçamento) são mais estreitos, para caber na mesma barra. "Só o
+papel" (botão ao lado do Modo foco, ou no menu do projeto) esconde o fichário e o painel lateral sem apagar a escolha
+deles; ao abrir um dos dois, a escolha volta. No visual Máquina de escrever, "Tipo de papel" oferece dez folhas: creme (o
+padrão), branco, amarelado, pautado, bloco amarelo, quadriculado, pontilhado, papel-jornal, papel pardo e cópia em
+carbono; as linhas e os quadrados acompanham o tamanho da letra.
+
 Sons das teclas (assets/js/sons.js): no menu da conta, "Sons das teclas…" liga ou desliga um som curto a cada
-tecla nos campos de escrita e escolhe o estilo: máquina de escrever (com campainha no Enter), teclado mecânico,
-clique do ZX Spectrum, beeps de 8 bits, caixinha de música ou gotas. Dá para ajustar o volume e ligar ou desligar
+tecla nos campos de escrita e escolhe o estilo: máquina de escrever (com campainha no Enter), máquina de escrever 2
+(tons curtos que descem, como o aviso do ICQ de antigamente), teclado mecânico, o clique do ZX Spectrum (só o
+clique, baixinho), gotas ou madeira (batidas graves e abafadas). Dá para ajustar o volume e ligar ou desligar
 os sons de aviso (sucesso e erro). Os sons são sintetizados na hora pelo navegador (Web Audio): não há arquivos
 de som, nada para baixar, e funciona sem internet. A escolha fica no aparelho (localStorage "esc:sons"); os
 sons não tocam em campos de senha nem em textos só para leitura.
@@ -64,8 +73,8 @@ Booker, os 10 tipos do Save the Cat! e gêneros, com historinhas de exemplo. O v
 escolhido: Clássico, Relevo, Madeira, Metal, Máquina de escrever, ZX Spectrum 8-bit, Macintosh de 1984,
 DOS, Windows 3.11, QBasic, Anos 90, Mac clássico (anos 90), Windows XP, Blade Runner, Cabine do capitão,
 Camões (pergaminho e letra de pena), Word, Minimalista, Commodore Amiga, Sam Coupé, Taberna Medieval,
-Noite de Tempestade, Noite de Terror, Commodore 64 e MSX. Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
-cores do BASIC); no DOS, a tela azul ou um monitor de fósforo verde, âmbar ou branco; no Windows XP,
+Noite de Tempestade, Scary Nights e Commodore 64 / MSX (um visual só, com os dois nas cores à escolha). Alguns têm cores à escolha: no ZX Spectrum, a borda, o papel e a tinta (as oito
+cores do BASIC); no DOS, o PC XT com monitor CGA (preto e verde, o padrão), a tela azul ou um monitor de fósforo âmbar ou branco; no Commodore 64 / MSX, um ou outro; no Windows XP,
 azul, verde-oliva ou prateado; no Windows 3.11, cinco esquemas de cores do Windows 3.1 (Hotdog Stand,
 Bordeaux, Designer, Ocean e Arizona). Os visuais só imitam o jeito dos sistemas e programas e o clima
 do filme e das cenas: não usam logotipos, imagens nem arquivos deles, e os nomes são marcas dos seus donos.

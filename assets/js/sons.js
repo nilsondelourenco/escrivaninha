@@ -1,9 +1,9 @@
 /* Bonfyre — sons das teclas.
    Toca um som curto a cada tecla pressionada nos campos de escrita (o texto
    das cenas, as fichas, as notas e os comentários) e, se a pessoa quiser, um
-   aviso quando algo dá certo ou dá errado. Seis estilos: máquina de escrever,
-   teclado mecânico, clique do ZX Spectrum, beeps de 8 bits, caixinha de música
-   e gotas.
+   aviso quando algo dá certo ou dá errado. Seis estilos: duas máquinas de
+   escrever (a segunda com um "uh-oh" de mensageiro antigo no Enter), teclado
+   mecânico, o clique do ZX Spectrum, gotas e batidas na madeira.
    Nada vem de arquivo de som: tudo é sintetizado na hora pelo navegador
    (Web Audio). Então não há nada para baixar, funciona sem internet e não pesa.
    Não toca nos campos de senha nem nos textos que a pessoa só pode ler, e não
@@ -17,11 +17,11 @@
 
   var PACOTES = [
     { id: 'maquina', nome: 'Máquina de escrever', desc: 'Batida seca e a campainha no Enter.' },
+    { id: 'maquina2', nome: 'Máquina de escrever 2', desc: 'Tons curtos que descem, como o aviso do ICQ de antigamente.' },
     { id: 'mecanico', nome: 'Teclado mecânico', desc: 'Clique e batida, como num teclado de verdade.' },
-    { id: 'zx', nome: 'ZX Spectrum', desc: 'O clique curto dos micros de 8 bits.' },
-    { id: 'beeps', nome: 'Beeps de 8 bits', desc: 'Cada tecla é uma notinha; o Enter faz um arpejo.' },
-    { id: 'caixinha', nome: 'Caixinha de música', desc: 'Notas suaves e tilintantes.' },
-    { id: 'gotas', nome: 'Gotas', desc: 'Bolhinhas macias, bem discretas.' }
+    { id: 'zx', nome: 'ZX Spectrum', desc: 'Só o clique, curtinho e quase inaudível, como no original.' },
+    { id: 'gotas', nome: 'Gotas', desc: 'Bolhinhas macias, bem discretas.' },
+    { id: 'madeira', nome: 'Madeira', desc: 'Batidas graves e abafadas na madeira, bem discretas.' }
   ];
   var PADRAO = { on: true, pacote: 'maquina', vol: 50, avisos: true };
 
@@ -121,24 +121,33 @@
     });
   }
 
-  // Notas na escala pentatônica (nunca soam "erradas" juntas).
-  var PENTA = [0, 2, 4, 7, 9];
-  function nota(grau, oitava) {
-    var o = Math.floor(grau / 5), g = PENTA[grau % 5];
-    return 261.63 * Math.pow(2, oitava + (o * 12 + g) / 12);
-  }
-  function grauDe(tecla, n) {
-    var cod = String(tecla || '').toLowerCase().charCodeAt(0);
-    return isNaN(cod) ? Math.floor(Math.random() * n) : cod % n;
+  // Vogal falada, de mentirinha: uma onda serrilhada (a "voz") passada por dois
+  // filtros que imitam a boca (os formantes). Serve para o "uh-oh" do Enter.
+  // o: f (altura no começo), f1 (no fim), F1 e F2 (formantes), d, v
+  function vogal(c, saida, t, o) {
+    var osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(o.f, t);
+    osc.frequency.exponentialRampToValueAtTime(o.f1 || o.f, t + o.d);
+    var g = c.createGain(), a = o.a || 0.012;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(o.v, t + a);
+    g.gain.setValueAtTime(o.v, t + o.d * 0.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + o.d);
+    [[o.F1, 1], [o.F2, 0.6]].forEach(function (p) {
+      var f = c.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = p[0]; f.Q.value = 6;
+      var m = c.createGain(); m.gain.value = p[1];
+      osc.connect(f); f.connect(m); m.connect(g);
+    });
+    g.connect(saida);
+    osc.start(t); osc.stop(t + o.d + 0.02);
   }
 
-  function carrilhao(c, s, t, f, d, v) {
-    tom(c, s, t, { f: f, d: d, v: v });
-    tom(c, s, t, { f: f * 2, d: d * 0.55, v: v * 0.28 });
-    tom(c, s, t, { f: f * 4.02, d: d * 0.25, v: v * 0.08 });
-  }
-  function blip(c, s, t, f, d, v) {
-    tom(c, s, t, { onda: 'square', f: f * 0.97, f1: f, d: d, v: v });
+  // O "uh-oh": duas sílabas, a segunda mais grave e mais longa.
+  function uhoh(c, saida, t, v) {
+    vogal(c, saida, t, { f: 400, f1: 370, F1: 640, F2: 1190, d: 0.11, v: v });
+    vogal(c, saida, t + 0.15, { f: 330, f1: 235, F1: 470, F2: 830, d: 0.3, v: v * 0.9 });
   }
 
   /* ---------- os estilos ----------
@@ -171,6 +180,36 @@
         tom(c, s, t, { f: 105 * r, f1: 55, d: 0.09, v: 0.6 });
         sopro(c, s, t, { filtro: 'lowpass', f: 1500, d: 0.07, v: 0.35 });
         sopro(c, s, t + 0.03, { f: 3000, q: 1.5, d: 0.02, v: 0.2 });
+      }
+    },
+    maquina2: {
+      // Uma batida leve de máquina de escrever e, em cima, dois tons curtos que
+      // descem ("uh-oh"); no Enter, o "uh-oh" inteiro.
+      tecla: function (c, s, t, r) {
+        sopro(c, s, t, { f: 2300 * r, q: 1, d: 0.012, v: 0.3 });
+        tom(c, s, t, { f: 165 * r, f1: 80, d: 0.035, v: 0.3 });
+        tom(c, s, t + 0.012, { f: 880 * r, d: 0.04, v: 0.13 });
+        tom(c, s, t + 0.052, { f: 660 * r, d: 0.06, v: 0.11 });
+      },
+      espaco: function (c, s, t, r) {
+        tom(c, s, t, { f: 120 * r, f1: 55, d: 0.07, v: 0.4 });
+        tom(c, s, t + 0.012, { f: 587 * r, d: 0.05, v: 0.12 });
+        tom(c, s, t + 0.07, { f: 440 * r, d: 0.09, v: 0.11 });
+      },
+      enter: function (c, s, t) {
+        tom(c, s, t, { f: 130, f1: 60, d: 0.06, v: 0.35 });
+        uhoh(c, s, t + 0.03, 0.9);
+      },
+      apagar: function (c, s, t, r) {
+        sopro(c, s, t, { f: 1800 * r, q: 1, d: 0.01, v: 0.2 });
+        tom(c, s, t + 0.005, { f: 660 * r, d: 0.04, v: 0.1 });
+        tom(c, s, t + 0.045, { f: 880 * r, d: 0.05, v: 0.09 });
+      },
+      tab: function (c, s, t, r) {
+        tom(c, s, t, { f: 105 * r, f1: 55, d: 0.06, v: 0.3 });
+        tom(c, s, t + 0.01, { f: 784 * r, d: 0.045, v: 0.12 });
+        tom(c, s, t + 0.07, { f: 587 * r, d: 0.05, v: 0.11 });
+        tom(c, s, t + 0.13, { f: 440 * r, d: 0.08, v: 0.1 });
       }
     },
     mecanico: {
@@ -206,66 +245,17 @@
       }
     },
     zx: {
-      // O clique curto e "buzinado" dos micros de 8 bits: sempre igual, sem variar.
-      tecla: function (c, s, t) {
-        pulso(c, s, t, { f: 1760, d: 0.004, v: 0.5 });
-        pulso(c, s, t + 0.004, { f: 220, d: 0.016, v: 0.42 });
-      },
-      espaco: function (c, s, t) {
-        pulso(c, s, t, { f: 880, d: 0.004, v: 0.45 });
-        pulso(c, s, t + 0.004, { f: 110, d: 0.03, v: 0.45 });
-      },
+      // O clique do teclado original: curtíssimo, fraco e sempre igual (no
+      // Spectrum, o "comprimento do clique" é uma variável do sistema, a PIP, e
+      // o normal é quase não se ouvir).
+      tecla: function (c, s, t) { pulso(c, s, t, { f: 1400, d: 0.0018, v: 0.22 }); },
+      espaco: function (c, s, t) { pulso(c, s, t, { f: 900, d: 0.0025, v: 0.24 }); },
       enter: function (c, s, t) {
-        pulso(c, s, t, { f: 1319, d: 0.09, v: 0.38 });
+        pulso(c, s, t, { f: 1400, d: 0.0018, v: 0.22 });
+        pulso(c, s, t + 0.035, { f: 1100, d: 0.0022, v: 0.22 });
       },
-      apagar: function (c, s, t) {
-        pulso(c, s, t, { f: 1320, d: 0.004, v: 0.45 });
-        pulso(c, s, t + 0.004, { f: 330, d: 0.03, v: 0.4 });
-      },
-      tab: function (c, s, t) {
-        pulso(c, s, t, { f: 660, d: 0.035, v: 0.4 });
-        pulso(c, s, t + 0.05, { f: 880, d: 0.035, v: 0.4 });
-      }
-    },
-    beeps: {
-      tecla: function (c, s, t, r, ch) {
-        blip(c, s, t, nota(grauDe(ch, 15), 1), 0.08, 0.3);
-      },
-      espaco: function (c, s, t) {
-        tom(c, s, t, { onda: 'triangle', f: 261.63 * 0.97, f1: 261.63, d: 0.13, v: 0.5 });
-      },
-      enter: function (c, s, t) {
-        [0, 4, 7, 12].forEach(function (g, i) {
-          blip(c, s, t + i * 0.055, 523.25 * Math.pow(2, g / 12), 0.07, 0.3);
-        });
-      },
-      apagar: function (c, s, t) {
-        tom(c, s, t, { onda: 'square', f: 700, f1: 340, d: 0.08, v: 0.26 });
-      },
-      tab: function (c, s, t) {
-        blip(c, s, t, 392, 0.06, 0.3);
-        blip(c, s, t + 0.07, 587.33, 0.08, 0.3);
-      }
-    },
-    caixinha: {
-      tecla: function (c, s, t, r, ch) {
-        carrilhao(c, s, t, nota(grauDe(ch, 10), 1), 0.45, 0.3);
-      },
-      espaco: function (c, s, t) {
-        carrilhao(c, s, t, 392, 0.55, 0.34);
-      },
-      enter: function (c, s, t) {
-        [0, 2, 4, 7].forEach(function (g, i) {
-          carrilhao(c, s, t + i * 0.075, nota(g, 1), 0.6, 0.28);
-        });
-      },
-      apagar: function (c, s, t) {
-        carrilhao(c, s, t, 392, 0.3, 0.22);
-      },
-      tab: function (c, s, t) {
-        carrilhao(c, s, t, nota(2, 1), 0.4, 0.28);
-        carrilhao(c, s, t + 0.09, nota(4, 1), 0.5, 0.28);
-      }
+      apagar: function (c, s, t) { pulso(c, s, t, { f: 1800, d: 0.0015, v: 0.2 }); },
+      tab: function (c, s, t) { pulso(c, s, t, { f: 1000, d: 0.0022, v: 0.22 }); }
     },
     gotas: {
       tecla: function (c, s, t, r) {
@@ -285,25 +275,54 @@
       tab: function (c, s, t, r) {
         tom(c, s, t, { a: 0.004, f: 380 * r, f1: 250, d: 0.1, v: 0.38 });
       }
+    },
+    madeira: {
+      // Uma batida de dedo na madeira: grave, abafada (o ruído passa por um filtro
+      // que corta o agudo) e bem baixinha.
+      tecla: function (c, s, t, r) {
+        tom(c, s, t, { f: 150 * r, f1: 95, d: 0.07, v: 0.7 });
+        tom(c, s, t, { f: 310 * r, f1: 200, d: 0.035, v: 0.22 });
+        sopro(c, s, t, { filtro: 'lowpass', f: 700, q: 0.7, d: 0.018, v: 0.45 });
+      },
+      espaco: function (c, s, t, r) {
+        tom(c, s, t, { f: 105 * r, f1: 62, d: 0.11, v: 0.8 });
+        tom(c, s, t, { f: 240 * r, f1: 150, d: 0.05, v: 0.2 });
+        sopro(c, s, t, { filtro: 'lowpass', f: 480, q: 0.7, d: 0.05, v: 0.5 });
+      },
+      enter: function (c, s, t, r) {
+        tom(c, s, t, { f: 130 * r, f1: 80, d: 0.08, v: 0.7 });
+        sopro(c, s, t, { filtro: 'lowpass', f: 650, q: 0.7, d: 0.02, v: 0.45 });
+        tom(c, s, t + 0.1, { f: 105 * r, f1: 66, d: 0.1, v: 0.55 });
+        sopro(c, s, t + 0.1, { filtro: 'lowpass', f: 520, q: 0.7, d: 0.02, v: 0.35 });
+      },
+      apagar: function (c, s, t, r) {
+        tom(c, s, t, { f: 225 * r, f1: 150, d: 0.045, v: 0.45 });
+        sopro(c, s, t, { filtro: 'lowpass', f: 900, q: 0.7, d: 0.012, v: 0.35 });
+      },
+      tab: function (c, s, t, r) {
+        tom(c, s, t, { f: 118 * r, f1: 72, d: 0.08, v: 0.65 });
+        sopro(c, s, t, { filtro: 'lowpass', f: 600, q: 0.7, d: 0.02, v: 0.4 });
+        tom(c, s, t + 0.07, { f: 150 * r, f1: 95, d: 0.07, v: 0.5 });
+      }
     }
   };
 
   // Avisos: iguais em todos os estilos.
   var AVISOS = {
     ok: function (c, s, t) {
-      tom(c, s, t, { f: 1318.5, d: 0.16, v: 0.25 });
-      tom(c, s, t + 0.09, { f: 1760, d: 0.28, v: 0.25 });
-      tom(c, s, t + 0.09, { f: 3520, d: 0.12, v: 0.05 });
+      tom(c, s, t, { f: 1318.5, d: 0.12, v: 0.15 });
+      tom(c, s, t + 0.08, { f: 1760, d: 0.2, v: 0.15 });
+      tom(c, s, t + 0.08, { f: 3520, d: 0.08, v: 0.03 });
     },
     erro: function (c, s, t) {
-      tom(c, s, t, { onda: 'triangle', f: 220, f1: 150, d: 0.2, v: 0.35 });
-      tom(c, s, t + 0.13, { onda: 'triangle', f: 185, f1: 120, d: 0.26, v: 0.35 });
+      tom(c, s, t, { onda: 'triangle', f: 220, f1: 150, d: 0.16, v: 0.22 });
+      tom(c, s, t + 0.12, { onda: 'triangle', f: 185, f1: 120, d: 0.2, v: 0.22 });
     }
   };
 
   // Ajuste fino de volume entre os estilos, para nenhum parecer muito mais alto
-  // que outro (a onda quadrada do ZX, por exemplo, soa bem mais forte que as gotas).
-  var NIVEL = { maquina: 1, mecanico: 0.8, zx: 0.55, beeps: 1.3, caixinha: 0.85, gotas: 1.4 };
+  // que outro (a madeira, de sons graves, precisa de um empurrão para ser ouvida).
+  var NIVEL = { maquina: 1, maquina2: 1, mecanico: 0.6, zx: 1, gotas: 1.1, madeira: 0.65 };
 
   // Desenha um som numa saída qualquer (serve para tocar ao vivo e para os testes).
   function desenhar(c, saida, t, pacote, tipo, tecla, r) {
@@ -319,7 +338,8 @@
 
   var ctx = null, mestre = null, ultimo = 0, ultimaTecla = -1e9, timers = [];
 
-  function volume() { return Math.pow(estado.vol / 100, 2); }
+  // 0,6: o conjunto todo ficou mais baixo que na primeira versão (a pessoa achou alto demais).
+  function volume() { return 0.6 * Math.pow(estado.vol / 100, 2); }
 
   function audio() {
     if (!ctx) {

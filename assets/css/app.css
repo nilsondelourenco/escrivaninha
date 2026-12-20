@@ -1213,20 +1213,20 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='anos90'] ::-webkit-scrollbar-thumb { background: #c0c0c0; box-shadow: var(--b-out); }
 
 /* ================================================================== */
-/* DOS (tela azul, letras de terminal; ou um monitor de fósforo verde, âmbar ou branco) */
+/* DOS (PC XT com monitor CGA: tela preta e letras verdes; ou a tela azul, ou um monitor de fósforo âmbar ou branco) */
 /* ================================================================== */
-/* As cores vêm de variáveis: as de baixo são as da tela azul. Os monitores de fósforo trocam as variáveis com data-cor. */
+/* As cores vêm de variáveis: as daqui são as do PC XT (verde CGA). A tela azul e os monitores de fósforo trocam as variáveis com data-cor. */
 :root[data-skin='dos'] {
-  --d-fundo: #0000aa; --d-fundo2: #000088; --d-escuro: #000080; --d-escuro2: #000066;
-  --d-texto: #ffffff; --d-texto-ed: #e6e6e6; --d-cinza: #aaaaaa; --d-cinza-tinta: #000000; --d-cinza-muted: #222222;
-  --d-linha: #aaaaaa; --d-linha2: #5555ff; --d-borda: #aaaaaa; --d-destaque: #ffff55; --d-sel: #00aaaa; --d-sel-tinta: #000000;
-  --d-suave: #0000ff; --d-ok: #55ff55; --d-aviso: #ffff55; --d-perigo: #ff5555;
-  --d-botao: #aaaaaa; --d-botao-tinta: #000000; --d-primario: #00aa00; --d-primario-tinta: #ffffff; --d-perigo-btn: #aa0000;
-  --d-chip: #55ffff; --d-sombra: #000000; --d-campo: #000000; --d-campo-tinta: #ffff55; --d-foco: #00aaaa;
-  --d-hover: #000000; --d-hover-tinta: #ffffff; --d-link: #0000aa;
-  --d-caixa: #aaaaaa; --d-caixa-tinta: #000000; --d-caixa-muted: #222222; --d-caixa-linha: #555555; --d-caixa-linha2: #777777;
-  --d-caixa2: #bbbbbb; --d-caixa-sel: #000000; --d-caixa-destaque: #0000aa; --d-caixa-destaque-tinta: #ffffff;
-  --d-caixa-suave: #c0c0ff; --d-caixa-borda: #ffffff; --d-caixa-campo: #0000aa; --d-caixa-campo-tinta: #ffffff;
+  --d-fundo: #000000; --d-fundo2: #031203; --d-escuro: #031203; --d-escuro2: #0a3a0a;
+  --d-texto: #55ff55; --d-texto-ed: #55ff55; --d-cinza: #00aa00; --d-cinza-tinta: #000000; --d-cinza-muted: #0a3a0a;
+  --d-linha: #00aa00; --d-linha2: #0f4d0f; --d-borda: #00aa00; --d-destaque: #aaffaa; --d-sel: #00aa00; --d-sel-tinta: #000000;
+  --d-suave: #0f4d0f; --d-ok: #aaffaa; --d-aviso: #aaffaa; --d-perigo: #aaffaa;
+  --d-botao: #00aa00; --d-botao-tinta: #000000; --d-primario: #aaffaa; --d-primario-tinta: #000000; --d-perigo-btn: #031203;
+  --d-chip: #aaffaa; --d-sombra: #0a3a0a; --d-campo: #0a3a0a; --d-campo-tinta: #aaffaa; --d-foco: #aaffaa;
+  --d-hover: #000000; --d-hover-tinta: #aaffaa; --d-link: #000000;
+  --d-caixa: #00aa00; --d-caixa-tinta: #000000; --d-caixa-muted: #031203; --d-caixa-linha: #0a3a0a; --d-caixa-linha2: #0f4d0f;
+  --d-caixa2: #00c800; --d-caixa-sel: #000000; --d-caixa-destaque: #000000; --d-caixa-destaque-tinta: #55ff55;
+  --d-caixa-suave: #55dd55; --d-caixa-borda: #aaffaa; --d-caixa-campo: #000000; --d-caixa-campo-tinta: #55ff55;
   --bg: var(--d-fundo); --panel: var(--d-fundo); --surface: var(--d-fundo); --surface-2: var(--d-fundo2); --card: var(--d-fundo);
   --ink: var(--d-texto); --muted: var(--d-linha); --line: var(--d-linha); --line-2: var(--d-linha2);
   --accent: var(--d-destaque); --accent-ink: #000000; --accent-soft: var(--d-suave); --sel: var(--d-sel);
@@ -1237,18 +1237,18 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
   --serif: 'VT323', 'Courier New', monospace;
   color-scheme: dark;
 }
-/* monitor de fósforo verde */
-:root[data-skin='dos'][data-cor='verde'] {
-  --d-fundo: #000000; --d-fundo2: #031203; --d-escuro: #031203; --d-escuro2: #0a3a0a;
-  --d-texto: #33ff33; --d-texto-ed: #33ff33; --d-cinza: #33ff33; --d-cinza-tinta: #000000; --d-cinza-muted: #0a3a0a;
-  --d-linha: #22aa22; --d-linha2: #0f4d0f; --d-borda: #22aa22; --d-destaque: #b4ffb4; --d-sel: #22aa22; --d-sel-tinta: #000000;
-  --d-suave: #0f4d0f; --d-ok: #b4ffb4; --d-aviso: #b4ffb4; --d-perigo: #b4ffb4;
-  --d-botao: #22aa22; --d-botao-tinta: #000000; --d-primario: #b4ffb4; --d-primario-tinta: #000000; --d-perigo-btn: #031203;
-  --d-chip: #b4ffb4; --d-sombra: #0a3a0a; --d-campo: #0a3a0a; --d-campo-tinta: #b4ffb4; --d-foco: #b4ffb4;
-  --d-hover: #000000; --d-hover-tinta: #b4ffb4; --d-link: #000000;
-  --d-caixa: #22aa22; --d-caixa-tinta: #000000; --d-caixa-muted: #031203; --d-caixa-linha: #0a3a0a; --d-caixa-linha2: #0f4d0f;
-  --d-caixa2: #2bc42b; --d-caixa-sel: #000000; --d-caixa-destaque: #000000; --d-caixa-destaque-tinta: #33ff33;
-  --d-caixa-suave: #66dd66; --d-caixa-borda: #b4ffb4; --d-caixa-campo: #000000; --d-caixa-campo-tinta: #33ff33;
+/* tela azul do DOS (as variáveis do PC XT, acima, são as de sempre) */
+:root[data-skin='dos'][data-cor='azul'] {
+  --d-fundo: #0000aa; --d-fundo2: #000088; --d-escuro: #000080; --d-escuro2: #000066;
+  --d-texto: #ffffff; --d-texto-ed: #e6e6e6; --d-cinza: #aaaaaa; --d-cinza-tinta: #000000; --d-cinza-muted: #222222;
+  --d-linha: #aaaaaa; --d-linha2: #5555ff; --d-borda: #aaaaaa; --d-destaque: #ffff55; --d-sel: #00aaaa; --d-sel-tinta: #000000;
+  --d-suave: #0000ff; --d-ok: #55ff55; --d-aviso: #ffff55; --d-perigo: #ff5555;
+  --d-botao: #aaaaaa; --d-botao-tinta: #000000; --d-primario: #00aa00; --d-primario-tinta: #ffffff; --d-perigo-btn: #aa0000;
+  --d-chip: #55ffff; --d-sombra: #000000; --d-campo: #000000; --d-campo-tinta: #ffff55; --d-foco: #00aaaa;
+  --d-hover: #000000; --d-hover-tinta: #ffffff; --d-link: #0000aa;
+  --d-caixa: #aaaaaa; --d-caixa-tinta: #000000; --d-caixa-muted: #222222; --d-caixa-linha: #555555; --d-caixa-linha2: #777777;
+  --d-caixa2: #bbbbbb; --d-caixa-sel: #000000; --d-caixa-destaque: #0000aa; --d-caixa-destaque-tinta: #ffffff;
+  --d-caixa-suave: #c0c0ff; --d-caixa-borda: #ffffff; --d-caixa-campo: #0000aa; --d-caixa-campo-tinta: #ffffff;
 }
 /* monitor de fósforo âmbar */
 :root[data-skin='dos'][data-cor='ambar'] {
@@ -1314,17 +1314,17 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='dos'] .toast { background: var(--d-sel); color: var(--d-sel-tinta); box-shadow: 6px 6px 0 var(--d-sombra); }
 :root[data-skin='dos'] .toast .link { color: var(--d-link); }
 :root[data-skin='dos'] :is(h1, h2, h3, .brand, .proj-card h2, .home-head h1, .gd-head h2, .gd-card h3, .ed-title) { font-weight: 400; color: var(--d-destaque); }
-/* nos monitores de fósforo, o nome nas barras e o título das caixas ficam na cor das letras dessas barras */
-:root[data-skin='dos'][data-cor] :is(.home-top, .gd-top) :is(.brand, h1) { color: var(--d-cinza-tinta); }
-:root[data-skin='dos'][data-cor] :is(.modal, .menu) :is(h1, h2, h3) { color: var(--d-caixa-tinta); }
+/* nos monitores de fósforo (e no PC XT), o nome nas barras e o título das caixas ficam na cor das letras dessas barras */
+:root[data-skin='dos']:not([data-cor='azul']) :is(.home-top, .gd-top) :is(.brand, h1) { color: var(--d-cinza-tinta); }
+:root[data-skin='dos']:not([data-cor='azul']) :is(.modal, .menu) :is(h1, h2, h3) { color: var(--d-caixa-tinta); }
 :root[data-skin='dos'] .gd-nav-item.active { background: var(--d-sel); color: var(--d-sel-tinta); box-shadow: none; }
 :root[data-skin='dos'] .gd-in-story { background: var(--d-escuro); }
 :root[data-skin='dos'] .gd-w-comum { fill: var(--d-fundo); } :root[data-skin='dos'] .gd-w-especial { fill: var(--d-escuro2); }
 :root[data-skin='dos'] .chip, :root[data-skin='dos'] .badge, :root[data-skin='dos'] .gd-chip { background: #000; color: var(--d-chip); border: 1px solid var(--d-chip); }
 :root[data-skin='dos'] * { scrollbar-color: var(--d-cinza) var(--d-fundo2); }
 /* o brilho do fósforo: as letras soltam um pouco de luz, como num monitor de tubo */
-:root[data-skin='dos'][data-cor] body { text-shadow: 0 0 3px color-mix(in srgb, var(--d-texto) 45%, transparent); }
-:root[data-skin='dos'][data-cor] :is(.home-top, .ws-top, .gd-top, .btn, .modal, .menu, .toast, .ed-foot, .b-row.sel, .gd-nav-item.active) { text-shadow: none; }
+:root[data-skin='dos']:not([data-cor='azul']) body { text-shadow: 0 0 3px color-mix(in srgb, var(--d-texto) 45%, transparent); }
+:root[data-skin='dos']:not([data-cor='azul']) :is(.home-top, .ws-top, .gd-top, .btn, .modal, .menu, .toast, .ed-foot, .b-row.sel, .gd-nav-item.active) { text-shadow: none; }
 
 /* ================================================================== */
 /* Relevo (alto e baixo-relevo, macio)                                 */
@@ -2623,7 +2623,7 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .zx-basic { margin: 2px 0 0; }
 .cores-aviso { color: var(--danger); font-weight: 700; }
 @media (max-width: 600px) { .zx-cores { gap: 3px; } .zx-cor { width: 32px; height: 32px; } }
-:root:is([data-skin='anos90'], [data-skin='dos'], [data-skin='zx'], [data-skin='win311'], [data-skin='qbasic'], [data-skin='mac84'], [data-skin='mac9']) .cores-pontos i { border-radius: 50% !important; }
+:root:is([data-skin='anos90'], [data-skin='dos'], [data-skin='zx'], [data-skin='win311'], [data-skin='qbasic'], [data-skin='mac84'], [data-skin='mac9'], [data-skin='c64'], [data-skin='msx']) .cores-pontos i { border-radius: 50% !important; }
 
 /* Ajustes: botões transparentes nas barras escuras e links sobre a madeira ou o fundo azul-esverdeado */
 :root[data-skin='madeira'] .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
@@ -2775,7 +2775,7 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .subst-nota { margin: 0; }
 
 /* ================================================================== */
-/* Visuais novos (1.16.0): Commodore Amiga, Sam Coupé, Taberna Medieval, Noite de Tempestade e Noite de Terror.
+/* Visuais novos (1.16.0): Commodore Amiga, Sam Coupé, Taberna Medieval, Noite de Tempestade e Scary Nights.
    Só imitam o jeito das máquinas e o clima: nenhum logotipo, imagem ou arquivo delas. */
 /* ================================================================== */
 :root:is([data-skin='amiga'], [data-skin='samcoupe']) * { border-radius: 0 !important; }
@@ -3077,7 +3077,7 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 :root[data-skin='tempestade'] ::-webkit-scrollbar { width: 10px; height: 10px; background: #0f151d; }
 :root[data-skin='tempestade'] ::-webkit-scrollbar-thumb { background: #33445a; border: 2px solid #0f151d; }
 
-/* ---------- Noite de Terror (escuro: preto, cinza, vermelho-sangue, títulos góticos) ---------- */
+/* ---------- Scary Nights (escuro: preto, cinza, vermelho-sangue, títulos góticos) ---------- */
 :root[data-skin='terror'] {
   --bg: #0b090b; --panel: #121013; --surface: #171418; --surface-2: #1e1a20; --card: #1a171c;
   --ink: #efe9e4; --muted: #b0a49e; --line: #3a3035; --line-2: #2a2226;
@@ -3361,3 +3361,54 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .sons-escolha .sons-vol { display: flex; align-items: center; gap: 12px; }
 .sons-escolha .sons-vol input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
 .sons-escolha input[type=checkbox] { accent-color: var(--accent); }
+
+/* Só o papel (1.22.0): esconde o fichário e o painel lateral sem mexer na escolha guardada deles; a escolha volta ao sair do modo. */
+.ws.so-papel :is(.ws-binder, .ws-side, .ws-grip, .ws-scrim) { display: none !important; }
+.ws-top .icon-btn[aria-pressed='true'] { background: var(--sel); }
+
+/* Barra do editor: os botões de parágrafo (alinhamento, justificar, recuos e espaçamento) ficam mais estreitos para caber na mesma barra (1.22.0). */
+.tool.esc-fmt { min-width: 23px; height: 30px; padding: 0 1px; }
+.tool.esc-fmt .ico { width: 16px; height: 16px; }
+@media (pointer: coarse) { .tool.esc-fmt { min-width: 32px; height: 32px; padding: 0 6px; } .tool.esc-fmt .ico { width: 18px; height: 18px; } }
+
+/* Tamanho da letra em números, dentro do menu "Aa" (1.22.0). */
+.menu-tamanho { display: flex; align-items: center; gap: 6px; padding: 4px 10px 8px; }
+.menu-tamanho button { width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 7px; font-size: 18px; line-height: 1; cursor: pointer; flex: none; }
+.menu-tamanho button:hover { background: var(--sel); }
+.menu .menu-tamanho input[type=text] { width: 4.6em; max-width: 4.6em; flex: none; height: 32px; text-align: center; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; padding: 0 4px; }
+.menu-tamanho .un { color: var(--muted); font-size: 13px; }
+
+/* ================================================================== */
+/* Máquina de escrever: tipos de papel (1.22.0). O primeiro (creme) é o de sempre; os outros mudam a folha do editor com data-cor. */
+/* ================================================================== */
+:root[data-skin='maquina'] {
+  --g-grao: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.35%20%200%200%200%200%20.28%20%200%200%200%200%20.18%20%20.11%200%200%200%20-.02%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+  --g-jornal: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%20.05%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%20%200%200%200%200%20.3%20%200%200%200%200%20.27%20%20.42%200%200%200%20-.1%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+  --g-pardo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.6%20.3%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.25%20%200%200%200%200%20.15%20%200%200%200%200%20.05%20%20.5%200%200%200%20-.12%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");
+}
+/* cor, textura e tinta de cada folha (valem também nas anotações pequenas do painel) */
+:root[data-skin='maquina'][data-cor='branco'] .ed-page { background: var(--g-grao), #fefefd; }
+:root[data-skin='maquina'][data-cor='amarelado'] .ed-page { background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(150, 95, 25, .3) 100%), var(--g-grao), #efdfae; }
+:root[data-skin='maquina'][data-cor='amarelado'] .ed-page :is(.ed-body, .ed-title) { color: #2f2111; }
+:root[data-skin='maquina'][data-cor='pautado'] .ed-page { background: var(--g-grao), #fdfdfb; }
+:root[data-skin='maquina'][data-cor='bloco'] .ed-page { background: var(--g-grao), #f8ea8e; }
+:root[data-skin='maquina'][data-cor='quadriculado'] .ed-page { background: var(--g-grao), #fdfdfb; }
+:root[data-skin='maquina'][data-cor='pontilhado'] .ed-page { background: var(--g-grao), #fdfdfb; }
+:root[data-skin='maquina'][data-cor='jornal'] .ed-page { background: var(--g-jornal), #dcd8cb; }
+:root[data-skin='maquina'][data-cor='jornal'] .ed-page :is(.ed-body, .ed-title) { color: #1c1c1c; }
+:root[data-skin='maquina'][data-cor='pardo'] .ed-page { background: var(--g-pardo), #c4996b; box-shadow: 0 2px 10px rgba(50, 30, 8, .35); }
+:root[data-skin='maquina'][data-cor='pardo'] .ed-page :is(.ed-body, .ed-title) { color: #2a1809; }
+:root[data-skin='maquina'][data-cor='carbono'] .ed-page { background: var(--g-grao), #e7edf3; }
+:root[data-skin='maquina'][data-cor='carbono'] .ed-page :is(.ed-body, .ed-title) { color: #2f3a94; }
+/* linhas, quadrados e pontos: só no texto principal (não nas anotações do painel nem no roteiro). A pauta mede 1,9 da letra,
+   a altura da linha do texto, então acompanha o tamanho da letra; o corpo do texto vai de ponta a ponta da folha para a pauta
+   cobrir tudo e continua abaixo do texto. */
+:root[data-skin='maquina']:is([data-cor='pautado'], [data-cor='bloco'], [data-cor='quadriculado'], [data-cor='pontilhado']) .editor:not(.compact) .ed-page { padding-bottom: 6vh; }
+:root[data-skin='maquina']:is([data-cor='pautado'], [data-cor='bloco'], [data-cor='quadriculado'], [data-cor='pontilhado']) .editor:not(.compact) .ed-body:not(.script) { margin-inline: -32px; padding-inline: 32px; padding-bottom: 40vh; min-height: 60vh; }
+:root[data-skin='maquina'][data-cor='pautado'] .editor:not(.compact) .ed-body:not(.script) { background: linear-gradient(to bottom, transparent calc(1.45em - 1px), rgba(95, 150, 205, .75) calc(1.45em - 1px) 1.45em, transparent 1.45em) 0 0 / 100% 1.9em; }
+:root[data-skin='maquina'][data-cor='bloco'] .editor:not(.compact) .ed-body:not(.script) { background: linear-gradient(to bottom, transparent calc(1.45em - 1px), rgba(80, 130, 160, .8) calc(1.45em - 1px) 1.45em, transparent 1.45em) 0 0 / 100% 1.9em; }
+:root[data-skin='maquina'][data-cor='quadriculado'] .editor:not(.compact) .ed-body:not(.script) { background: linear-gradient(rgba(95, 150, 205, .38) 1px, transparent 1px) 0 .5em / .95em .95em, linear-gradient(90deg, rgba(95, 150, 205, .38) 1px, transparent 1px) 0 .5em / .95em .95em; }
+:root[data-skin='maquina'][data-cor='pontilhado'] .editor:not(.compact) .ed-body:not(.script) { background: radial-gradient(circle at 0 0, rgba(95, 85, 65, .85) 0 1.1px, transparent 1.7px) 0 .5em / .95em .95em; }
+/* margem vermelha do caderno e do bloco, na folha, à esquerda do texto */
+:root[data-skin='maquina'][data-cor='pautado'] .editor:not(.compact) .ed-page:not(:has(.ed-body.script)) { background: linear-gradient(90deg, transparent 22px, rgba(205, 70, 70, .7) 22px 23.5px, transparent 23.5px), var(--g-grao), #fdfdfb; }
+:root[data-skin='maquina'][data-cor='bloco'] .editor:not(.compact) .ed-page:not(:has(.ed-body.script)) { background: linear-gradient(90deg, transparent 22px, rgba(205, 70, 70, .75) 22px 23px, transparent 23px 26px, rgba(205, 70, 70, .75) 26px 27px, transparent 27px), var(--g-grao), #f8ea8e; }

@@ -371,6 +371,9 @@
     bEsp.setAttribute('aria-haspopup', 'menu');
     renomear(bC, 'Centralizar (Ctrl+E)');
     renomear(bD, 'Alinhar à direita (Ctrl+R)');
+    // o grupo de parágrafo (esquerda, centro, direita, justificar, recuos, espaço) é mais estreito, para caber na barra
+    bC.classList.add('esc-fmt');
+    bD.classList.add('esc-fmt');
     bC.before(bE);
     bD.after(bJ, bMenos, bMais, bEsp);
     // Centralizar e direita passam a usar a mesma ação (com desfazer); desfazer e
