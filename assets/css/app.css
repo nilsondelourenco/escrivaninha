@@ -3602,3 +3602,7 @@ body.arrastando-separacao, body.arrastando-separacao * { cursor: col-resize !imp
 .ed-tools .tool.ler-btn:hover { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); filter: brightness(1.06); }
 .ed-tools .tool.ler-btn .ico { width: 17px; height: 17px; }
 @media (max-width: 760px) { .ed-tools .tool.ler-btn { padding: 0 9px; } .ed-tools .tool.ler-btn span { display: none; } }
+
+/* 1.24.1 — ícone novo (fogueira em pixel art). Os cantos em degraus já vêm no desenho,
+   e ele aparece em múltiplos de 16 px para cada pixel do desenho sair do mesmo tamanho. */
+.welcome-brand img, .credits-head img { border-radius: 0; }
